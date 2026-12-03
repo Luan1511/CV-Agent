@@ -86,3 +86,11 @@
 .sample-box {position:absolute;border:2px solid #ffad29;pointer-events:none}.sample-box b {background:#302114;color:white;font-size:11px}
 .sample-grid figcaption {overflow-wrap:anywhere;font-size:12px}.sample-group {margin-top:14px}.sample-grid article {min-width:0}
 .project-switch {max-width:min(55vw,320px)}.project-switch select {max-width:100%;font-size:12px}.topbar {flex-wrap:wrap}.coordinates {display:grid;grid-template-columns:1fr 1fr;gap:4px}.sample-grid fieldset {min-width:0;border:1px solid var(--line);margin:8px 0}.sample-grid details {margin:8px 0}.sample-grid input{min-width:0}
+
+.sample-evidence { display: grid; gap: 8px; align-content: start; }
+.sample-evidence .progress-status { display: inline-block; }
+.relevance-matched { background: var(--sage); color: #405732; }
+.relevance-rejected { background: #f9e4db; color: #762d1a; }
+.relevance-needs_review { background: #f6e7cd; color: #664809; }
+.sample-evidence-more > summary { cursor: pointer; }
+.sample-evidence-more[open] > .sample-grid { margin-top: 12px; }

@@ -17,14 +17,15 @@ def iou(a, b):
 
 def evaluate(rid, groups):
     images = [{"image_id":i["id"], "file":i["file"], "platform":g["platform"], "dataset":g["dataset"],
-               "search_run":g["run"], "source_boxes":i["boxes"], "reference_boxes":i["edited"]["boxes"]}
+               "search_run":g["run"], "source_boxes":i["boxes"],
+               "target_source_boxes":i.get("target_boxes", i["boxes"]), "reference_boxes":i["edited"]["boxes"]}
               for g in groups if g["status"] == "accepted" for i in g["images"]
-              if i["review"] == "verified" and i["edited"] and i["edited"].get("boxes")]
+              if i.get("included", True) and i["review"] == "verified" and i["edited"] and i["edited"].get("boxes")]
     if not images:
         return None
     pairs = predictions = references = 0
     for image in images:
-        source, reference = image["source_boxes"], image["reference_boxes"]
+        source, reference = image["target_source_boxes"], image["reference_boxes"]
         predictions += len(source)
         references += len(reference)
         scores = sorted(((iou(a,b), ai, bi) for ai,a in enumerate(source) for bi,b in enumerate(reference)

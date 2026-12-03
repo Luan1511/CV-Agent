@@ -5,6 +5,7 @@ from pathlib import PurePosixPath
 from urllib.parse import quote
 
 import httpx
+import yaml
 from PIL import Image
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
@@ -22,6 +23,22 @@ async def read_file(client, url, limit):
     return bytes(data)
 
 
+def read_class_names(data: bytes, filename: str) -> dict[int, str]:
+    content = data.decode("utf-8-sig")
+    if PurePosixPath(filename).suffix.lower() in {".yaml", ".yml"}:
+        document = yaml.safe_load(content)
+        names = document.get("names") if isinstance(document, dict) else None
+    else:
+        names = content.splitlines()
+    if isinstance(names, list):
+        names = dict(enumerate(names))
+    if not isinstance(names, dict):
+        return {}
+    return {int(key): value.strip() for key, value in names.items()
+            if isinstance(key, (int, str)) and str(key).isascii() and str(key).isdecimal()
+            and len(str(key)) <= 8 and isinstance(value, str) and value.strip()}
+
+
 def read_boxes(data, names):
     boxes = []
     for line in data.decode("utf-8-sig").splitlines():
@@ -34,7 +51,7 @@ def read_boxes(data, names):
         except ValueError:
             continue
         if label >= 0 and 0 <= x <= 1 and 0 <= y <= 1 and 0 < w <= 1 and 0 < h <= 1:
-            boxes.append({"label": names[label] if label < len(names) else f"ID {label}",
+            boxes.append({"label": names.get(label, f"ID {label}"),
                           "x": x, "y": y, "w": w, "h": h})
     return boxes
 
@@ -67,13 +84,16 @@ async def get_sample(platform, dataset_id, exclude=(), limit=5):
         if not images:
             kinds = sorted({PurePosixPath(name).suffix.lower() for name in files} - {""})
             return [], "Chưa thấy tệp ảnh trực tiếp trong danh sách đã kiểm tra. Định dạng tìm thấy: " + ", ".join(kinds[:8])
-        names = []
-        mapping = next((n for n in sorted(files) if n.endswith((".names", "/classes.txt")) or n == "classes.txt"), None)
-        if mapping:
+        names = {}
+        mappings = [name for name in sorted(files) if name.endswith(".names")
+                    or PurePosixPath(name).name in {"classes.txt", "data.yaml", "dataset.yaml", "data.yml", "dataset.yml"}]
+        for mapping in mappings:
             try:
-                names = (await read_file(client, url(mapping), 65536)).decode("utf-8-sig").splitlines()
-            except (ValueError, httpx.HTTPError):
-                pass
+                names = read_class_names(await read_file(client, url(mapping), 65536), mapping)
+                if names:
+                    break
+            except (ValueError, httpx.HTTPError, yaml.YAMLError, RecursionError):
+                continue
 
         async def one(name):
             data = await read_file(client, url(name), LIMIT)

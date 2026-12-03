@@ -33,8 +33,12 @@ chọn **Tìm nguồn dữ liệu** hoặc **Tiếp tục tìm nguồn** trong h
 
 Ở màn Tìm nguồn, chọn **Bắt đầu tìm nguồn** để tra cứu tự động trên Kaggle và
 Hugging Face khi các nguồn này có trong kế hoạch. Các nguồn khác hiển thị liên kết
-tra cứu riêng. Kết quả là dataset ứng viên từ metadata, cần kiểm tra ảnh, nhãn và
-điều kiện tải tại trang dataset. Bước tải ảnh tự động chưa được nối vào web.
+tra cứu riêng. Kết quả là dataset ứng viên từ metadata. Dùng **Lấy ảnh mẫu** để
+kiểm tra ảnh trực tiếp. Web dùng nhãn YOLO có tên lớp khớp làm bằng chứng ban đầu
+và hỏi NVIDIA NIM khi nhãn chưa đủ. Ảnh được đánh dấu đúng lớp, sai lớp hoặc cần duyệt.
+Bạn có thể lọc lại hoặc duyệt tay ảnh chưa rõ. Chỉ ảnh đúng lớp được đưa vào dataset
+và tính vào mục tiêu. Ảnh cũ đã xác nhận nhãn vẫn được giữ, còn ảnh chưa duyệt có thể
+lọc lại ở màn Tìm nguồn.
 
 Tiến độ đếm truy vấn đã xử lý. Kết quả và lỗi từng nguồn được lưu trong SQLite.
 Tải lại trang hoặc quay về Tổng quan để xem tiếp. Với kết quả rỗng hay lỗi kết nối,
@@ -49,3 +53,9 @@ Kiểm thử trình duyệt bằng `python -B -m unittest discover -s tests -p "
 sau khi cài Chromium của Playwright. Có thể đặt `DATASET_E2E_CHROMIUM` để chọn executable,
 và `DATASET_E2E_SCREENSHOTS` để lưu ảnh kiểm tra giao diện. Test trình duyệt dùng SQLite
 riêng và mô phỏng lời gọi bên ngoài.
+
+
+Chạy các ca kiểm thử bộ lọc trên Chromium bằng
+`python -B -m unittest discover -s tests -p "test_source_relevance_web.py"`.
+Bộ kiểm thử đi qua yêu cầu, kế hoạch, tìm nguồn, lấy mẫu và duyệt trên giao diện thật.
+Phản hồi từ nguồn và NIM được mô phỏng để kiểm tra cả nhánh lỗi mạng và giới hạn lượt gọi.

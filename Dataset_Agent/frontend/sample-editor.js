@@ -12,10 +12,10 @@ function boxEditorRow(b, classes) {
 function annotationEditor(i) {
   const type = dataset.requirement?.requirement.task_type;
   if (type === "classification") return `<label>Nhãn cấp ảnh<select data-class-label><option value="">Chọn lớp</option>
-    ${dataset.classes.map(c=>`<option ${i.edited?.class_label===c?"selected":""}>${escape(c)}</option>`).join("")}</select></label>`;
+    ${dataset.classes.map(c=>`<option ${(i.edited?.class_label ?? (i.relevance.matched_classes.length === 1 ? i.relevance.matched_classes[0] : null))===c?"selected":""}>${escape(c)}</option>`).join("")}</select></label>`;
   if (type !== "object_detection") return "<p>Có thể loại ảnh sai chủ đề hoặc ghi nhận nhãn cần sửa. Công cụ sửa mask và điểm mốc chưa khả dụng.</p>";
   return `<details><summary>Kiểm tra lớp và chỉnh bbox</summary><div data-box-rows>
-    ${(i.edited?.boxes ?? i.boxes).map(b=>boxEditorRow(b,dataset.classes)).join("")}</div><button type="button" data-add-box>Thêm khung</button></details>`;
+    ${(i.edited?.boxes ?? i.target_boxes).map(b=>boxEditorRow(b,dataset.classes)).join("")}</div><button type="button" data-add-box>Thêm khung</button></details>`;
 }
 
 function editedAnnotation(article) {

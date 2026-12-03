@@ -1,4 +1,5 @@
 """Text and JSON completions from the project's NVIDIA NIM endpoint."""
+import base64
 import json
 import os
 from typing import Any
@@ -30,12 +31,23 @@ class NVIDIAProvider(BaseLLMProvider):
         self._url = os.getenv("NVIDIA_INVOKE_URL") or DEFAULT_URL
 
     async def complete(self, system_prompt: str, user_prompt: str) -> str:
+        return await self._complete([
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ])
+
+    async def complete_image_json(self, prompt: str, jpeg: bytes) -> dict[str, Any]:
+        photo = base64.b64encode(jpeg).decode("ascii")
+        answer = await self._complete([{"role": "user", "content": [
+            {"type": "text", "text": prompt},
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{photo}"}},
+        ]}], model=os.getenv("NVIDIA_CLASSIFY_MODEL") or DEFAULT_MODEL)
+        return self._parse_json(answer)
+
+    async def _complete(self, messages: list[dict[str, Any]], *, model: str | None = None) -> str:
         payload = {
-            "model": self._model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
+            "model": model or self._model,
+            "messages": messages,
             "stream": False,
             "temperature": 0.2,
             "max_tokens": 4096,
@@ -61,6 +73,10 @@ class NVIDIAProvider(BaseLLMProvider):
             system_prompt + "\nReturn only the JSON object, without markdown.",
             user_prompt,
         )
+        return self._parse_json(answer)
+
+    @staticmethod
+    def _parse_json(answer: str) -> dict[str, Any]:
         try:
             data = json.loads(answer)
         except json.JSONDecodeError as exc:

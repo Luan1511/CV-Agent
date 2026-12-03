@@ -1,11 +1,15 @@
 "use strict";
 (() => {
   const esc = escape;
-  let auditResult, retryRequest, collection;
+  let auditResult, retryRequest, collection, collectionNote;
+  const relevanceLabels = {matched:"Đúng lớp", rejected:"Sai lớp", needs_review:"Cần duyệt chủ đề"};
+  const admittedImages = g => g.images.filter(image => image.included);
+  const readyImages = g => g.images.filter(image => image.relevance.status === "matched");
+  const pendingImages = g => g.images.filter(image => image.relevance.status === "needs_review");
   let owner, groups = [], busy = "", error = "", loaded = false, generation = 0;
   const base = () => "/api/requirements/" + encodeURIComponent(owner) + "/samples";
   function counts() {
-    const all = groups.filter(g => g.status === "accepted").flatMap(g => g.images);
+    const all = groups.filter(g => g.status === "accepted").flatMap(admittedImages);
     return {all:all.length, pending:all.filter(i => i.review === "pending").length,
       verified:all.filter(i => i.review === "verified").length};
   }
@@ -16,8 +20,9 @@
     try {
       const response = await fetch(base()+path, {method, headers:{"Content-Type":"application/json"},
         body:body ? JSON.stringify(body) : undefined});
-      const data = await response.json();
-      if (!response.ok) throw Error(typeof data.detail === "string" ? data.detail : "Dữ liệu không hợp lệ.");
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw Error(typeof data?.detail === "string" ? data.detail : "Máy chủ chưa xử lý được thao tác.");
+      if (!Array.isArray(data)) throw Error("Máy chủ trả dữ liệu ảnh không hợp lệ.");
       if (version === generation) groups = data;
     } catch (exc) {
       if (version === generation) {
@@ -31,16 +36,18 @@
   function sync(id) {
     if (owner === id) return;
     ++generation; owner = id; groups = []; busy = ""; error = ""; loaded = false;
-    auditResult = null; retryRequest = null; collection = null;
+    auditResult = null; retryRequest = null; collection = null; collectionNote = "";
     if (id !== "traffic") {
       call("GET","",null,"load");
       fetch(base()+"/audit").then(r=>r.ok?r.json():null).then(r=>{if(owner===id && r && !auditResult){auditResult=r;if(page==="experiments")render();}}).catch(()=>{});
     }
   }
-  function preview(i) {
-    const boxes = (i.edited?.boxes ?? i.boxes).map(b => `<span class="sample-box" title="${esc(b.label)}" style="left:${100*(b.x-b.w/2)}%;top:${100*(b.y-b.h/2)}%;width:${100*b.w}%;height:${100*b.h}%"><b>${esc(b.label)}</b></span>`).join("");
+  function preview(i, forReview = false) {
+    const boxes = (i.edited?.boxes ?? (forReview ? i.target_boxes : i.boxes)).map(b => `<span class="sample-box" title="${esc(b.label)}" style="left:${100*(b.x-b.w/2)}%;top:${100*(b.y-b.h/2)}%;width:${100*b.w}%;height:${100*b.h}%"><b>${esc(b.label)}</b></span>`).join("");
+    const annotation = dataset.requirement?.requirement.task_type === "object_detection"
+      ? ` · ${i.target_boxes.length ? i.target_boxes.length+" bbox đúng lớp theo nhãn nguồn" : "Chưa có bbox lớp mục tiêu"}` : "";
     return `<figure><div class="sample-photo"><img loading="lazy" src="${base()}/images/${i.id}" alt="${esc(i.file)}">${boxes}</div>
-      <figcaption>${esc(i.file)} · ${i.boxes.length ? i.boxes.length+" bbox nguồn" : "Chưa xác minh được bbox"}</figcaption></figure>`;
+      <figcaption>${esc(i.file)}${annotation}</figcaption></figure>`;
   }
   function button(action,label,attrs="") {
     return `<button class="button secondary" data-sample-action="${action}" ${attrs} ${busy?"disabled":""}>${label}</button>`;
@@ -66,11 +73,13 @@
     if (collection || busy) return;
     const run = {id, paused:false};
     collection = run;
+    collectionNote = "";
     try {
       while (!run.paused && counts().all < dataset.target) {
         const group = groups.find(g=>g.id===id);
         if (!group || !canCollect(group)) break;
-        const before = group.images.length;
+        const previousImageCount = group.images.length;
+        const previousAdmitted = counts().all;
         await call("POST","/"+id+"/collect",null,id);
         if (collection !== run) return;
         if (error) {
@@ -78,7 +87,13 @@
           break;
         }
         const updated = groups.find(g=>g.id===id);
-        if (!updated || updated.images.length <= before) break;
+        if (!updated || !canCollect(updated)) break;
+        if (counts().all <= previousAdmitted) {
+          collectionNote = updated.images.length > previousImageCount
+            ? "Đợt vừa rồi không có ảnh đúng lớp để thêm. Xem ảnh cần duyệt hoặc thử nguồn khác."
+            : "Đợt vừa rồi chưa có ảnh mới. Bạn có thể thử lại hoặc chọn nguồn khác.";
+          break;
+        }
       }
     } finally {
       if (collection === run) {
@@ -93,13 +108,16 @@
     const pending = counts().pending;
     if (pending) return `<h3>Bước tiếp theo · Duyệt nhãn</h3><p>Bạn đã đưa ảnh vào dataset. Còn ${pending} ảnh chờ kiểm tra.</p>
       <a class="button primary" href="#review">Duyệt ${pending} ảnh chờ kiểm tra</a>`;
-    const sample = groups.find(g => g.status === "sampled" && g.images.length);
-    if (sample) return `<h3>Bước tiếp theo · Kiểm tra ảnh mẫu</h3><p>Xem ảnh của ${esc(sample.dataset)}. Nếu đúng chủ đề, chọn “Đưa ${sample.images.length} ảnh vào dataset”.</p>
+    const sample = groups.find(g => g.status === "sampled" && (readyImages(g).length || pendingImages(g).length));
+    if (sample) return `<h3>Bước tiếp theo · Kiểm tra ảnh mẫu</h3><p>${readyImages(sample).length}/${sample.images.length} ảnh đúng lớp từ ${esc(sample.dataset)}. Kiểm tra kết quả trước khi đưa ảnh vào dataset.</p>
       <button class="button primary" data-jump="${sample.id}">Xem ${sample.images.length} ảnh mẫu</button>`;
+    const needsReview = groups.find(g => g.status === "accepted" && pendingImages(g).length);
+    if (needsReview) return `<h3>Ảnh đang chờ kiểm tra chủ đề</h3><p>${pendingImages(needsReview).length} ảnh chưa được tính vào mục tiêu.</p>
+      <button class="button primary" data-jump="${needsReview.id}">Xem ảnh cần kiểm tra</button>`;
     const result = candidates.find(r => !groups.some(g => g.platform === r.platform && g.dataset === r.dataset_id));
     if (result && counts().all < dataset.target) return `<h3>Bước tiếp theo · Xem thử ảnh</h3>
-      <p>Nguồn gợi ý: <strong>${esc(result.name)}</strong>. Lấy tối đa 5 ảnh để xem có đúng chủ đề trước khi thêm vào dataset.</p>
-      <button class="button primary" data-sample-action="take" data-platform="${esc(result.platform)}" data-dataset="${esc(result.dataset_id)}" ${busy?"disabled":""}>${busy===result.dataset_id?"Đang lấy ảnh mẫu…":"Lấy ảnh mẫu từ nguồn gợi ý"}</button>`;
+      <p>Nguồn gợi ý: <strong>${esc(result.name)}</strong>. Kiểm tra lớp trên tối đa 5 ảnh mẫu trước khi thêm vào dataset.</p>
+      <button class="button primary" data-sample-action="take" data-platform="${esc(result.platform)}" data-dataset="${esc(result.dataset_id)}" ${busy?"disabled":""}>${busy===result.dataset_id?"Đang tải và lọc ảnh mẫu…":"Lấy ảnh mẫu từ nguồn gợi ý"}</button>`;
     const accepted = groups.find(canCollect);
     if (accepted && counts().all < dataset.target) return `<h3>Bước tiếp theo · Thu thập thêm ảnh</h3><p>Đã có ${counts().all}/${dataset.target} ảnh. Tiếp tục với nguồn ${esc(accepted.dataset)}.</p>
       ${collectButton(accepted)}`;
@@ -110,16 +128,51 @@
   function notice() {
     return error ? `<p class="phase-error" role="alert">${esc(error)} ${button("retry","Thử lại thao tác vừa lỗi")}</p>` : "";
   }
-  function evidence() {
-    return notice()+groups.map(g => `<section class="panel source-panel sample-group" id="sample-${g.id}">
-      <h2>${esc(g.dataset)}</h2><p>${esc(g.info)} · ${({accepted:"Đã đưa vào dataset",rejected:"Đã loại",sampled:"Chờ chọn nguồn"})[g.status]}</p>
-      <div class="sample-grid">${g.images.map(preview).join("")}</div>
-      ${!g.images.length?'<p>Nguồn này chưa cung cấp ảnh mẫu. Quay lại bước tiếp theo để thử nguồn khác.</p><button class="button secondary" data-back-guide>Quay lại bước tiếp theo</button>':""}
+  function sampleCard(i) {
+    const {status, reason, matched_classes} = i.relevance;
+    const classSelect = dataset.classes.length > 1 ?
+      `<label>Lớp có trong ảnh<select data-relevance-class><option value="">Chọn lớp</option>
+        ${dataset.classes.map(name=>`<option>${esc(name)}</option>`).join("")}</select></label>` : "";
+    const reviewControls = status !== "matched" ?
+      `${classSelect}<div class="workflow-actions">
+        ${button("mark-relevance", "Xác nhận đúng lớp", `data-id="${i.id}" data-status="matched"`)}
+        ${status === "needs_review" ? button("mark-relevance", "Đánh dấu sai lớp", `data-id="${i.id}" data-status="rejected"`) : ""}
+      </div>` : "";
+    return `<article class="sample-evidence" data-sample-image>${preview(i)}
+      <p><span class="progress-status relevance-${status}" data-relevance-status="${status}">${relevanceLabels[status]}</span>
+      ${matched_classes.length ? `<span class="small">${esc(matched_classes.join(", "))}</span>` : ""}</p>
+      <p class="small muted">${esc(reason)}</p>
+      ${reviewControls}
+    </article>`;
+  }
+
+  function sourceEvidence(g) {
+    const matched = readyImages(g).length;
+    const pending = pendingImages(g).length;
+    const remaining = Math.max(0, dataset.target - counts().all);
+    const admissible = Math.min(matched, remaining);
+    const shown = [...pendingImages(g), ...g.images.filter(i=>i.relevance.status !== "needs_review")];
+    return `<section class="panel source-panel sample-group" id="sample-${g.id}">
+      <h2>${esc(g.dataset)}</h2><p>${esc(g.info)} · ${({accepted:"Đã chọn nguồn",rejected:"Đã loại",sampled:"Chờ chọn nguồn"})[g.status]}</p>
+      <p class="sample-summary"><strong>${matched}/${g.images.length} ảnh đúng lớp</strong>
+        · ${g.images.length-matched-pending} sai lớp · ${pending} cần duyệt${g.status==="accepted" ? ` · ${admittedImages(g).length} đã đưa vào dataset` : ""}</p>
+      <div class="sample-grid">${shown.slice(0,5).map(sampleCard).join("")}</div>
+      ${shown.length>5 ? `<details class="sample-evidence-more"><summary>Xem ${shown.length-5} ảnh còn lại</summary><div class="sample-grid">${shown.slice(5).map(sampleCard).join("")}</div></details>` : ""}
+      ${!g.images.length ? '<p>Nguồn này chưa cung cấp ảnh mẫu.</p>' : ""}
+      ${!matched && pending ? '<p>Chỉ ảnh đúng lớp mới được đưa vào dataset. Bạn có thể duyệt tay các ảnh đang chờ.</p>' : ""}
       ${g.reason ? `<p>${esc(g.reason)}</p>` : ""}
-      <div class="workflow-actions">${g.images.length && g.status !== "accepted" ? button("accept","Đưa "+g.images.length+" ảnh vào dataset",`data-id="${g.id}"`) : ""}
-      ${canCollect(g) && counts().all < dataset.target ? collectButton(g) : ""}
-      ${g.status === "accepted" ? '<a class="button primary" href="#review">Duyệt ảnh đã chọn</a>' : ""}
-      ${g.status !== "rejected" ? button("reject","Loại nguồn",`data-id="${g.id}"`) : ""}</div></section>`).join("");
+      <div class="workflow-actions">
+        ${admissible && g.status !== "accepted" ? button("accept",`Đưa ${admissible} ảnh vào dataset`,`data-id="${g.id}"`) : ""}
+        ${pending ? button("recheck",busy===`recheck-${g.id}`?"Đang lọc lại…":"Lọc lại ảnh cần duyệt",`data-id="${g.id}"`) : ""}
+        ${canCollect(g) && remaining ? collectButton(g) : ""}
+        ${admittedImages(g).length ? '<a class="button primary" href="#review">Duyệt ảnh đã chọn</a>' : ""}
+        ${!matched ? '<button class="button secondary" data-back-guide>Thử nguồn khác</button>' : ""}
+        ${g.status !== "rejected" ? button("reject","Loại nguồn",`data-id="${g.id}"`) : ""}</div></section>`;
+  }
+
+  function evidence() {
+    const stopped = collectionNote ? `<p class="phase-error" role="status">${esc(collectionNote)}</p>` : "";
+    return notice()+stopped+groups.map(sourceEvidence).join("");
   }
   function startCollection() {
     return dataset.plan ? '<a class="button primary" href="#sources">Chọn nguồn và lấy mẫu</a>' :
@@ -128,7 +181,7 @@
   function reviewGuide() {
     const {all,pending,verified} = counts();
     if (!all) return "";
-    const images = groups.filter(g=>g.status==="accepted").flatMap(g=>g.images);
+    const images = groups.filter(g=>g.status==="accepted").flatMap(admittedImages);
     const next = images.find(i=>i.review==="pending") || images.find(i=>i.review==="needs_edit");
     const remaining = Math.max(0,dataset.target-all);
     const link = (href,label) => `<a class="button primary" href="${href}">${label}</a>`;
@@ -145,11 +198,11 @@
     return `<section class="panel next-step" aria-label="Bước tiếp theo"><div><h2>${title}</h2><p>Đã thu thập ${all}/${dataset.target} ảnh · ${verified} ảnh xác nhận nhãn.</p></div><div class="workflow-actions">${action}</div></section>`;
   }
   function review() {
-    const accepted = groups.filter(g => g.status === "accepted");
+    const accepted = groups.filter(g => g.status === "accepted" && admittedImages(g).length);
     const status = {pending:"Chờ duyệt",verified:"Đã kiểm tra",needs_edit:"Cần sửa nhãn",irrelevant:"Sai chủ đề"};
     return `<h1>Kiểm tra ảnh và nhãn</h1>${notice()}${reviewGuide()}${accepted.length ? accepted.map(g =>
-      `<section class="panel source-panel"><h2>${esc(g.dataset)}</h2><div class="sample-grid">${g.images.map(i =>
-      `<article data-review-image id="review-${i.id}" tabindex="-1">${preview(i)}${annotationEditor(i)}<strong>${status[i.review]}</strong>
+      `<section class="panel source-panel"><h2>${esc(g.dataset)}</h2><div class="sample-grid">${admittedImages(g).map(i =>
+      `<article data-review-image id="review-${i.id}" tabindex="-1">${preview(i,true)}${annotationEditor(i)}<strong>${status[i.review]}</strong>
       <label>Ghi chú<input data-note="${i.id}" value="${esc(i.note)}" maxlength="500"></label>
       <div class="workflow-actions">${Object.entries(status).filter(([key])=>key!=="pending" && (key!=="verified" || ["classification","object_detection"].includes(dataset.requirement.requirement.task_type))).map(([key,name])=>
       button("inspect",name,`data-id="${i.id}" data-status="${key}"`)).join("")}</div></article>`).join("")}</div></section>`).join("") :
@@ -157,9 +210,19 @@
   }
   document.addEventListener("click", async event => {
     if (event.target.closest("[data-back-guide]")) {
+      const closestGroup = event.target.closest(".sample-group");
       const guide = document.querySelector("[aria-label='Tiến độ tìm nguồn']");
-      guide?.querySelector("button:not(:disabled)")?.focus();
-      guide?.scrollIntoView({block:"start"});
+      const next = guide?.querySelector("[data-sample-action='take'], [data-action='plan']");
+      const list = document.querySelector("#candidate-list");
+      if (next) {
+        next.focus();
+        guide.scrollIntoView({block:"start"});
+      } else if (list) {
+        list.querySelector("button:not(:disabled), a")?.focus();
+        list.scrollIntoView({block:"start"});
+      } else {
+        closestGroup?.scrollIntoView({block:"start"});
+      }
     }
     if (event.target.closest("[data-pause-collection]") && collection) {
       collection.paused = true; render(); return;
@@ -180,6 +243,19 @@
       await call("POST","",{platform,dataset_id:slug},slug);
       const g = groups.find(x=>x.dataset===slug && x.platform===platform);
       if (g) document.getElementById("sample-"+g.id)?.scrollIntoView();
+    } else if (action === "recheck") {
+      await call("POST","/"+id+"/recheck",null,"recheck-"+id);
+      document.getElementById("sample-"+id)?.scrollIntoView();
+    } else if (action === "mark-relevance") {
+      const input = b.closest("[data-sample-image]").querySelector("[data-relevance-class]");
+      const class_label = input?.value || null;
+      if (status === "matched" && input && !class_label) {
+        input.focus();
+        toast("Chọn lớp mục tiêu có trong ảnh."); return;
+      }
+      const groupId = b.closest(".sample-group").id;
+      await call("PUT","/images/"+id+"/relevance",{status,class_label},id);
+      document.getElementById(groupId)?.scrollIntoView();
     } else if (action === "collect") {
       await collectToTarget(id);
     } else if (action === "inspect") {
@@ -208,11 +284,11 @@
         ${counts().all?'<button class="button secondary" data-action="inspection-report">Xuất báo cáo kiểm định ảnh</button>':""}
         ${counts().all?'<a class="button primary" href="#review">Mở danh sách ảnh</a>':startCollection()}</section>`;
     }
-    const ready = groups.some(g=>g.status==="accepted" && g.images.some(i=>i.review==="verified" && i.edited?.boxes?.length));
+    const ready = groups.some(g=>g.status==="accepted" && admittedImages(g).some(i=>i.review==="verified" && i.edited?.boxes?.length));
     const r=auditResult;
     const pct = v=>v==null?"Chưa xác định":new Intl.NumberFormat("vi-VN",{style:"percent",maximumFractionDigits:1}).format(v);
     return `<h1>Đánh giá nhãn</h1><section class="panel source-panel"><h2>Đối chiếu bbox nguồn với nhãn đã duyệt</h2>
-      <p>Mỗi khung nguồn được ghép một lần với khung cùng tên lớp có IoU từ 0,5. Kết quả đo trên các ảnh đã duyệt của dataset này.</p>
+      <p>Mỗi khung nguồn thuộc lớp mục tiêu được ghép một lần với khung đã duyệt cùng lớp có IoU từ 0,5. Kết quả đo trên các ảnh đã duyệt của dataset này.</p>
       ${ready?'<button class="button primary" data-run-audit>Đánh giá bbox đã duyệt</button>':
       '<p>Cần ít nhất một ảnh đã kiểm tra lớp và bbox.</p>'}
       ${counts().all?'<a class="back-link" href="#review">Kiểm tra ảnh và nhãn</a>':startCollection()}
