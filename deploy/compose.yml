@@ -5,7 +5,9 @@ services:
     user: "${CV_AGENT_USER:-1000:1000}"
     env_file: ./shared/app.env
     ports:
-      - "127.0.0.1:${CV_AGENT_PORT:-8766}:8766"
+      - target: 8766
+        published: "${CV_AGENT_PORT:-8766}"
+        host_ip: "${CV_AGENT_BIND:-127.0.0.1}"
     volumes:
       - ./shared/data:/app/data
     healthcheck:

@@ -29,16 +29,14 @@ git -C "$repo" merge-base --is-ancestor HEAD "$target"
 git -C "$repo" merge --ff-only "$target"
 
 compose=(docker compose --project-name cv-agent --project-directory "$root" -f "$repo/deploy/compose.yml")
+if [[ -f "$shared/deploy.env" ]]; then
+    compose+=(--env-file "$shared/deploy.env")
+fi
 image="cv-agent:$target"
 container=$("${compose[@]}" ps --all -q web)
 previous=""
 if [[ -n "$container" ]]; then
     previous=$(docker inspect --format '{{.Config.Image}}' "$container")
-    healthy=$(docker inspect --format '{{.State.Health.Status}}' "$container")
-    if [[ "$previous" == "$image" && "$healthy" == healthy ]]; then
-        echo "CV-Agent is already healthy at $target."
-        exit 0
-    fi
 fi
 
 if ! docker image inspect "$image" >/dev/null 2>&1; then

@@ -40,6 +40,26 @@ ssh -N -L 8766:127.0.0.1:8766 user@server
 
 Sau đó mở [Dataset Agent](http://127.0.0.1:8766/).
 
+## Mở web cho máy khác trong LAN
+
+Trên server, chạy `ip -4 -br addr show scope global` và chọn địa chỉ IPv4
+trên card mạng mà máy khác truy cập được. Trong `shared/deploy.env`, lưu
+cấu hình sau và thay địa chỉ ví dụ bằng IP của server.
+
+```dotenv
+CV_AGENT_BIND=192.168.1.50
+CV_AGENT_PORT=8766
+```
+
+Chạy lại `bash repo/deploy/update.sh` từ thư mục chứa `repo/` và `shared/`.
+Sau đó mở `http://192.168.1.50:8766/` trên máy cùng mạng. File
+`shared/deploy.env` nằm ngoài checkout và được timer nạp lại khi cập nhật.
+Đổi `CV_AGENT_BIND` về `127.0.0.1` để trở lại chế độ SSH tunnel.
+
+Nếu cần truy cập từ Internet, đặt reverse proxy HTTPS có xác thực phía trước
+web. Cấu hình phụ thuộc vào tên miền và khả năng mở cổng hoặc tạo tunnel
+trên mạng của server.
+
 ## Tự cập nhật sau push hoặc merge
 
 ```bash
