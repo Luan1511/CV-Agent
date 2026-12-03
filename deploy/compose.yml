@@ -1,0 +1,16 @@
+services:
+  web:
+    image: ${CV_AGENT_IMAGE:-cv-agent:local}
+    restart: unless-stopped
+    user: "${CV_AGENT_USER:-1000:1000}"
+    env_file: ./shared/app.env
+    ports:
+      - "127.0.0.1:${CV_AGENT_PORT:-8766}:8766"
+    volumes:
+      - ./shared/data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8766/openapi.json', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 4
+      start_period: 5s

@@ -56,3 +56,7 @@ python -B -m unittest discover -s tests -p "test_phase*_api.py"
 ```
 
 Xem thêm [hướng dẫn web và kiểm thử trình duyệt](Dataset_Agent/docs/phase1-ui.md) và [thiết kế tổng thể của Dataset Agent](Dataset_Agent/project_overview.md).
+
+## Triển khai trên server
+
+Xem [hướng dẫn triển khai Docker và tự cập nhật từ nhánh main](deploy/README.md).

@@ -1,0 +1,11 @@
+**
+!requirements-web.txt
+!config.py
+!src/
+!src/**
+!frontend/
+!frontend/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*

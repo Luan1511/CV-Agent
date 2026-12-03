@@ -1,0 +1,8 @@
+[Unit]
+Description=Build and deploy CV-Agent when main changes
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cv-agent/repo
+ExecStart=/usr/bin/bash %h/cv-agent/repo/deploy/update.sh
+TimeoutStartSec=30min
