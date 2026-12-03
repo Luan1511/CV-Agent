@@ -1,0 +1,49 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python environments, caches and build output
+.venv/
+venv/
+.phase1-deps/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local datasets, generated results and model weights
+/Dataset_Agent/data/
+/Dataset_Agent/trysth/output/
+/Video_Agent/*.mp4
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.engine
+
+# Logs and OS metadata
+*.log
+.DS_Store
+Thumbs.db
+
+# Local copy of the design diagram
+/Dataset_Agent/flow.png

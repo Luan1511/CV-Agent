@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Giao diện minh họa xây dựng dataset, duyệt nhãn và so sánh thí nghiệm.">
+  <meta name="theme-color" content="#f7efe7">
+  <title>Dataset Agent</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./phase1.css">
+  <script src="./app.js" defer></script>
+  <script src="./phase1.js" defer></script>
+  <script src="./phase2.js" defer></script>
+  <script src="./phase3.js" defer></script>
+  <script src="./sample-editor.js" defer></script>
+  <script src="./samples.js" defer></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-6 9a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2l-6-9V3M7 15h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m4 4a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-2 2"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4m-1-7 4 4-13 13-6 2 2-6z"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>Dataset Agent</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#overview" data-nav="overview"><svg><use href="#i-home"/></svg>Tổng quan</a>
+        <a href="#sources" data-nav="sources"><svg><use href="#i-review"/></svg>Tìm nguồn</a>
+        <a href="#review" data-nav="review"><svg><use href="#i-review"/></svg>Duyệt nhãn</a>
+        <a href="#experiments" data-nav="experiments"><svg><use href="#i-lab"/></svg>Thí nghiệm</a>
+      </nav>
+      <div class="sidebar-foot"><span></span> <span id="workspace-mode">Không gian làm việc demo</span></div>
+    </aside>
+    <main class="workspace" id="workspace">
+      <header class="topbar"><label class="project-switch">Dataset<select id="dataset-switch" aria-label="Chọn dataset"><option value="traffic">Minh họa</option></select></label><strong id="dataset-name">Phương tiện đô thị</strong><span class="demo-tag"><span></span><strong id="data-mode" class="demo-label">Dữ liệu minh họa</strong></span></header>
+      <div id="screen"></div>
+    </main>
+  </div>
+  <dialog id="create-dialog" aria-labelledby="dialog-title">
+    <div id="phase1-content"></div>
+  </dialog>
+  <dialog id="plan-dialog" aria-labelledby="plan-title"><div id="plan-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
