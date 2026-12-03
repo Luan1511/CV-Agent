@@ -48,6 +48,7 @@ fi
 if CV_AGENT_IMAGE="$image" "${compose[@]}" up -d --no-build --wait --wait-timeout 75; then
     echo "CV-Agent deployed $target."
 else
+    "${compose[@]}" logs --tail 60 web >&2 || true
     if [[ -n "$previous" && "$previous" != "$image" ]]; then
         echo "Health check failed. Restoring $previous." >&2
         CV_AGENT_IMAGE="$previous" "${compose[@]}" up -d --no-build --wait --wait-timeout 75

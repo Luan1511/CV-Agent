@@ -6,5 +6,9 @@ RUN pip install --no-cache-dir -r requirements-web.txt
 COPY config.py .
 COPY src/ src/
 COPY frontend/ frontend/
+# A private checkout may have been created with umask 077.
+RUN chmod a+r config.py && chmod -R a+rX src frontend
+USER 65534:65534
+RUN python -c "from pathlib import Path; from src.api.phase1 import app; app.openapi(); Path('frontend/index.html').read_bytes()"
 EXPOSE 8766
 CMD ["python", "-m", "uvicorn", "src.api.phase1:app", "--host", "0.0.0.0", "--port", "8766"]
