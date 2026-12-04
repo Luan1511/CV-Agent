@@ -1,0 +1,891 @@
+{
+ "id": "r11",
+ "group": "local",
+ "task_type": "object_detection",
+ "classes": [
+  "xe_ba_gac"
+ ],
+ "terms": [
+  {
+   "name": "xe_ba_gac",
+   "en": "cargo tricycle",
+   "synonyms": [
+    "cargo trike",
+    "three-wheeled cargo motorcycle"
+   ],
+   "local": {
+    "vi": [
+     "xe ba gác"
+    ]
+   },
+   "context": [
+    "tricycle",
+    "vehicle"
+   ],
+   "avoid": [
+    "auto rickshaw"
+   ]
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "kaggle:shree0910/electric-vehicle-usage-2019-2026",
+   "kaggle:gianetan/bajaj-finance-limited-bajfinance",
+   "kaggle:siridheeraj/three-wheeler-vehicles-sales-dataset-india",
+   "kaggle:shalukaimbs/road-accident-data-by-vehicle-type",
+   "kaggle:tanzimmostafa14/dhaka-occluded-objects-dataset"
+  ],
+  "search_prior": [
+   "huggingface:vehicle-research/multi-weather_traffic_data",
+   "huggingface:thundarstrom/traffic-vehicle-detection",
+   "huggingface:amir-kazemi/aidovecl-vehicle-detection-classification-localization",
+   "huggingface:shravya11/vehicle-registration-plate",
+   "huggingface:PRAS4NTH/traffic-vehicle-detection",
+   "huggingface:visaitech/vehicle-mixed-traffic-detection",
+   "huggingface:titoruizh/Drone-Orthomosaic-Vehicles-Yolo-annotation",
+   "huggingface:SQiFeng/traffic-vehicle-detection",
+   "huggingface:tush16ar/traffic-vehicle-detection",
+   "huggingface:jasleen2737/vehicle-mixed-traffic-detection"
+  ],
+  "no_probe": [
+   "openverse:xe_ba_gac:cargo tricycle",
+   "wikimedia:xe_ba_gac:cargo tricycle",
+   "openverse:xe_ba_gac:xe ba gac",
+   "wikimedia:xe_ba_gac:xe ba gac"
+  ],
+  "full": [
+   "openverse:xe_ba_gac:cargo tricycle",
+   "wikimedia:xe_ba_gac:cargo tricycle",
+   "openverse:xe_ba_gac:xe ba gac",
+   "wikimedia:xe_ba_gac:xe ba gac"
+  ],
+  "full_no_ref": [
+   "openverse:xe_ba_gac:cargo tricycle",
+   "wikimedia:xe_ba_gac:cargo tricycle",
+   "openverse:xe_ba_gac:xe ba gac",
+   "wikimedia:xe_ba_gac:xe ba gac"
+  ]
+ },
+ "evidence": {
+  "kaggle:shree0910/electric-vehicle-usage-2019-2026": {
+   "key": "kaggle:shree0910/electric-vehicle-usage-2019-2026",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "shree0910/electric-vehicle-usage-2019-2026",
+   "name": "Plug & Play | Electric Vehicle Mobility Usage",
+   "url": "https://www.kaggle.com/datasets/shree0910/electric-vehicle-usage-2019-2026",
+   "license": "unknown",
+   "tags": [
+    "energy",
+    "transportation",
+    "classification",
+    "regression",
+    "synthetic"
+   ],
+   "downloads": 0,
+   "queries": [
+    "three wheeler"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": "EV usage, charging patterns, and range anxiety,infrastructure gaps and insights."
+  },
+  "kaggle:gianetan/bajaj-finance-limited-bajfinance": {
+   "key": "kaggle:gianetan/bajaj-finance-limited-bajfinance",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "gianetan/bajaj-finance-limited-bajfinance",
+   "name": "Bajaj Finance  Stock Market (NSE) dataset",
+   "url": "https://www.kaggle.com/datasets/gianetan/bajaj-finance-limited-bajfinance",
+   "license": "unknown",
+   "tags": [
+    "india",
+    "business",
+    "finance",
+    "lending",
+    "tabular",
+    "news",
+    "numpy"
+   ],
+   "downloads": 0,
+   "queries": [
+    "three wheeler"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": "NSE  Data 2 July 2002-22 July 2022"
+  },
+  "kaggle:siridheeraj/three-wheeler-vehicles-sales-dataset-india": {
+   "key": "kaggle:siridheeraj/three-wheeler-vehicles-sales-dataset-india",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "siridheeraj/three-wheeler-vehicles-sales-dataset-india",
+   "name": "Three Wheeler Vehicles sales dataset (India)",
+   "url": "https://www.kaggle.com/datasets/siridheeraj/three-wheeler-vehicles-sales-dataset-india",
+   "license": "unknown",
+   "tags": [
+    "india",
+    "automobiles and vehicles",
+    "intermediate",
+    "tabular",
+    "regression"
+   ],
+   "downloads": 0,
+   "queries": [
+    "three wheeler"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": "Comprehensive Dataset on Three-Wheeler Vehicle Sales in India "
+  },
+  "kaggle:shalukaimbs/road-accident-data-by-vehicle-type": {
+   "key": "kaggle:shalukaimbs/road-accident-data-by-vehicle-type",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "shalukaimbs/road-accident-data-by-vehicle-type",
+   "name": "Road Accident Data by Vehicle Type",
+   "url": "https://www.kaggle.com/datasets/shalukaimbs/road-accident-data-by-vehicle-type",
+   "license": "unknown",
+   "tags": [
+    "categorical",
+    "automobiles and vehicles",
+    "intermediate",
+    "clustering"
+   ],
+   "downloads": 0,
+   "queries": [
+    "three wheeler"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": "Road Accident Data by Vehicle Type and Provices in Sri Lanka - 2012"
+  },
+  "kaggle:tanzimmostafa14/dhaka-occluded-objects-dataset": {
+   "key": "kaggle:tanzimmostafa14/dhaka-occluded-objects-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "tanzimmostafa14/dhaka-occluded-objects-dataset",
+   "name": "Dhaka Occluded Objects Dataset ",
+   "url": "https://www.kaggle.com/datasets/tanzimmostafa14/dhaka-occluded-objects-dataset",
+   "license": "unknown",
+   "tags": [
+    "earth and nature",
+    "artificial intelligence",
+    "computer vision",
+    "deep learning",
+    "image",
+    "object detection"
+   ],
+   "downloads": 0,
+   "queries": [
+    "three wheeler"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "roadobjects",
+    "bicycle",
+    "bus",
+    "car",
+    "cng",
+    "motorcycle",
+    "other-vehicle",
+    "person",
+    "rickshaw"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2997,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2997+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 1 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (9 lớp: roadobjects, bicycle, bus, car, cng, motorcycle, other-vehicle, person, rickshaw) không có lớp yêu cầu.",
+     "value": 0.0
+    }
+   ],
+   "description": "An Object Detection Dataset with Diverse Occlusion Patterns"
+  },
+  "huggingface:vehicle-research/multi-weather_traffic_data": {
+   "key": "huggingface:vehicle-research/multi-weather_traffic_data",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "vehicle-research/multi-weather_traffic_data",
+   "name": "vehicle-research/multi-weather_traffic_data",
+   "url": "https://huggingface.co/datasets/vehicle-research/multi-weather_traffic_data",
+   "license": "cc-by-nc-4.0",
+   "tags": [
+    "task_categories:image-feature-extraction",
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-nc-4.0",
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "vehicle-re-identification",
+    "cross-view",
+    "traffic",
+    "adverse-weather",
+    "intelligent-transportation"
+   ],
+   "downloads": 45472,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 3.699,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 42254,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "access",
+     "ok": false,
+     "detail": "Dataset yêu cầu đăng nhập hoặc chấp nhận điều khoản trên Hugging Face.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "42254 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVN2V-Weather\n\t\n\nA multi-weather traffic vehicle re-identification dataset collected in Ho Chi\nMinh City, Vietnam, in May 2026, from two paired camera views of the same\ntraffic scene. Both cameras were positioned on a pedestrian footbridge over a\nnational highway: one faces approaching tr"
+  },
+  "huggingface:thundarstrom/traffic-vehicle-detection": {
+   "key": "huggingface:thundarstrom/traffic-vehicle-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "thundarstrom/traffic-vehicle-detection",
+   "name": "thundarstrom/traffic-vehicle-detection",
+   "url": "https://huggingface.co/datasets/thundarstrom/traffic-vehicle-detection",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "traffic",
+    "cctv",
+    "yolo",
+    "vehicle-detection",
+    "ua-detrac",
+    "smart-city"
+   ],
+   "downloads": 7416,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 3.581,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "car",
+    "bus",
+    "truck",
+    "van"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2815,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2815 ảnh rời, 0 tệp ZIP, 9403 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (4 lớp: car, bus, truck, van) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tEdge-AI Traffic Vehicle Detection (UA-DETRAC CCTV)\n\t\n\nPart of the Edge-AI Traffic & Vehicle Analytics System repository by thundarstrom.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nCurated and normalized 23,319 CCTV traffic images from fixed intersection surveillance cameras (UA-DETRAC benchmark). Co"
+  },
+  "huggingface:amir-kazemi/aidovecl-vehicle-detection-classification-localization": {
+   "key": "huggingface:amir-kazemi/aidovecl-vehicle-detection-classification-localization",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "amir-kazemi/aidovecl-vehicle-detection-classification-localization",
+   "name": "amir-kazemi/aidovecl-vehicle-detection-classification-localization",
+   "url": "https://huggingface.co/datasets/amir-kazemi/aidovecl-vehicle-detection-classification-localization",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "task_categories:image-classification",
+    "task_categories:image-to-image",
+    "task_categories:text-to-image",
+    "language:en",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "arxiv:2410.24116",
+    "doi:10.57967/hf/8444",
+    "region:us",
+    "transportation",
+    "autonomous-driving",
+    "traffic-surveillance",
+    "vehicle-image",
+    "synthetic",
+    "inpainting",
+    "outpainting"
+   ],
+   "downloads": 3955,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 3.54,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "coupe"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 9578,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 9578 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (1 lớp: coupe) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tAIDOVECL: AI-generated Dataset of Outpainted Vehicles for Eye-level Classification and Localization\n\t\n\n\n\nWe introduce an annotated AI-generated dataset of eye-level vehicle images using outpainting, offering versatile generation of diverse vehicle classes in varied contexts with pretrain"
+  },
+  "huggingface:shravya11/vehicle-registration-plate": {
+   "key": "huggingface:shravya11/vehicle-registration-plate",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "shravya11/vehicle-registration-plate",
+   "name": "shravya11/vehicle-registration-plate",
+   "url": "https://huggingface.co/datasets/shravya11/vehicle-registration-plate",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "computer-vision",
+    "vehicle-registration-plate",
+    "license-plate",
+    "registration-plates",
+    "open-images"
+   ],
+   "downloads": 2636,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 3.513,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 7953,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "7953 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVehicle Registration Plate Dataset\n\t\n\nThis repository contains multiple computer vision datasets for Vehicle Registration Plates (License Plates) sourced from the Open Images Dataset and programmatically harvested web collections.\n\n\t\n\t\t\n\t\n\t\n\t\t1. Vehicle Registration Plate Dataset (COCO/O"
+  },
+  "huggingface:PRAS4NTH/traffic-vehicle-detection": {
+   "key": "huggingface:PRAS4NTH/traffic-vehicle-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "PRAS4NTH/traffic-vehicle-detection",
+   "name": "PRAS4NTH/traffic-vehicle-detection",
+   "url": "https://huggingface.co/datasets/PRAS4NTH/traffic-vehicle-detection",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "traffic",
+    "cctv",
+    "yolo",
+    "vehicle-detection",
+    "ua-detrac",
+    "smart-city"
+   ],
+   "downloads": 2196,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 3.501,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "car",
+    "bus",
+    "truck",
+    "van"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2815,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2815 ảnh rời, 0 tệp ZIP, 9403 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (4 lớp: car, bus, truck, van) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tEdge-AI Traffic Vehicle Detection (UA-DETRAC CCTV)\n\t\n\nPart of the Edge-AI Traffic & Vehicle Analytics System repository by thundarstrom.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nCurated and normalized 23,319 CCTV traffic images from fixed intersection surveillance cameras (UA-DETRAC benchmark). Co"
+  },
+  "openverse:xe_ba_gac:cargo tricycle": {
+   "key": "openverse:xe_ba_gac:cargo tricycle",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "cargo tricycle",
+   "name": "Openverse · “cargo tricycle”",
+   "url": "https://openverse.org/search/image?q=cargo tricycle",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "cargo tricycle"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "xe_ba_gac"
+   ],
+   "class_map": {
+    "xe_ba_gac": "xe_ba_gac"
+   },
+   "mentions": [],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 7,
+    "message": "Tải 7/8 ảnh cho “cargo tricycle”.",
+    "relevant": 7,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.314,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.794,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈240.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "7/7 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:xe_ba_gac:cargo tricycle": {
+   "key": "wikimedia:xe_ba_gac:cargo tricycle",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "cargo tricycle",
+   "name": "Wikimedia Commons · “cargo tricycle”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=cargo tricycle",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "cargo tricycle"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "xe_ba_gac"
+   ],
+   "class_map": {
+    "xe_ba_gac": "xe_ba_gac"
+   },
+   "mentions": [],
+   "image_count": 200,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “cargo tricycle”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.3094,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.768,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "openverse:xe_ba_gac:xe ba gac": {
+   "key": "openverse:xe_ba_gac:xe ba gac",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "xe ba gác",
+   "name": "Openverse · “xe ba gác”",
+   "url": "https://openverse.org/search/image?q=xe ba gác",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "xe ba gác"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "xe_ba_gac"
+   ],
+   "class_map": {
+    "xe_ba_gac": "xe_ba_gac"
+   },
+   "mentions": [],
+   "image_count": 27,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “xe ba gác”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.2594,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.482,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈27.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:xe_ba_gac:xe ba gac": {
+   "key": "wikimedia:xe_ba_gac:xe ba gac",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "xe ba gác",
+   "name": "Wikimedia Commons · “xe ba gác”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=xe ba gác",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "xe ba gác"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "xe_ba_gac"
+   ],
+   "class_map": {
+    "xe_ba_gac": "xe_ba_gac"
+   },
+   "mentions": [],
+   "image_count": 5,
+   "inspected": true,
+   "probe": {
+    "n": 5,
+    "message": "Tải 5/5 ảnh cho “xe ba gác”.",
+    "relevant": 5,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.2204,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.259,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "5 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "5/5 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  }
+ },
+ "seconds": 60.5
+}

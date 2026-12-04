@@ -1,0 +1,987 @@
+{
+ "id": "r06",
+ "group": "common",
+ "task_type": "object_detection",
+ "classes": [
+  "pothole"
+ ],
+ "terms": [
+  {
+   "name": "pothole",
+   "en": "pothole",
+   "synonyms": [],
+   "local": {
+    "vi": [
+     "ổ gà"
+    ]
+   },
+   "context": [
+    "road damage",
+    "road"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:2ineddine/PotholeCrack2",
+   "huggingface:Ryukijano/Pothole-detection-Yolov8",
+   "huggingface:taroii/pothole-detection",
+   "huggingface:VarunVV/byates_potholes",
+   "huggingface:tuklu/potholes_garbage",
+   "huggingface:hf-vision/road-pothole-segmentation",
+   "huggingface:robiulhasanjisan88/road-pothole-segmentation",
+   "kaggle:andrewmvd/pothole-detection",
+   "kaggle:atulyakumar98/pothole-detection-dataset",
+   "kaggle:rajdalsaniya/pothole-detection-dataset"
+  ],
+  "search_prior": [
+   "huggingface:STAM/genova-road-damage",
+   "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "huggingface:Ryukijano/Pothole-detection-Yolov8",
+   "huggingface:manot/pothole-segmentation",
+   "huggingface:TamAko783/Unified_Road_Defect_Dataset",
+   "huggingface:Programmer-RD-AI/road-issues-detection-dataset",
+   "kaggle:anggadwisunarto/potholes-detection-yolov8",
+   "huggingface:clayrobotics/potholeai",
+   "kaggle:ashishkumarak/training-setzip",
+   "kaggle:juanjosemelo/road-damage-detection-baches"
+  ],
+  "no_probe": [
+   "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "kaggle:anggadwisunarto/potholes-detection-yolov8",
+   "kaggle:rajdalsaniya/pothole-detection-dataset",
+   "kaggle:jocelyndumlao/multi-weather-pothole-detection-mwpd",
+   "kaggle:raunakkesharwani/pothole-image-segmentation-dataset",
+   "kaggle:lorenzoarcioni/road-damage-dataset-potholes-cracks-and-manholes",
+   "huggingface:Dderedor/obstacles_on_the_road",
+   "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "huggingface:manot/pothole-segmentation",
+   "kaggle:abhinavkulshreshth/pothole-detection-dataset"
+  ],
+  "full": [
+   "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "kaggle:anggadwisunarto/potholes-detection-yolov8",
+   "kaggle:rajdalsaniya/pothole-detection-dataset",
+   "kaggle:jocelyndumlao/multi-weather-pothole-detection-mwpd",
+   "kaggle:raunakkesharwani/pothole-image-segmentation-dataset",
+   "kaggle:lorenzoarcioni/road-damage-dataset-potholes-cracks-and-manholes",
+   "huggingface:Dderedor/obstacles_on_the_road",
+   "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "huggingface:manot/pothole-segmentation",
+   "openverse:pothole:pothole"
+  ],
+  "full_no_ref": [
+   "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "kaggle:anggadwisunarto/potholes-detection-yolov8",
+   "kaggle:rajdalsaniya/pothole-detection-dataset",
+   "kaggle:jocelyndumlao/multi-weather-pothole-detection-mwpd",
+   "kaggle:raunakkesharwani/pothole-image-segmentation-dataset",
+   "kaggle:lorenzoarcioni/road-damage-dataset-potholes-cracks-and-manholes",
+   "huggingface:Dderedor/obstacles_on_the_road",
+   "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "huggingface:manot/pothole-segmentation",
+   "openverse:pothole:pothole"
+  ]
+ },
+ "evidence": {
+  "huggingface:2ineddine/PotholeCrack2": {
+   "key": "huggingface:2ineddine/PotholeCrack2",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "2ineddine/PotholeCrack2",
+   "name": "2ineddine/PotholeCrack2",
+   "url": "https://huggingface.co/datasets/2ineddine/PotholeCrack2",
+   "license": "unknown",
+   "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 6236,
+   "queries": [
+    "pothole"
+   ],
+   "prior": 1.569,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 65055,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 1.569).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 65055 ảnh trong config 'default'.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:Ryukijano/Pothole-detection-Yolov8": {
+   "key": "huggingface:Ryukijano/Pothole-detection-Yolov8",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Ryukijano/Pothole-detection-Yolov8",
+   "name": "Ryukijano/Pothole-detection-Yolov8",
+   "url": "https://huggingface.co/datasets/Ryukijano/Pothole-detection-Yolov8",
+   "license": "openrail",
+   "tags": [
+    "task_categories:object-detection",
+    "license:openrail",
+    "size_categories:n<1K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "code"
+   ],
+   "downloads": 4306,
+   "queries": [
+    "pothole"
+   ],
+   "prior": 5.045,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "0"
+   ],
+   "class_map": {},
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 300,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "300 ảnh rời, 0 tệp ZIP, 300 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (1 lớp: 0) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:taroii/pothole-detection": {
+   "key": "huggingface:taroii/pothole-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "taroii/pothole-detection",
+   "name": "taroii/pothole-detection",
+   "url": "https://huggingface.co/datasets/taroii/pothole-detection",
+   "license": "unknown",
+   "tags": [
+    "size_categories:n<1K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 3411,
+   "queries": [
+    "pothole"
+   ],
+   "prior": 3.03,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "no pothole",
+    "pothole"
+   ],
+   "class_map": {
+    "pothole": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 437,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 3.03).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 437 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: pothole → pothole.",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:VarunVV/byates_potholes": {
+   "key": "huggingface:VarunVV/byates_potholes",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "VarunVV/byates_potholes",
+   "name": "VarunVV/byates_potholes",
+   "url": "https://huggingface.co/datasets/VarunVV/byates_potholes",
+   "license": "unknown",
+   "tags": [
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 2614,
+   "queries": [
+    "pothole"
+   ],
+   "prior": 3.013,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "images",
+    "masks"
+   ],
+   "class_map": {},
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 1560,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 3.013).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 1560 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (2 lớp: images, masks) không có lớp yêu cầu.",
+     "value": 0.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tPothole-Segmentation Dataset\n\t\n\nThis dataset has been converted from YOLO segmentation format to HuggingFace format for semantic segmentation.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\n\nImages: RGB images in JPG format\nLabels: Grayscale PNG masks where pixel values correspond to class IDs\nClasses"
+  },
+  "huggingface:tuklu/potholes_garbage": {
+   "key": "huggingface:tuklu/potholes_garbage",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "tuklu/potholes_garbage",
+   "name": "tuklu/potholes_garbage",
+   "url": "https://huggingface.co/datasets/tuklu/potholes_garbage",
+   "license": "mit",
+   "tags": [
+    "license:mit",
+    "modality:image",
+    "modality:text",
+    "region:us"
+   ],
+   "downloads": 1697,
+   "queries": [
+    "pothole"
+   ],
+   "prior": 1.484,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "pothole"
+   ],
+   "class_map": {
+    "pothole": "pothole"
+   },
+   "mentions": [],
+   "image_count": 681,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 1.484).",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "681 ảnh rời, 0 tệp ZIP, 681 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: pothole → pothole.",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:STAM/genova-road-damage": {
+   "key": "huggingface:STAM/genova-road-damage",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "STAM/genova-road-damage",
+   "name": "STAM/genova-road-damage",
+   "url": "https://huggingface.co/datasets/STAM/genova-road-damage",
+   "license": "other",
+   "tags": [
+    "task_categories:object-detection",
+    "language:it",
+    "language:en",
+    "license:other",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "road-damage",
+    "pothole",
+    "crack",
+    "manhole",
+    "pavement",
+    "genova",
+    "italy",
+    "coco"
+   ],
+   "downloads": 554,
+   "queries": [
+    "road damage",
+    "road"
+   ],
+   "prior": 5.212,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "tombino",
+    "D40",
+    "D00",
+    "D10",
+    "D30"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2682,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 2682 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (5 lớp: tombino, D40, D00, D10, D30) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tGenova Road Damage\n\t\n\nEnglish summary. 2,682 street-level frames from two public YouTube driving videos recorded in Genoa (Italy), annotated with bounding boxes for 7 road-surface damage classes (longitudinal, transverse and alligator cracks, potholes, manholes/drains, patches, sealed cr"
+  },
+  "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized": {
+   "key": "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "name": "Pothole Detection Dataset: YOLOv11 Optimized",
+   "url": "https://www.kaggle.com/datasets/muskanverma24/pothole-detection-dataset-yolov11-optimized",
+   "license": "Attribution 4.0 International (CC BY 4.0)",
+   "tags": [
+    "computer vision",
+    "deep learning",
+    "image",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 2977,
+   "queries": [
+    "pothole detection",
+    "road damage detection"
+   ],
+   "prior": 5.147,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "pothole"
+   ],
+   "class_map": {
+    "pothole": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 2799,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2799+ ảnh, 0 ZIP, 198 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: pothole → pothole.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "3,900+ Road Images for Pothole Detection in YOLO11 Format"
+  },
+  "huggingface:manot/pothole-segmentation": {
+   "key": "huggingface:manot/pothole-segmentation",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "manot/pothole-segmentation",
+   "name": "manot/pothole-segmentation",
+   "url": "https://huggingface.co/datasets/manot/pothole-segmentation",
+   "license": "unknown",
+   "tags": [
+    "task_categories:object-detection",
+    "size_categories:n<1K",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "roboflow",
+    "roboflow2huggingface"
+   ],
+   "downloads": 462,
+   "queries": [
+    "pothole"
+   ],
+   "prior": 4.9,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "potholes",
+    "object",
+    "pothole"
+   ],
+   "class_map": {
+    "potholes": "pothole",
+    "pothole": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 819,
+   "inspected": true,
+   "probe": null,
+   "score": 0.4805,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 0.971,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 819 ảnh trong config 'full'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: potholes → pothole, pothole → pothole.",
+     "value": 1.0
+    }
+   ],
+   "description": "\n  \n\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Labels\n\t\n\n['potholes', 'object', 'pothole', 'potholes']\n\n\n\t\n\t\t\n\t\n\t\n\t\tNumber of Images\n\t\n\n{'valid': 157, 'test': 80, 'train': 582}\n\n\n\t\n\t\t\n\t\n\t\n\t\tHow to Use\n\t\n\n\nInstall datasets:\n\npip install datasets\n\n\nLoad the dataset:\n\nfrom datasets import load_dataset\n\nds = load_dataset(\"m"
+  },
+  "huggingface:TamAko783/Unified_Road_Defect_Dataset": {
+   "key": "huggingface:TamAko783/Unified_Road_Defect_Dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "TamAko783/Unified_Road_Defect_Dataset",
+   "name": "TamAko783/Unified_Road_Defect_Dataset",
+   "url": "https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset",
+   "license": "other",
+   "tags": [
+    "task_categories:object-detection",
+    "license:other",
+    "size_categories:10K<n<100K",
+    "format:webdataset",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:webdataset",
+    "library:mlcroissant",
+    "arxiv:2209.08538",
+    "region:us",
+    "road-damage",
+    "pavement-distress",
+    "pothole-detection",
+    "crack-detection",
+    "yolo",
+    "autonomous-driving",
+    "infrastructure"
+   ],
+   "downloads": 438,
+   "queries": [
+    "road"
+   ],
+   "prior": 4.896,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 57918,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'jpg', kiểu nhãn none, 57918 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tUnified Road Defect Dataset\n\t\n\nA merged, YOLO-format road-defect detection dataset that combines RDD-2022\n(primary, ground-level, 6 countries) with two supplementary aerial/drone\ndatasets — UAV-PDD2023 (China) and RoadDamageVision (China + Spain) —\ninto a single 4-class CRDDC schema.\n\nTh"
+  },
+  "kaggle:anggadwisunarto/potholes-detection-yolov8": {
+   "key": "kaggle:anggadwisunarto/potholes-detection-yolov8",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "anggadwisunarto/potholes-detection-yolov8",
+   "name": "Potholes-Detection-YOLOv8",
+   "url": "https://www.kaggle.com/datasets/anggadwisunarto/potholes-detection-yolov8",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "arts and entertainment",
+    "automobiles and vehicles",
+    "image",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 6358,
+   "queries": [
+    "pothole detection"
+   ],
+   "prior": 4.88,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "pothole"
+   ],
+   "class_map": {
+    "pothole": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 1581,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1581+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: pothole → pothole.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Annotated Pothole Detection Dataset for Object Detection Tasks"
+  },
+  "kaggle:rajdalsaniya/pothole-detection-dataset": {
+   "key": "kaggle:rajdalsaniya/pothole-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "rajdalsaniya/pothole-detection-dataset",
+   "name": "Pothole Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/rajdalsaniya/pothole-detection-dataset",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "law",
+    "computer vision",
+    "image",
+    "public safety"
+   ],
+   "downloads": 6643,
+   "queries": [
+    "pothole detection"
+   ],
+   "prior": 3.882,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "pothole"
+   ],
+   "class_map": {
+    "pothole": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 2067,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2067+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: pothole → pothole.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Detect Pothole On Road"
+  },
+  "kaggle:jocelyndumlao/multi-weather-pothole-detection-mwpd": {
+   "key": "kaggle:jocelyndumlao/multi-weather-pothole-detection-mwpd",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "jocelyndumlao/multi-weather-pothole-detection-mwpd",
+   "name": "Multi-Weather Pothole Detection (MWPD)",
+   "url": "https://www.kaggle.com/datasets/jocelyndumlao/multi-weather-pothole-detection-mwpd",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "education",
+    "image classification",
+    "image classification logits",
+    "image augmentation",
+    "image text detection"
+   ],
+   "downloads": 1049,
+   "queries": [
+    "pothole detection"
+   ],
+   "prior": 3.802,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Potholes"
+   ],
+   "class_map": {
+    "Potholes": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 2827,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2827+ ảnh, 0 ZIP, 171 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Potholes → pothole.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Detecting Potholes Accurately in Any Weather"
+  },
+  "kaggle:raunakkesharwani/pothole-image-segmentation-dataset": {
+   "key": "kaggle:raunakkesharwani/pothole-image-segmentation-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "raunakkesharwani/pothole-image-segmentation-dataset",
+   "name": "Pothole Image Segmentation Dataset",
+   "url": "https://www.kaggle.com/datasets/raunakkesharwani/pothole-image-segmentation-dataset",
+   "license": "Apache 2.0",
+   "tags": [
+    "pytorch",
+    "python",
+    "yolo",
+    "yolov8"
+   ],
+   "downloads": 184,
+   "queries": [
+    "road damage detection"
+   ],
+   "prior": 3.727,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Pothole"
+   ],
+   "class_map": {
+    "Pothole": "pothole"
+   },
+   "mentions": [
+    "pothole"
+   ],
+   "image_count": 1590,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 0,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1590+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Pothole → pothole.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Pixel-Level Pothole Detection for Real-World Road Safety"
+  }
+ },
+ "seconds": 50.6
+}

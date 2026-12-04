@@ -9,7 +9,7 @@
     --lab-warm: light-dark(#f4e4d7, #483026);
     --lab-green: light-dark(#405f3a, #a9ce99);
     --lab-green-bg: light-dark(#eaf0df, #2a3928);
-    color-scheme: light dark;
+    color-scheme: light;   /* The rest of the app is light-only. */
     min-width: 0;
     background: var(--lab-bg);
     color: var(--lab-text);

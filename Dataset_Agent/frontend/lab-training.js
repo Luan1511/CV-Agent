@@ -6,7 +6,20 @@
   const pct = value => fmt(value * 100) + "%";
   const esc = value => String(value ?? "").replace(/[&<>"']/g,
     char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const sources = {grounding_dino:"Nhãn tự động · Grounding DINO", coco:"Nhãn gốc · COCO"};
+  const sources = {grounding_dino:"Nhãn tự động · Grounding DINO", coco:"Nhãn gốc · COCO", agent:"Dataset do agent tạo"};
+  let agentVersions = null;
+  const versionKey = item => `${item.run_id}:${item.version}`;
+  // Exported agent versions the Lab can train on: detection, COCO or YOLO (the server checks the class).
+  async function loadAgentVersions() {
+    try {
+      const response = await fetch("/api/runs/versions", {cache:"no-store"});
+      const rows = response.ok ? await response.json() : [];
+      agentVersions = rows.filter(item => item.task_type === "object_detection" && ["COCO","YOLO"].includes(item.format));
+    } catch {
+      agentVersions = [];
+    }
+    return agentVersions;
+  }
   const stages = {queued:"Đang xếp lượt", labeling:"Đang tạo nhãn tự động", loading:"Đang tải Faster R-CNN",
     training:"Đang huấn luyện", validating:"Đang chấm validation", testing:"Đang chấm test"};
 
@@ -14,8 +27,16 @@
     const settings = {...defaults, ...experiment.training};
     const field = (name, label, min, max, step) =>
       `<label>${label}<input type="number" data-train="${name}" min="${min}" max="${max}" step="${step}" value="${esc(settings[name])}" required></label>`;
+    const agent = settings.label_source === "agent";
+    const versions = agentVersions || [];
+    const chosen = versions.some(item => versionKey(item) === settings.agent_version_key)
+      ? settings.agent_version_key : versions[0] && versionKey(versions[0]);
+    const agentField = !agent ? "" : `<label>Phiên bản dataset<select data-train="agent_version_key" required>${agentVersions === null
+      ? '<option value="">Đang tải…</option>' : versions.length ? versions.map(item => `<option value="${esc(versionKey(item))}"${versionKey(item) === chosen ? " selected" : ""}>${esc(item.run_name)} · v${item.version} · ${esc(item.format)} · ${fmt(item.counts?.images ?? 0)} ảnh</option>`).join("")
+      : '<option value="">Chưa có phiên bản COCO/YOLO nào</option>'}</select></label>`;
+    const coco = reference ? "COCO 2017 val · " + fmt(reference.images) + " ảnh" : "Chưa thấy tập COCO";
     return `<div class="field-grid">
-      <label>Tập ảnh<input value="${reference ? "COCO 2017 val · " + fmt(reference.images) + " ảnh" : "Chưa thấy tập COCO"}" readonly></label>
+      <label>Tập ảnh<input value="${agent ? "Train: dataset agent · Val/Test: " + coco : coco}" readonly></label>
       <label>Nguồn nhãn train<select data-train="label_source">${Object.entries(sources).map(([key,label]) =>
         `<option value="${key}"${settings.label_source === key ? " selected" : ""}>${label}</option>`).join("")}</select></label>
       ${field("epochs","Số epoch",1,100,1)}
@@ -23,10 +44,12 @@
       ${field("learning_rate","Learning rate",0.00001,0.05,"any")}
       ${field("seed","Seed chia tập",0,2147483647,1)}
       ${settings.label_source === "grounding_dino" ? field("teacher_threshold","Ngưỡng Grounding DINO",0,1,"any") : ""}
+      ${agentField}
       </div>
-      <p class="note">Chia ảnh khoảng 70% train, 15% validation, 15% test. Validation và test dùng nhãn COCO gốc.</p>
+      <p class="note">${agent ? "Train dùng toàn bộ ảnh của phiên bản (lớp xe máy). Validation và test là phần 15% + 15% của COCO 2017 val với nhãn gốc; agent chỉ lấy ảnh từ COCO train2017 nên không trùng ảnh."
+        : "Chia ảnh khoảng 70% train, 15% validation, 15% test. Validation và test dùng nhãn COCO gốc."}</p>
       <p id="lab-validation" role="alert" hidden></p>
-      <div class="actions"><button type="button" class="action primary" data-train-run${!reference || starting ? " disabled" : ""}>Bắt đầu huấn luyện</button></div>`;
+      <div class="actions"><button type="button" class="action primary" data-train-run${!reference || starting || (agent && !chosen) ? " disabled" : ""}>Bắt đầu huấn luyện</button></div>`;
   }
 
   function results(run) {
@@ -34,7 +57,8 @@
     const config = job?.config || defaults;
     const history = job?.history || [];
     const split = job?.split;
-    const details = `${esc(sources[config.label_source])} · ${config.epochs} epoch · Batch ${config.batch_size} · LR ${esc(config.learning_rate)} · Seed ${config.seed}`;
+    const origin = config.label_source === "agent" ? `${esc(sources.agent)} ${esc(config.agent_run_id)} v${esc(config.agent_version)}` : esc(sources[config.label_source]);
+    const details = `${origin} · ${config.epochs} epoch · Batch ${config.batch_size} · LR ${esc(config.learning_rate)} · Seed ${config.seed}`;
     const status = !job || job.status === "running"
       ? `<p role="status">${stages[job?.stage] || "Đang tải tiến độ"}${job?.epoch ? ` · Epoch ${job.epoch}/${config.epochs}` : ""}${["training","labeling"].includes(job?.stage) ? ` · ${job.completed}/${job.total} ${job.stage === "labeling" ? "ảnh" : "batch"}` : ""}</p>
         <progress class="train-progress" aria-label="Số epoch hoàn tất" max="${config.epochs}" value="${history.length}"></progress>`
@@ -124,5 +148,5 @@
     }
   }
 
-  window.labTraining = {setup, results, draw, defaults, sources};
+  window.labTraining = {setup, results, draw, defaults, sources, loadAgentVersions, versionKey};
 })();

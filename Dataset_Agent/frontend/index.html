@@ -8,15 +8,17 @@
   <title>Dataset Agent</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./phase1.css">
-  <link rel="stylesheet" href="./lab.css?v=2">
-  <script src="./lab-training.js?v=2" defer></script>
-  <script src="./lab.js" defer></script>
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./lab.css?v=3">
+  <link rel="stylesheet" href="./agent.css?v=4">
+  <script src="./lab-training.js?v=3" defer></script>
+  <script src="./lab.js?v=3" defer></script>
+  <script src="./agent-run.js?v=4" defer></script>
+  <script src="./app.js?v=5" defer></script>
   <script src="./phase1.js" defer></script>
   <script src="./phase2.js" defer></script>
   <script src="./phase3.js" defer></script>
   <script src="./sample-editor.js" defer></script>
-  <script src="./samples.js" defer></script>
+  <script src="./samples.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,6 +33,7 @@
     <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 6-2 2a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m4 4a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-2 2"/></symbol>
     <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-agent" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 5 4 4m-1-7 4 4-13 13-6 2 2-6z"/></symbol>
   </svg>
   <div class="shell">
@@ -38,7 +41,8 @@
       <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>Dataset Agent</a>
       <nav aria-label="Điều hướng chính">
         <a href="#overview" data-nav="overview"><svg><use href="#i-home"/></svg>Tổng quan</a>
-        <a href="#sources" data-nav="sources"><svg><use href="#i-review"/></svg>Tìm nguồn</a>
+        <a href="#agent" data-nav="agent"><svg><use href="#i-agent"/></svg>Agent thu thập</a>
+        <a href="#sources" data-nav="sources"><svg><use href="#i-review"/></svg>Tìm nguồn (thủ công)</a>
         <a href="#review" data-nav="review"><svg><use href="#i-review"/></svg>Duyệt nhãn</a>
         <a href="#lab" data-nav="lab"><svg><use href="#i-lab"/></svg>Lab</a>
         <a href="#experiments" data-nav="experiments"><svg><use href="#i-lab"/></svg>Thí nghiệm gán nhãn</a>

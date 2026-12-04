@@ -1,0 +1,748 @@
+{
+ "id": "r12",
+ "group": "local",
+ "task_type": "object_detection",
+ "classes": [
+  "phu_quoc_ridgeback"
+ ],
+ "terms": [
+  {
+   "name": "phu_quoc_ridgeback",
+   "en": "Phu Quoc ridgeback",
+   "synonyms": [
+    "ridgeback dog"
+   ],
+   "local": {
+    "vi": [
+     "chó Phú Quốc"
+    ]
+   },
+   "context": [
+    "dog"
+   ],
+   "avoid": [
+    "rhodesian ridgeback"
+   ]
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "kaggle:amandam1/120-dog-breeds-breed-classification",
+   "kaggle:paultimothymooney/best-in-show-data-about-dogs",
+   "kaggle:pvt961996/dogbreed"
+  ],
+  "search_prior": [
+   "huggingface:Dognellaf/russian-road-signs",
+   "huggingface:bohan666/cat-dog-yolo-dataset",
+   "huggingface:sankalpa1998/cat-dog-yolo-dataset",
+   "kaggle:abtinzandi/obstacle-detection-dataset",
+   "huggingface:dmtrpk/cat-dog-yolo-dataset",
+   "huggingface:Francesco/thermal-dogs-and-people-x6ejw",
+   "kaggle:bardiaardakanian/voc0712",
+   "kaggle:malaychand/coco-25-class-object-detection-yolo-datasets",
+   "kaggle:zicodiegorr/cat-and-dog-detection-dataset",
+   "huggingface:LibreYOLO/thermal-dogs-and-people-x6ejw"
+  ],
+  "no_probe": [
+   "wikimedia:phu_quoc_ridgeback:phu quoc ridgeback",
+   "wikimedia:phu_quoc_ridgeback:cho phu quoc",
+   "openverse:phu_quoc_ridgeback:cho phu quoc",
+   "openverse:phu_quoc_ridgeback:phu quoc ridgeback"
+  ],
+  "full": [
+   "wikimedia:phu_quoc_ridgeback:phu quoc ridgeback",
+   "wikimedia:phu_quoc_ridgeback:cho phu quoc",
+   "openverse:phu_quoc_ridgeback:phu quoc ridgeback"
+  ],
+  "full_no_ref": [
+   "wikimedia:phu_quoc_ridgeback:phu quoc ridgeback",
+   "wikimedia:phu_quoc_ridgeback:cho phu quoc",
+   "openverse:phu_quoc_ridgeback:phu quoc ridgeback"
+  ]
+ },
+ "evidence": {
+  "kaggle:amandam1/120-dog-breeds-breed-classification": {
+   "key": "kaggle:amandam1/120-dog-breeds-breed-classification",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "amandam1/120-dog-breeds-breed-classification",
+   "name": "120 Dog Breeds - classification",
+   "url": "https://www.kaggle.com/datasets/amandam1/120-dog-breeds-breed-classification",
+   "license": "unknown",
+   "tags": [
+    "animals",
+    "classification",
+    "cnn",
+    "image",
+    "tensorflow"
+   ],
+   "downloads": 0,
+   "queries": [
+    "ridgeback dog"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 3000,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "3000+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    }
+   ],
+   "description": "Dog breed classification - Stanford"
+  },
+  "kaggle:paultimothymooney/best-in-show-data-about-dogs": {
+   "key": "kaggle:paultimothymooney/best-in-show-data-about-dogs",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "paultimothymooney/best-in-show-data-about-dogs",
+   "name": "Best in Show (data about dogs)",
+   "url": "https://www.kaggle.com/datasets/paultimothymooney/best-in-show-data-about-dogs",
+   "license": "unknown",
+   "tags": [
+    "arts and entertainment",
+    "animals"
+   ],
+   "downloads": 0,
+   "queries": [
+    "ridgeback dog"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": "Stats about dogs grouped by breed"
+  },
+  "kaggle:pvt961996/dogbreed": {
+   "key": "kaggle:pvt961996/dogbreed",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "pvt961996/dogbreed",
+   "name": "dogbreed",
+   "url": "https://www.kaggle.com/datasets/pvt961996/dogbreed",
+   "license": "unknown",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "ridgeback dog"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:Dognellaf/russian-road-signs": {
+   "key": "huggingface:Dognellaf/russian-road-signs",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Dognellaf/russian-road-signs",
+   "name": "Dognellaf/russian-road-signs",
+   "url": "https://huggingface.co/datasets/Dognellaf/russian-road-signs",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:ru",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "traffic-signs",
+    "road-signs",
+    "yolo",
+    "computer-vision",
+    "russia"
+   ],
+   "downloads": 12319,
+   "queries": [
+    "dog"
+   ],
+   "prior": 3.614,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 64041,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 64041 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tДатасет размеченных знаков\n\t\n\nДатасет размеченных дорожных знаков для задач компьютерного зрения и детекции объектов.\n\n\t\n\t\t\n\t\n\t\n\t\tЗагрузка\n\t\n\nfrom huggingface_hub import snapshot_download\n\nsnapshot_download(\n    repo_id=\"Dognellaf/russian-road-signs\",\n    repo_type=\"dataset\",\n    local_d"
+  },
+  "huggingface:bohan666/cat-dog-yolo-dataset": {
+   "key": "huggingface:bohan666/cat-dog-yolo-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "bohan666/cat-dog-yolo-dataset",
+   "name": "bohan666/cat-dog-yolo-dataset",
+   "url": "https://huggingface.co/datasets/bohan666/cat-dog-yolo-dataset",
+   "license": "apache-2.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:apache-2.0",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "yolo",
+    "vision",
+    "biology"
+   ],
+   "downloads": 1732,
+   "queries": [
+    "dog"
+   ],
+   "prior": 3.486,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 938,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "938 ảnh rời, 0 tệp ZIP, 938 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tCat and Dog Detection Dataset (YOLO Format)\n\t\n\nThis dataset is designed for training and evaluating object detection models, specifically YOLOv8, YOLOv10, or YOLO11, to identify cats and dogs in images.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\nThe dataset follows the standard YOLO object detecti"
+  },
+  "huggingface:sankalpa1998/cat-dog-yolo-dataset": {
+   "key": "huggingface:sankalpa1998/cat-dog-yolo-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "sankalpa1998/cat-dog-yolo-dataset",
+   "name": "sankalpa1998/cat-dog-yolo-dataset",
+   "url": "https://huggingface.co/datasets/sankalpa1998/cat-dog-yolo-dataset",
+   "license": "apache-2.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:apache-2.0",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "yolo",
+    "vision",
+    "biology"
+   ],
+   "downloads": 835,
+   "queries": [
+    "dog"
+   ],
+   "prior": 3.438,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 938,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "938 ảnh rời, 0 tệp ZIP, 938 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tCat and Dog Detection Dataset (YOLO Format)\n\t\n\nThis dataset is designed for training and evaluating object detection models, specifically YOLOv8, YOLOv10, or YOLO11, to identify cats and dogs in images.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\nThe dataset follows the standard YOLO object detecti"
+  },
+  "kaggle:abtinzandi/obstacle-detection-dataset": {
+   "key": "kaggle:abtinzandi/obstacle-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "abtinzandi/obstacle-detection-dataset",
+   "name": "Obstacle Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/abtinzandi/obstacle-detection-dataset",
+   "license": "MIT",
+   "tags": [
+    "computer vision",
+    "image",
+    "yolo",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 10284,
+   "queries": [
+    "dog detection"
+   ],
+   "prior": 3.401,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench",
+    "Traffic Cone",
+    "Fire hydrant",
+    "Teraffic Barrel",
+    "Plant Pot",
+    "Electrical Box",
+    "Chair",
+    "Bicycle Rack"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 1629,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1629+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (25 lớp: Bike, Building, Car, Person, Stairs, Traffic sign, Electrical Pole, Road, Motorcycle, Dustbin, Dog, Manhole…) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "YOLO obstacle-detection dataset for indoor/outdoor enviroments and street scenes"
+  },
+  "huggingface:dmtrpk/cat-dog-yolo-dataset": {
+   "key": "huggingface:dmtrpk/cat-dog-yolo-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "dmtrpk/cat-dog-yolo-dataset",
+   "name": "dmtrpk/cat-dog-yolo-dataset",
+   "url": "https://huggingface.co/datasets/dmtrpk/cat-dog-yolo-dataset",
+   "license": "apache-2.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:apache-2.0",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "yolo",
+    "vision",
+    "biology"
+   ],
+   "downloads": 271,
+   "queries": [
+    "dog"
+   ],
+   "prior": 3.365,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 938,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "938 ảnh rời, 0 tệp ZIP, 938 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tCat and Dog Detection Dataset (YOLO Format)\n\t\n\nThis dataset is designed for training and evaluating object detection models, specifically YOLOv8, YOLOv10, or YOLO11, to identify cats and dogs in images.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\nThe dataset follows the standard YOLO object detecti"
+  },
+  "wikimedia:phu_quoc_ridgeback:phu quoc ridgeback": {
+   "key": "wikimedia:phu_quoc_ridgeback:phu quoc ridgeback",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "Phu Quoc ridgeback",
+   "name": "Wikimedia Commons · “Phu Quoc ridgeback”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Phu Quoc ridgeback",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "Phu Quoc ridgeback"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "phu_quoc_ridgeback"
+   ],
+   "class_map": {
+    "phu_quoc_ridgeback": "phu_quoc_ridgeback"
+   },
+   "mentions": [],
+   "image_count": 200,
+   "inspected": true,
+   "probe": {
+    "n": 1,
+    "message": "Tải 1/8 ảnh cho “Phu Quoc ridgeback”.",
+    "relevant": 1,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.3094,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.768,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "1/1 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:phu_quoc_ridgeback:cho phu quoc": {
+   "key": "wikimedia:phu_quoc_ridgeback:cho phu quoc",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "chó Phú Quốc",
+   "name": "Wikimedia Commons · “chó Phú Quốc”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=chó Phú Quốc",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "chó Phú Quốc"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "phu_quoc_ridgeback"
+   ],
+   "class_map": {
+    "phu_quoc_ridgeback": "phu_quoc_ridgeback"
+   },
+   "mentions": [],
+   "image_count": 200,
+   "inspected": true,
+   "probe": {
+    "n": 1,
+    "message": "Tải 1/8 ảnh cho “chó Phú Quốc”.",
+    "relevant": 1,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.3094,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.768,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "1/1 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "openverse:phu_quoc_ridgeback:cho phu quoc": {
+   "key": "openverse:phu_quoc_ridgeback:cho phu quoc",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "chó Phú Quốc",
+   "name": "Openverse · “chó Phú Quốc”",
+   "url": "https://openverse.org/search/image?q=chó Phú Quốc",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "chó Phú Quốc"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "phu_quoc_ridgeback"
+   ],
+   "class_map": {
+    "phu_quoc_ridgeback": "phu_quoc_ridgeback"
+   },
+   "mentions": [],
+   "image_count": 16,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": -1.0,
+    "availability": 0.41,
+    "license": 1.0
+   },
+   "status": "rejected",
+   "reject_reason": "Không tải được ảnh mẫu: Tải 0/8 ảnh cho “chó Phú Quốc”.",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "16 kết quả trang đầu, tổng ≈16.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không tải được ảnh mẫu: Tải 0/8 ảnh cho “chó Phú Quốc”.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "openverse:phu_quoc_ridgeback:phu quoc ridgeback": {
+   "key": "openverse:phu_quoc_ridgeback:phu quoc ridgeback",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "Phu Quoc ridgeback",
+   "name": "Openverse · “Phu Quoc ridgeback”",
+   "url": "https://openverse.org/search/image?q=Phu Quoc ridgeback",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "Phu Quoc ridgeback"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "phu_quoc_ridgeback"
+   ],
+   "class_map": {
+    "phu_quoc_ridgeback": "phu_quoc_ridgeback"
+   },
+   "mentions": [],
+   "image_count": 5,
+   "inspected": true,
+   "probe": {
+    "n": 1,
+    "message": "Tải 1/4 ảnh cho “Phu Quoc ridgeback”, bỏ 1 ảnh sai nghĩa/nhỏ.",
+    "relevant": 1,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.2204,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.259,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "5 kết quả trang đầu, tổng ≈5; 1 bị loại vì sai nghĩa/kích thước.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "1/1 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  }
+ },
+ "seconds": 64.2
+}

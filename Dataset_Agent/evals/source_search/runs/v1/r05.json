@@ -1,0 +1,1160 @@
+{
+ "id": "r05",
+ "group": "common",
+ "task_type": "object_detection",
+ "classes": [
+  "fire",
+  "smoke"
+ ],
+ "terms": [
+  {
+   "name": "fire",
+   "en": "fire",
+   "synonyms": [
+    "flame"
+   ],
+   "local": {
+    "vi": [
+     "lửa"
+    ]
+   },
+   "context": [
+    "wildfire"
+   ],
+   "avoid": [
+    "fire truck",
+    "fire hydrant"
+   ]
+  },
+  {
+   "name": "smoke",
+   "en": "smoke",
+   "synonyms": [],
+   "local": {
+    "vi": [
+     "khói"
+    ]
+   },
+   "context": [
+    "wildfire"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:FireCRT/CoinVE-200K",
+   "huggingface:yx21e/fire-eye-forecasts-preview",
+   "huggingface:betasecond/jimei-fire-smoke-yolo-dataset",
+   "huggingface:badsaarow/d-fire",
+   "huggingface:torq1/fire-fusion-cascades-500m",
+   "huggingface:lerobot/abc_130k_v3_smoke",
+   "huggingface:smokeviz/SmokeViz_orig",
+   "huggingface:baizhanquan/firesafety-fire-smoke",
+   "huggingface:sulabhkatiyar/gha-compute-smoke",
+   "huggingface:Vertex-Test/FireSmokeDataset"
+  ],
+  "search_prior": [
+   "huggingface:fireviewer/fireviewer_fire_smoke_flame_v3_native",
+   "kaggle:azimjaan21/fire-and-smoke-dataset-object-detection-yolo",
+   "huggingface:baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire",
+   "huggingface:Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset",
+   "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "kaggle:sayedgamal99/smoke-fire-detection-yolo",
+   "huggingface:Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset",
+   "huggingface:baizhanquan/firesafety-wildfire",
+   "huggingface:fireviewer/fire-smoke-detection-corpus-v1",
+   "huggingface:Hajorda/flameye-wildfire-detection"
+  ],
+  "no_probe": [
+   "kaggle:sayedgamal99/smoke-fire-detection-yolo",
+   "kaggle:roscoekerby/firesmoke-detection-yolo-v9",
+   "huggingface:athkot/fire-and-smoke-synthetic-10k",
+   "kaggle:melihh0/multi-scale-fire-smoke-and-flame-dataset",
+   "kaggle:simuletic/cctv-smoke-and-fire-emergency-detection-dataset",
+   "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "huggingface:fireviewer/v2.5-box-precise-and-multi-source-suplement",
+   "kaggle:metinmekiabullrahman/fire-detection",
+   "kaggle:ahemateja19bec1025/wildfiresmokedatasetyolo",
+   "huggingface:Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset"
+  ],
+  "full": [
+   "kaggle:roscoekerby/firesmoke-detection-yolo-v9",
+   "huggingface:athkot/fire-and-smoke-synthetic-10k",
+   "kaggle:melihh0/multi-scale-fire-smoke-and-flame-dataset",
+   "kaggle:simuletic/cctv-smoke-and-fire-emergency-detection-dataset",
+   "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "kaggle:sayedgamal99/smoke-fire-detection-yolo",
+   "huggingface:fireviewer/v2.5-box-precise-and-multi-source-suplement",
+   "kaggle:metinmekiabullrahman/fire-detection",
+   "kaggle:ahemateja19bec1025/wildfiresmokedatasetyolo",
+   "huggingface:Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset"
+  ],
+  "full_no_ref": [
+   "kaggle:roscoekerby/firesmoke-detection-yolo-v9",
+   "huggingface:athkot/fire-and-smoke-synthetic-10k",
+   "kaggle:melihh0/multi-scale-fire-smoke-and-flame-dataset",
+   "kaggle:simuletic/cctv-smoke-and-fire-emergency-detection-dataset",
+   "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "kaggle:sayedgamal99/smoke-fire-detection-yolo",
+   "huggingface:fireviewer/v2.5-box-precise-and-multi-source-suplement",
+   "kaggle:metinmekiabullrahman/fire-detection",
+   "kaggle:ahemateja19bec1025/wildfiresmokedatasetyolo",
+   "huggingface:Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset"
+  ]
+ },
+ "evidence": {
+  "huggingface:FireCRT/CoinVE-200K": {
+   "key": "huggingface:FireCRT/CoinVE-200K",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "FireCRT/CoinVE-200K",
+   "name": "FireCRT/CoinVE-200K",
+   "url": "https://huggingface.co/datasets/FireCRT/CoinVE-200K",
+   "license": "unknown",
+   "tags": [
+    "task_categories:video-to-video",
+    "task_categories:text-to-video",
+    "language:en",
+    "license:cc-by-nc-sa-4.0",
+    "size_categories:100K<n<1M",
+    "arxiv:2608.17566",
+    "region:us",
+    "video-editing",
+    "compositional-editing",
+    "instruction-guided",
+    "dataset",
+    "video-dataset"
+   ],
+   "downloads": 0,
+   "queries": [
+    "fire"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": "\n  \n\n\n  CoinVE-200K: A Large-Scale High-Quality Dataset for Compositional Instruction-Guided Video Editing\n\n\n\n\nFuchen Long, Cong Wang, Zitao Gao, Wenhao Zhong, Yu Cheng, Xiaolu Hou\nYan Li, Xiao Cao, Xinlong Sun†, Xi Chen✉, Yu Liu\n† Project Leader   ✉ Corresponding Author\nSmart Creation Platform Depa"
+  },
+  "huggingface:yx21e/fire-eye-forecasts-preview": {
+   "key": "huggingface:yx21e/fire-eye-forecasts-preview",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "yx21e/fire-eye-forecasts-preview",
+   "name": "yx21e/fire-eye-forecasts-preview",
+   "url": "https://huggingface.co/datasets/yx21e/fire-eye-forecasts-preview",
+   "license": "unknown",
+   "tags": [
+    "language:en",
+    "modality:geospatial",
+    "region:us",
+    "wildfire",
+    "geospatial",
+    "forecasts"
+   ],
+   "downloads": 0,
+   "queries": [
+    "fire"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "fire"
+   ],
+   "image_count": 909,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "909 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tFire-eye Forecast Preview\n\t\n\nPublished CONUS FireWx-FM forecasts from RAI Lab, using NOAA HRRR inputs. Four windows per issue: +12, +24, +36 and +48 hours.\nValues describe modeled active-fire occupancy within each 12-hour window. The original issue and window timestamps are retained.\nEac"
+  },
+  "huggingface:betasecond/jimei-fire-smoke-yolo-dataset": {
+   "key": "huggingface:betasecond/jimei-fire-smoke-yolo-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "betasecond/jimei-fire-smoke-yolo-dataset",
+   "name": "betasecond/jimei-fire-smoke-yolo-dataset",
+   "url": "https://huggingface.co/datasets/betasecond/jimei-fire-smoke-yolo-dataset",
+   "license": "unknown",
+   "tags": [
+    "modality:image",
+    "modality:text",
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "fire"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Fire",
+    "Smoke"
+   ],
+   "class_map": {
+    "Fire": "fire",
+    "Smoke": "smoke"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 10463,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "10463 ảnh rời, 0 tệp ZIP, 10463 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Fire → fire, Smoke → smoke.",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:badsaarow/d-fire": {
+   "key": "huggingface:badsaarow/d-fire",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "badsaarow/d-fire",
+   "name": "badsaarow/d-fire",
+   "url": "https://huggingface.co/datasets/badsaarow/d-fire",
+   "license": "unknown",
+   "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "fire"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "1 0.21622846781504987 0.7391304347826086 0.13689936536718042 0.1505016722408027",
+    "0 0.7672493100275989 0.2889072847682119 0.03679852805887764 0.054635761589403975"
+   ],
+   "class_map": {},
+   "mentions": [
+    "fire"
+   ],
+   "image_count": 21527,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 21527 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (2 lớp: 1 0.21622846781504987 0.7391304347826086 0.13689936536718042 0.1505016722408027, 0 0.7672493100275989 0.2889072847682119 0.03679852805887764 0.054635761589403975) không có lớp yêu cầu.",
+     "value": 0.0
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:torq1/fire-fusion-cascades-500m": {
+   "key": "huggingface:torq1/fire-fusion-cascades-500m",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "torq1/fire-fusion-cascades-500m",
+   "name": "torq1/fire-fusion-cascades-500m",
+   "url": "https://huggingface.co/datasets/torq1/fire-fusion-cascades-500m",
+   "license": "unknown",
+   "tags": [
+    "task_categories:image-segmentation",
+    "license:mit",
+    "size_categories:n<1K",
+    "format:parquet",
+    "modality:text",
+    "modality:geospatial",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "wildfire"
+   ],
+   "downloads": 0,
+   "queries": [
+    "fire"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "fire"
+   ],
+   "image_count": 1,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tFireFusion Cascades 500m\n\t\n\nDaily spatio-temporal datacube for wildfire ignition and cause prediction over the Eastern Cascades of Washington State, a 272 km square running from the Cascade crest through the Okanogan Highlands, the most fire-active terrain in the state. Ten geospatial pr"
+  },
+  "huggingface:fireviewer/fireviewer_fire_smoke_flame_v3_native": {
+   "key": "huggingface:fireviewer/fireviewer_fire_smoke_flame_v3_native",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "fireviewer/fireviewer_fire_smoke_flame_v3_native",
+   "name": "fireviewer/fireviewer_fire_smoke_flame_v3_native",
+   "url": "https://huggingface.co/datasets/fireviewer/fireviewer_fire_smoke_flame_v3_native",
+   "license": "unknown",
+   "tags": [
+    "task_categories:object-detection",
+    "task_categories:image-classification",
+    "size_categories:100K<n<1M",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "fireviewer",
+    "fire",
+    "smoke",
+    "wildfire",
+    "computer-vision",
+    "bounding-boxes"
+   ],
+   "downloads": 2464,
+   "queries": [
+    "fire",
+    "flame",
+    "smoke"
+   ],
+   "prior": 5.609,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "0",
+    "1"
+   ],
+   "class_map": {},
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 130444,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 130444 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (2 lớp: 0, 1) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\n\t\n\t\t\n\t\n\t\n\t\tFire & Smoke v3\n\t\n\nA native-image corpus for visible flame and smoke detection, with six additional image-level context categories.\n\n\t\n\t\t\nImages\nBounding boxes\nDetection classes\nContext categories\n\n\n\t\t\n130,444\n160,159\n2\n6\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset composition\n\t\n\n\n\n\t\n\t\t\nSplit\nImages\nShare"
+  },
+  "kaggle:azimjaan21/fire-and-smoke-dataset-object-detection-yolo": {
+   "key": "kaggle:azimjaan21/fire-and-smoke-dataset-object-detection-yolo",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "azimjaan21/fire-and-smoke-dataset-object-detection-yolo",
+   "name": "Fire & Smoke Dataset | Object Detection | YOLO",
+   "url": "https://www.kaggle.com/datasets/azimjaan21/fire-and-smoke-dataset-object-detection-yolo",
+   "license": "Community Data License Agreement - Permissive - Version 1.0",
+   "tags": [
+    "computer vision",
+    "image",
+    "yolo",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 7547,
+   "queries": [
+    "fire detection",
+    "wildfire detection",
+    "smoke detection"
+   ],
+   "prior": 5.488,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 3000,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "3000+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "Fire & Smoke Detection using YOLO"
+  },
+  "huggingface:baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire": {
+   "key": "huggingface:baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire",
+   "name": "baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire",
+   "url": "https://huggingface.co/datasets/baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "wildfire",
+    "fire",
+    "smoke",
+    "yolo",
+    "surveillance",
+    "safety"
+   ],
+   "downloads": 236,
+   "queries": [
+    "fire",
+    "flame",
+    "wildfire"
+   ],
+   "prior": 5.456,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 15615,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 15615 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tFlamEye — Wildfire Detection Dataset\n\t\n\nA merged, deduplicated, and augmented dataset for real-time wildfire detection (fire and smoke) from CCTV/surveillance cameras. Built to train YOLOv8m for early-stage fire detection.\n\n\t\n\t\t\n\t\n\t\n\t\tClasses\n\t\n\n\n\t\n\t\t\nID\nName\n\n\n\t\t\n0\nfire\n\n\n1\nsmoke\n\n\n\t\n\n\n"
+  },
+  "huggingface:Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset": {
+   "key": "huggingface:Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset",
+   "name": "Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset",
+   "url": "https://huggingface.co/datasets/Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset",
+   "license": "cc-by-nc-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-nc-4.0",
+    "size_categories:n<1K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "synthetic",
+    "cctv",
+    "security-camera",
+    "surveillance",
+    "computer-vision",
+    "object-detection",
+    "yolo",
+    "fire-detection",
+    "smoke-detection",
+    "fire-smoke-detection",
+    "early-fire-detection",
+    "public-safety",
+    "smart-city",
+    "coco",
+    "hard-negatives"
+   ],
+   "downloads": 2626,
+   "queries": [
+    "fire",
+    "smoke"
+   ],
+   "prior": 5.313,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 240,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 240 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tFire and Smoke Detection Dataset (CCTV, YOLO + COCO): free 240-image sample\n\t\n\nThis fire and smoke detection dataset is a free sample of 240 synthetic CCTV images of small, early-stage fires in public places, with YOLO bounding boxes for fire and smoke, for training and testing fire dete"
+  },
+  "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected": {
+   "key": "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "name": "KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "url": "https://huggingface.co/datasets/KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "license": "other",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "language:zh",
+    "license:other",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "doi:10.57967/hf/10880",
+    "region:us",
+    "fire-detection",
+    "smoke-detection",
+    "flame",
+    "fire-safety",
+    "dba-fire",
+    "object-detection",
+    "pascal-voc",
+    "yolo",
+    "keenforge"
+   ],
+   "downloads": 2189,
+   "queries": [
+    "fire",
+    "smoke"
+   ],
+   "prior": 5.301,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "flame",
+    "smoke"
+   ],
+   "class_map": {
+    "flame": "fire",
+    "smoke": "smoke"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 7692,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đã đọc 8/8 ảnh mẫu.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.75,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "7692 ảnh rời, 0 tệp ZIP, 3846 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: flame → fire, smoke → smoke.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDBA_Fire_Smoke-corrected\n\t\n\n\nFire and smoke detection — cleaned, de-duplicated, split and standardized version of the DBA-Fire dataset.\n火焰与烟雾检测 —— DBA-Fire 数据集的清理、去重、划分与规整版。\nEnglish · 中文\n\n\n\t\n\t\t\n\t\n\t\n\t\tEnglish\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tWhat is this?\n\t\n\nA cleaned, de-duplicated, split and standardized"
+  },
+  "kaggle:sayedgamal99/smoke-fire-detection-yolo": {
+   "key": "kaggle:sayedgamal99/smoke-fire-detection-yolo",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "sayedgamal99/smoke-fire-detection-yolo",
+   "name": "Smoke-Fire-Detection-YOLO",
+   "url": "https://www.kaggle.com/datasets/sayedgamal99/smoke-fire-detection-yolo",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "earth and nature",
+    "computer vision",
+    "classification",
+    "public safety",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 62009,
+   "queries": [
+    "fire detection",
+    "smoke detection"
+   ],
+   "prior": 5.279,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "smoke",
+    "fire"
+   ],
+   "class_map": {
+    "smoke": "smoke",
+    "fire": "fire"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 2999,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 0,
+    "relevant": 4,
+    "uncertain": 0,
+    "rate": 0.5
+   },
+   "score": 0.65,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.5,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2999+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Danh sách tệp chưa đầy đủ; nhãn YOLO được suy ra từ data.yaml và sẽ được kiểm tra khi tải ảnh mẫu.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: smoke → smoke, fire → fire.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "4/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.5
+    }
+   ],
+   "description": "Smoke and Fire Detection Dataset for YOLO"
+  },
+  "kaggle:roscoekerby/firesmoke-detection-yolo-v9": {
+   "key": "kaggle:roscoekerby/firesmoke-detection-yolo-v9",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "roscoekerby/firesmoke-detection-yolo-v9",
+   "name": "Fire/Smoke Detection YOLO v9",
+   "url": "https://www.kaggle.com/datasets/roscoekerby/firesmoke-detection-yolo-v9",
+   "license": "CC BY-SA 4.0",
+   "tags": [
+    "earth and nature",
+    "object detection"
+   ],
+   "downloads": 5793,
+   "queries": [
+    "fire detection",
+    "smoke detection"
+   ],
+   "prior": 5.176,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "fire",
+    "smoke"
+   ],
+   "class_map": {
+    "fire": "fire",
+    "smoke": "smoke"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 2255,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2255+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: fire → fire, smoke → smoke.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Where there is smoke, there is fire. 🔥💨 (mostly)"
+  },
+  "huggingface:athkot/fire-and-smoke-synthetic-10k": {
+   "key": "huggingface:athkot/fire-and-smoke-synthetic-10k",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "athkot/fire-and-smoke-synthetic-10k",
+   "name": "athkot/fire-and-smoke-synthetic-10k",
+   "url": "https://huggingface.co/datasets/athkot/fire-and-smoke-synthetic-10k",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "task_categories:image-segmentation",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "synthetic",
+    "synthetic-data",
+    "object-detection",
+    "yolo",
+    "flux",
+    "sam3",
+    "aionvis",
+    "fire-detection",
+    "smoke-detection",
+    "wildfire"
+   ],
+   "downloads": 152,
+   "queries": [
+    "fire",
+    "smoke"
+   ],
+   "prior": 5.128,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "fire",
+    "smoke"
+   ],
+   "class_map": {
+    "fire": "fire",
+    "smoke": "smoke"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 9974,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ athkot/fire-and-smoke-synthetic-10k.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 9974 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: fire → fire, smoke → smoke.",
+     "value": 1.0
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tFire and Smoke Synthetic 10k\n\t\n\n\n9,974 AI-generated images with 68,618 labels (boxes + masks) for fire and smoke. No real\nphoto and no human label went into it, and every label was checked by a vision-language critic.\nMade with aionVIS, an open-source tool where you\ndescribe what a detec"
+  },
+  "kaggle:melihh0/multi-scale-fire-smoke-and-flame-dataset": {
+   "key": "kaggle:melihh0/multi-scale-fire-smoke-and-flame-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "melihh0/multi-scale-fire-smoke-and-flame-dataset",
+   "name": "Multi-Scale-Fire-Smoke-and-Flame-Dataset",
+   "url": "https://www.kaggle.com/datasets/melihh0/multi-scale-fire-smoke-and-flame-dataset",
+   "license": "CC BY-NC-SA 4.0",
+   "tags": [
+    "earth and nature",
+    "computer vision",
+    "image",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 1906,
+   "queries": [
+    "flame detection"
+   ],
+   "prior": 4.828,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "smoke",
+    "fire"
+   ],
+   "class_map": {
+    "smoke": "smoke",
+    "fire": "fire"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 2999,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.85,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 0.85
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2999+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Danh sách tệp chưa đầy đủ; nhãn YOLO được suy ra từ data.yaml và sẽ được kiểm tra khi tải ảnh mẫu.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: smoke → smoke, fire → fire.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Multi-scale dataset for fire, flame, and smoke detection."
+  },
+  "kaggle:simuletic/cctv-smoke-and-fire-emergency-detection-dataset": {
+   "key": "kaggle:simuletic/cctv-smoke-and-fire-emergency-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "simuletic/cctv-smoke-and-fire-emergency-detection-dataset",
+   "name": "CCTV Smoke & Fire Detection Dataset (YOLO)",
+   "url": "https://www.kaggle.com/datasets/simuletic/cctv-smoke-and-fire-emergency-detection-dataset",
+   "license": "CC BY-NC-SA 4.0",
+   "tags": [
+    "computer vision",
+    "public safety",
+    "vision transformer",
+    "yolo",
+    "yolov8"
+   ],
+   "downloads": 1723,
+   "queries": [
+    "fire detection",
+    "wildfire detection",
+    "smoke detection"
+   ],
+   "prior": 4.424,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "fire",
+    "smoke"
+   ],
+   "class_map": {
+    "fire": "fire",
+    "smoke": "smoke"
+   },
+   "mentions": [
+    "fire",
+    "smoke"
+   ],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.7625,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.794,
+    "license": 0.85
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "240 ảnh, 0 ZIP, 239 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: fire → fire, smoke → smoke.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "240 CCTV images of small, early fires, with YOLO fire and smoke boxes"
+  }
+ },
+ "seconds": 55.4
+}

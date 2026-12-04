@@ -1,0 +1,736 @@
+{
+ "id": "r10",
+ "group": "local",
+ "task_type": "object_detection",
+ "classes": [
+  "non_la"
+ ],
+ "terms": [
+  {
+   "name": "non_la",
+   "en": "conical hat",
+   "synonyms": [
+    "asian conical hat",
+    "vietnamese conical hat"
+   ],
+   "local": {
+    "vi": [
+     "nón lá"
+    ]
+   },
+   "context": [
+    "hat"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "kaggle:cthng123/hate-speech-detection-vietnamese",
+   "kaggle:quocdatlam/ppe-unified-v1fix-v11",
+   "kaggle:namnguyenviethoang/vietnamese-food-composition-table-2007"
+  ],
+  "search_prior": [
+   "huggingface:Voxel51/hard-hat-detection",
+   "huggingface:hoangbang/hard-hat-heroes",
+   "huggingface:steven0226/safesynth-hard-hat",
+   "huggingface:keremberke/hard-hat-detection",
+   "kaggle:adilshamim8/safety-helmet-detection-for-construction-sites",
+   "kaggle:ngkhtrf/hard-hat-detection-yolov8",
+   "huggingface:yatin-superintelligence/White-Hat-Security-Agent-Prompts-600K",
+   "kaggle:muhammetzahitaydn/hardhat-vest-dataset-v3",
+   "kaggle:andrewmvd/hard-hat-detection",
+   "kaggle:trainingdatapro/helmet-detection"
+  ],
+  "no_probe": [
+   "openverse:non_la:conical hat",
+   "wikimedia:non_la:conical hat",
+   "wikimedia:non_la:non la",
+   "openverse:non_la:non la"
+  ],
+  "full": [
+   "openverse:non_la:conical hat",
+   "wikimedia:non_la:conical hat",
+   "wikimedia:non_la:non la",
+   "openverse:non_la:non la"
+  ],
+  "full_no_ref": [
+   "openverse:non_la:conical hat",
+   "wikimedia:non_la:conical hat",
+   "wikimedia:non_la:non la",
+   "openverse:non_la:non la"
+  ]
+ },
+ "evidence": {
+  "kaggle:cthng123/hate-speech-detection-vietnamese": {
+   "key": "kaggle:cthng123/hate-speech-detection-vietnamese",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "cthng123/hate-speech-detection-vietnamese",
+   "name": "Hate Speech Detection Vietnamese",
+   "url": "https://www.kaggle.com/datasets/cthng123/hate-speech-detection-vietnamese",
+   "license": "Attribution 4.0 International (CC BY 4.0)",
+   "tags": [
+    "nlp",
+    "classification",
+    "social networks"
+   ],
+   "downloads": 388,
+   "queries": [
+    "hat detection"
+   ],
+   "prior": -2.741,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ -2.741).",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "kaggle:quocdatlam/ppe-unified-v1fix-v11": {
+   "key": "kaggle:quocdatlam/ppe-unified-v1fix-v11",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "quocdatlam/ppe-unified-v1fix-v11",
+   "name": "PPE-Unified v1-fix and v1.1",
+   "url": "https://www.kaggle.com/datasets/quocdatlam/ppe-unified-v1fix-v11",
+   "license": "unknown",
+   "tags": [
+    "computer vision",
+    "object detection"
+   ],
+   "downloads": 0,
+   "queries": [
+    "vietnamese hat"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "helmet",
+    "no_helmet",
+    "vest",
+    "no_vest",
+    "gloves",
+    "no_gloves",
+    "goggles",
+    "no_goggles",
+    "boots",
+    "no_boots",
+    "mask",
+    "no_mask"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 1795,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1795+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (12 lớp: helmet, no_helmet, vest, no_vest, gloves, no_gloves, goggles, no_goggles, boots, no_boots, mask, no_mask) không có lớp yêu cầu.",
+     "value": 0.0
+    }
+   ],
+   "description": "Same corrected pool; v1 split vs near-duplicate-aware v1.1 split"
+  },
+  "kaggle:namnguyenviethoang/vietnamese-food-composition-table-2007": {
+   "key": "kaggle:namnguyenviethoang/vietnamese-food-composition-table-2007",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "namnguyenviethoang/vietnamese-food-composition-table-2007",
+   "name": "Vietnamese Food Composition Table 2007",
+   "url": "https://www.kaggle.com/datasets/namnguyenviethoang/vietnamese-food-composition-table-2007",
+   "license": "unknown",
+   "tags": [
+    "nutrition",
+    "health",
+    "food",
+    "vietnamese"
+   ],
+   "downloads": 0,
+   "queries": [
+    "vietnamese hat"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv, .json.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh (dataset dạng bảng hoặc văn bản). Định dạng: .csv, .json.",
+     "value": null
+    }
+   ],
+   "description": "Nutrient values for 526 Vietnamese foods across 86 nutrients"
+  },
+  "huggingface:Voxel51/hard-hat-detection": {
+   "key": "huggingface:Voxel51/hard-hat-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Voxel51/hard-hat-detection",
+   "name": "Voxel51/hard-hat-detection",
+   "url": "https://huggingface.co/datasets/Voxel51/hard-hat-detection",
+   "license": "cc0-1.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc0-1.0",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "library:fiftyone",
+    "region:us",
+    "fiftyone",
+    "image",
+    "object-detection"
+   ],
+   "downloads": 4541,
+   "queries": [
+    "hat"
+   ],
+   "prior": 5.049,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 5001,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 5001 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for hard-hat-detection\n\t\n\nThis dataset, contains 5000 images with bounding box annotations in the PASCAL VOC format for these 3 classes:\n\nHelmet\nPerson\nHead\n\n\nThis is a FiftyOne dataset with 5000 samples.\n\n\t\n\t\t\n\t\n\t\n\t\tInstallation\n\t\n\nIf you haven't already, install FiftyOne:\n"
+  },
+  "huggingface:hoangbang/hard-hat-heroes": {
+   "key": "huggingface:hoangbang/hard-hat-heroes",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "hoangbang/hard-hat-heroes",
+   "name": "hoangbang/hard-hat-heroes",
+   "url": "https://huggingface.co/datasets/hoangbang/hard-hat-heroes",
+   "license": "other",
+   "tags": [
+    "task_categories:object-detection",
+    "license:other",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "image",
+    "data-visualization",
+    "challenge"
+   ],
+   "downloads": 3137,
+   "queries": [
+    "hat"
+   ],
+   "prior": 5.024,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "0",
+    "1",
+    "2"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 5000,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 5000 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (3 lớp: 0, 1, 2) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tHard Hat Heroes: Construction Safety Detection\n\t\n\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nA public, viewer-ready educational challenge dataset. Host-only scoring data and hidden targets are excluded.\n\n\t\n\t\t\n\t\n\t\n\t\tSplits\n\t\n\n\n\t\n\t\t\nSplit\nExamples\nDescription\n\n\n\t\t\ntrain\n4,000\nLabeled training data\n\n\n"
+  },
+  "huggingface:steven0226/safesynth-hard-hat": {
+   "key": "huggingface:steven0226/safesynth-hard-hat",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "steven0226/safesynth-hard-hat",
+   "name": "steven0226/safesynth-hard-hat",
+   "url": "https://huggingface.co/datasets/steven0226/safesynth-hard-hat",
+   "license": "cc0-1.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc0-1.0",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "computer-vision",
+    "object-detection",
+    "synthetic-data",
+    "construction-safety",
+    "hard-hat"
+   ],
+   "downloads": 1651,
+   "queries": [
+    "hat"
+   ],
+   "prior": 4.983,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 6152,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 6152 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tSafeSynth Hard-Hat Synthetic Data\n\t\n\nSafeSynth is a controlled synthetic-data ablation for hard-hat detection. This\nrelease contains two equal-sized COCO annotation sets drawn from the same\n14,000-image candidate pool:\n\n\t\n\t\t\nRelease view\nImages\nAnnotations\nMeaning\n\n\n\t\t\nannotations_filter"
+  },
+  "huggingface:keremberke/hard-hat-detection": {
+   "key": "huggingface:keremberke/hard-hat-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "keremberke/hard-hat-detection",
+   "name": "keremberke/hard-hat-detection",
+   "url": "https://huggingface.co/datasets/keremberke/hard-hat-detection",
+   "license": "unknown",
+   "tags": [
+    "task_categories:object-detection",
+    "region:us",
+    "roboflow",
+    "roboflow2huggingface",
+    "Construction",
+    "Utilities",
+    "Manufacturing",
+    "Logistics",
+    "Ppe",
+    "Assembly Line",
+    "Warehouse",
+    "Factory",
+    "Damage Risk"
+   ],
+   "downloads": 3298,
+   "queries": [
+    "hat"
+   ],
+   "prior": 4.028,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 1,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1 ảnh rời, 4 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n  \n\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Labels\n\t\n\n['hardhat', 'no-hardhat']\n\n\n\t\n\t\t\n\t\n\t\n\t\tNumber of Images\n\t\n\n{'test': 2001, 'train': 13782, 'valid': 3962}\n\n\n\t\n\t\t\n\t\n\t\n\t\tHow to Use\n\t\n\n\nInstall datasets:\n\npip install datasets\n\n\nLoad the dataset:\n\nfrom datasets import load_dataset\n\nds = load_dataset(\"keremberke/hard-"
+  },
+  "kaggle:adilshamim8/safety-helmet-detection-for-construction-sites": {
+   "key": "kaggle:adilshamim8/safety-helmet-detection-for-construction-sites",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "adilshamim8/safety-helmet-detection-for-construction-sites",
+   "name": "Safety Helmet Detection for Construction Sites",
+   "url": "https://www.kaggle.com/datasets/adilshamim8/safety-helmet-detection-for-construction-sites",
+   "license": "Attribution 4.0 International (CC BY 4.0)",
+   "tags": [
+    "computer vision",
+    "image",
+    "public safety"
+   ],
+   "downloads": 961,
+   "queries": [
+    "hat detection"
+   ],
+   "prior": 2.798,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2998,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2998+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "Annotated images for hard hat detection in construction sites"
+  },
+  "openverse:non_la:conical hat": {
+   "key": "openverse:non_la:conical hat",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "conical hat",
+   "name": "Openverse · “conical hat”",
+   "url": "https://openverse.org/search/image?q=conical hat",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "conical hat"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "non_la"
+   ],
+   "class_map": {
+    "non_la": "non_la"
+   },
+   "mentions": [],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “conical hat”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.314,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.794,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈240.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:non_la:conical hat": {
+   "key": "wikimedia:non_la:conical hat",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "conical hat",
+   "name": "Wikimedia Commons · “conical hat”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=conical hat",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "conical hat"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "non_la"
+   ],
+   "class_map": {
+    "non_la": "non_la"
+   },
+   "mentions": [],
+   "image_count": 200,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “conical hat”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.3094,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.768,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:non_la:non la": {
+   "key": "wikimedia:non_la:non la",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "nón lá",
+   "name": "Wikimedia Commons · “nón lá”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=nón lá",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "nón lá"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "non_la"
+   ],
+   "class_map": {
+    "non_la": "non_la"
+   },
+   "mentions": [],
+   "image_count": 200,
+   "inspected": true,
+   "probe": {
+    "n": 7,
+    "message": "Tải 7/8 ảnh cho “nón lá”.",
+    "relevant": 7,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.3094,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.768,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "7/7 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "openverse:non_la:non la": {
+   "key": "openverse:non_la:non la",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "nón lá",
+   "name": "Openverse · “nón lá”",
+   "url": "https://openverse.org/search/image?q=nón lá",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "nón lá"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "non_la"
+   ],
+   "class_map": {
+    "non_la": "non_la"
+   },
+   "mentions": [],
+   "image_count": 123,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “nón lá”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.2971,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.698,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈123.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  }
+ },
+ "seconds": 40.4
+}

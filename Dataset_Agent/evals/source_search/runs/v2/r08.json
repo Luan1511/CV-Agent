@@ -1,0 +1,846 @@
+{
+ "id": "r08",
+ "group": "classification",
+ "task_type": "classification",
+ "classes": [
+  "bacterial_leaf_blight",
+  "brown_spot",
+  "leaf_smut"
+ ],
+ "terms": [
+  {
+   "name": "bacterial_leaf_blight",
+   "en": "bacterial leaf blight",
+   "synonyms": [
+    "leaf blight"
+   ],
+   "local": {
+    "vi": [
+     "bệnh bạc lá lúa"
+    ]
+   },
+   "context": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "avoid": []
+  },
+  {
+   "name": "brown_spot",
+   "en": "brown spot",
+   "synonyms": [],
+   "local": {
+    "vi": [
+     "bệnh đốm nâu lúa"
+    ]
+   },
+   "context": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "avoid": []
+  },
+  {
+   "name": "leaf_smut",
+   "en": "leaf smut",
+   "synonyms": [],
+   "local": {
+    "vi": [
+     "bệnh than đen lúa"
+    ]
+   },
+   "context": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:Project-AgML/rice_leaf_disease_classification_india",
+   "huggingface:Project-AgML/rice_leaf_disease_classification",
+   "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_bd",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_2",
+   "huggingface:minhhungg/rice-disease-dataset",
+   "huggingface:Project-AgML/rice_disease_classification_bangladesh",
+   "kaggle:tedisetiady/leaf-rice-disease-indonesia",
+   "kaggle:nirmalsankalana/rice-leaf-disease-image",
+   "kaggle:vbookshelf/rice-leaf-diseases"
+  ],
+  "search_prior": [
+   "huggingface:Project-AgML/uci_rice_leaf_diseases_classification",
+   "huggingface:Project-AgML/rice_leaf_disease_classification",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_2",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_india",
+   "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "huggingface:jason0303/rice_leaf_disease_classification_india",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_bd",
+   "huggingface:InriaXagriscienceFM/riceleafdiseases_classification",
+   "huggingface:Project-AgML/wild_rice_kernel_quality_classification",
+   "huggingface:Project-AgML/potato_leaf_blight"
+  ],
+  "no_probe": [
+   "huggingface:Project-AgML/uci_rice_leaf_diseases_classification",
+   "kaggle:vishalgorule/rice-leaf-diseases",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_2",
+   "huggingface:InriaXagriscienceFM/riceleafdiseases_classification",
+   "huggingface:Project-AgML/rice_leaf_bacterial_fungal",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_bd",
+   "kaggle:vbookshelf/rice-leaf-diseases",
+   "huggingface:Project-AgML/rice_leaf_disease_classification",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_india",
+   "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification"
+  ],
+  "full": [
+   "huggingface:Project-AgML/uci_rice_leaf_diseases_classification",
+   "kaggle:vishalgorule/rice-leaf-diseases",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_2",
+   "huggingface:InriaXagriscienceFM/riceleafdiseases_classification",
+   "huggingface:Project-AgML/rice_leaf_bacterial_fungal",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_bd",
+   "kaggle:vbookshelf/rice-leaf-diseases",
+   "huggingface:Project-AgML/rice_leaf_disease_classification",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_india",
+   "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification"
+  ],
+  "full_no_ref": [
+   "huggingface:Project-AgML/uci_rice_leaf_diseases_classification",
+   "kaggle:vishalgorule/rice-leaf-diseases",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_2",
+   "huggingface:InriaXagriscienceFM/riceleafdiseases_classification",
+   "huggingface:Project-AgML/rice_leaf_bacterial_fungal",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_bd",
+   "kaggle:vbookshelf/rice-leaf-diseases",
+   "huggingface:Project-AgML/rice_leaf_disease_classification",
+   "huggingface:Project-AgML/rice_leaf_disease_classification_india",
+   "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification"
+  ]
+ },
+ "evidence": {
+  "huggingface:Project-AgML/rice_leaf_disease_classification_india": {
+   "key": "huggingface:Project-AgML/rice_leaf_disease_classification_india",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/rice_leaf_disease_classification_india",
+   "name": "Project-AgML/rice_leaf_disease_classification_india",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_india",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 545,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 5.711,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Bacterialblight",
+    "Blast",
+    "Brownspot",
+    "Tungro"
+   ],
+   "class_map": {
+    "Brownspot": "brown_spot"
+   },
+   "mentions": [
+    "brown_spot"
+   ],
+   "image_count": 5932,
+   "inspected": true,
+   "probe": null,
+   "score": 0.2167,
+   "score_parts": {
+    "class_match": 0.333,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 5932 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Brownspot → brown_spot.",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRice Leaf Disease Classification India\n\t\n\nA dataset for disease classification of rice leaves. The dataset contains 5,932 images across 4 classes: Bacterialblight, Blast, Brownspot, Tungro.Images per class:\n\nBacterialblight: 1,584\nBlast: 1,440\nBrownspot: 1,600\nTungro: 1,308\n\nThis dataset"
+  },
+  "huggingface:Project-AgML/rice_leaf_disease_classification": {
+   "key": "huggingface:Project-AgML/rice_leaf_disease_classification",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/rice_leaf_disease_classification",
+   "name": "Project-AgML/rice_leaf_disease_classification",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification",
+   "license": "unknown",
+   "tags": [
+    "task_categories:image-classification",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:image",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 401,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 6.191,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Bacterial_Leaf_Blight",
+    "Brown_Spot",
+    "Healthy_Rice_Leaf",
+    "Leaf_Blast",
+    "Leaf_Scald",
+    "Sheath_Blight"
+   ],
+   "class_map": {
+    "Bacterial_Leaf_Blight": "bacterial_leaf_blight",
+    "Brown_Spot": "brown_spot"
+   },
+   "mentions": [
+    "bacterial_leaf_blight",
+    "brown_spot"
+   ],
+   "image_count": 3829,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Project-AgML/rice_leaf_disease_classification.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.5,
+   "score_parts": {
+    "class_match": 0.667,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 3829 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Bacterial_Leaf_Blight → bacterial_leaf_blight, Brown_Spot → brown_spot.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRice Leaf Disease Classification\n\t\n\nA dataset for image classification of Rice Leaf Disease Classification. The dataset contains 3,829 images across 6 classes: Bacterial_Leaf_Blight, Brown_Spot, Healthy_Rice_Leaf, Leaf_Blast, Leaf_Scald, Sheath_Blight.Images per class:\n\nBacterial_Leaf_Bl"
+  },
+  "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification": {
+   "key": "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "name": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "url": "https://huggingface.co/datasets/Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "arxiv:2309.07515",
+    "region:us"
+   ],
+   "downloads": 239,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 5.657,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Brown Spot",
+    "Browon Spot",
+    "Leaf Scaled",
+    "Rice Blast",
+    "Rice Tungro",
+    "Rice Turgro",
+    "Shath Blight",
+    "Sheath Blight"
+   ],
+   "class_map": {
+    "Brown Spot": "brown_spot"
+   },
+   "mentions": [
+    "brown_spot"
+   ],
+   "image_count": 1106,
+   "inspected": true,
+   "probe": null,
+   "score": 0.2167,
+   "score_parts": {
+    "class_match": 0.333,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 1106 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Brown Spot → brown_spot.",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDhan Shomadhan Rice Leaf Disease Classification\n\t\n\nThis dataset provides real-world RGB images of rice leaves affected by multiple disease symptoms, captured under natural agricultural conditions. It offers a practical resource for developing and evaluating computer vision models in agri"
+  },
+  "huggingface:Project-AgML/rice_leaf_disease_classification_bd": {
+   "key": "huggingface:Project-AgML/rice_leaf_disease_classification_bd",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/rice_leaf_disease_classification_bd",
+   "name": "Project-AgML/rice_leaf_disease_classification_bd",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_bd",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:n<1K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 163,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 5.132,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "bacterial_leaf_blight",
+    "brown_spot",
+    "healthy",
+    "leaf_blast",
+    "leaf_scald",
+    "narrow_brown_spot"
+   ],
+   "class_map": {
+    "bacterial_leaf_blight": "bacterial_leaf_blight",
+    "brown_spot": "brown_spot"
+   },
+   "mentions": [],
+   "image_count": 773,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Project-AgML/rice_leaf_disease_classification_bd.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.6543,
+   "score_parts": {
+    "class_match": 0.667,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.963,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 773 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: bacterial_leaf_blight → bacterial_leaf_blight, brown_spot → brown_spot.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRice Leaf Disease Classification Bd\n\t\n\nThis dataset features real RGB images of rice leaves collected in field environments across Bangladesh during the Aman 2025 rice season. Captured using a handheld iPhone 12 Pro, the images depict various disease conditions on rice leaves under natur"
+  },
+  "huggingface:Project-AgML/rice_leaf_disease_classification_2": {
+   "key": "huggingface:Project-AgML/rice_leaf_disease_classification_2",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/rice_leaf_disease_classification_2",
+   "name": "Project-AgML/rice_leaf_disease_classification_2",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_2",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 161,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 6.131,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Bacterial leaf blight",
+    "Brown spot",
+    "Leaf Blast"
+   ],
+   "class_map": {
+    "Bacterial leaf blight": "bacterial_leaf_blight",
+    "Brown spot": "brown_spot"
+   },
+   "mentions": [
+    "bacterial_leaf_blight",
+    "brown_spot"
+   ],
+   "image_count": 1914,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Project-AgML/rice_leaf_disease_classification_2.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.6667,
+   "score_parts": {
+    "class_match": 0.667,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 1914 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Bacterial leaf blight → bacterial_leaf_blight, Brown spot → brown_spot.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRice Leaf Disease Classification 2\n\t\n\nThis dataset provides real RGB images of rice leaves affected by various diseases, captured in typical agricultural field environments. The images reflect natural farming conditions and disease manifestations, offering a practical resource for develo"
+  },
+  "huggingface:Project-AgML/uci_rice_leaf_diseases_classification": {
+   "key": "huggingface:Project-AgML/uci_rice_leaf_diseases_classification",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/uci_rice_leaf_diseases_classification",
+   "name": "Project-AgML/uci_rice_leaf_diseases_classification",
+   "url": "https://huggingface.co/datasets/Project-AgML/uci_rice_leaf_diseases_classification",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:n<1K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 99,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 6.6,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "bacterial_leaf_blight",
+    "brown_spot",
+    "leaf_smut"
+   ],
+   "class_map": {
+    "bacterial_leaf_blight": "bacterial_leaf_blight",
+    "brown_spot": "brown_spot",
+    "leaf_smut": "leaf_smut"
+   },
+   "mentions": [
+    "bacterial_leaf_blight",
+    "brown_spot",
+    "leaf_smut"
+   ],
+   "image_count": 120,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Project-AgML/uci_rice_leaf_diseases_classification.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.8471,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.694,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 120 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: bacterial_leaf_blight → bacterial_leaf_blight, brown_spot → brown_spot, leaf_smut → leaf_smut.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tUci Rice Leaf Diseases Classification\n\t\n\nUCI Rice Leaf Diseases: 120 RGB photographs of infected rice leaves, 40 for each of three diseases (bacterial leaf blight, brown spot, leaf smut). Prajapati, Shah and Dabhi (Dharmsinh Desai University, Gujarat, India) sorted the leaves into diseas"
+  },
+  "kaggle:vishalgorule/rice-leaf-diseases": {
+   "key": "kaggle:vishalgorule/rice-leaf-diseases",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "vishalgorule/rice-leaf-diseases",
+   "name": "Rice Leaf Diseases",
+   "url": "https://www.kaggle.com/datasets/vishalgorule/rice-leaf-diseases",
+   "license": "MIT",
+   "tags": [
+    "agriculture",
+    "computer vision",
+    "cnn",
+    "image classification"
+   ],
+   "downloads": 8,
+   "queries": [
+    "leaf smut classification"
+   ],
+   "prior": 2.095,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Bacterial leaf blight",
+    "Brown spot",
+    "Leaf smut"
+   ],
+   "class_map": {
+    "Bacterial leaf blight": "bacterial_leaf_blight",
+    "Brown spot": "brown_spot",
+    "Leaf smut": "leaf_smut"
+   },
+   "mentions": [],
+   "image_count": 119,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.8465,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.693,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "119 ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Bacterial leaf blight → bacterial_leaf_blight, Brown spot → brown_spot, Leaf smut → leaf_smut.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "A small image dataset containing three rice leaf disease categories."
+  },
+  "huggingface:InriaXagriscienceFM/riceleafdiseases_classification": {
+   "key": "huggingface:InriaXagriscienceFM/riceleafdiseases_classification",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "InriaXagriscienceFM/riceleafdiseases_classification",
+   "name": "InriaXagriscienceFM/riceleafdiseases_classification",
+   "url": "https://huggingface.co/datasets/InriaXagriscienceFM/riceleafdiseases_classification",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "agml",
+    "agriculture",
+    "observation-level-leaf"
+   ],
+   "downloads": 38,
+   "queries": [
+    "rice leaf disease",
+    "rice"
+   ],
+   "prior": 5.039,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Bacterialblight",
+    "Brownspot",
+    "Leafsmut"
+   ],
+   "class_map": {
+    "Brownspot": "brown_spot",
+    "Leafsmut": "leaf_smut"
+   },
+   "mentions": [
+    "brown_spot",
+    "leaf_smut"
+   ],
+   "image_count": 4584,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ InriaXagriscienceFM/riceleafdiseases_classification.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.6667,
+   "score_parts": {
+    "class_match": 0.667,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 4584 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Brownspot → brown_spot, Leafsmut → leaf_smut.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRiceleafdiseases Classification\n\t\n\nRGB images of Rice, labelled with one class per image. The dataset contains 4,584 images across 3 classes: Bacterialblight, Brownspot, Leafsmut.\nThis dataset is indexed on https://project-agml.github.io/ as part of the AgML python library.\n\n\t\n\t\t\n\t\n\t\n\t\tS"
+  },
+  "huggingface:Project-AgML/rice_leaf_bacterial_fungal": {
+   "key": "huggingface:Project-AgML/rice_leaf_bacterial_fungal",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Project-AgML/rice_leaf_bacterial_fungal",
+   "name": "Project-AgML/rice_leaf_bacterial_fungal",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_bacterial_fungal",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 129,
+   "queries": [
+    "rice"
+   ],
+   "prior": 4.817,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Bacterial Leaf Blight",
+    "Brown Spot",
+    "Healthy Rice Leaf",
+    "Leaf Blast",
+    "Leaf scald",
+    "Narrow Brown Leaf Spot",
+    "Rice Hispa",
+    "Sheath Blight"
+   ],
+   "class_map": {
+    "Bacterial Leaf Blight": "bacterial_leaf_blight",
+    "Brown Spot": "brown_spot"
+   },
+   "mentions": [],
+   "image_count": 1701,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Project-AgML/rice_leaf_bacterial_fungal.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.6667,
+   "score_parts": {
+    "class_match": 0.667,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 1701 ảnh trong config 'raw'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Bacterial Leaf Blight → bacterial_leaf_blight, Brown Spot → brown_spot.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRice Leaf Bacterial Fungal\n\t\n\nThis dataset provides real-world RGB images of rice leaves affected by various bacterial and fungal diseases, captured in field conditions across Chapulia, Gazipur, Bangladesh during the Aman 2025 crop season. Images were collected using a handheld iPhone 12"
+  }
+ },
+ "seconds": 58.1
+}

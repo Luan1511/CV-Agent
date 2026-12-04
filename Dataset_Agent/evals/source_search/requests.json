@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "notes": "Bộ yêu cầu cố định để đo chất lượng tìm nguồn (RQ2). old_queries mô phỏng truy vấn đa ngôn ngữ mà luồng cũ sinh ra; r01 lấy đúng từ lượt chạy thật. class_terms là đầu ra mong đợi của bước phân tích yêu cầu mới.",
+  "requests": [
+    {
+      "id": "r01", "group": "common", "user_request": "Tạo dataset 100 ảnh để phát hiện xe máy",
+      "task_type": "object_detection", "classes": ["motorbike"], "target_images": 100,
+      "old_queries": ["motorbike", "scooter", "motorcycle", "xe máy", "xe scooter", "xe motorcycle"],
+      "class_terms": [{"name": "motorbike", "en": "motorcycle", "synonyms": ["motorbike"], "local": {"vi": ["xe máy"]},
+        "context": ["vehicle", "traffic"], "avoid": ["kick scooter", "e-scooter", "motorcycle helmet"]}]
+    },
+    {
+      "id": "r02", "group": "common", "user_request": "Phát hiện mũ bảo hiểm của người đi xe máy, 500 ảnh",
+      "task_type": "object_detection", "classes": ["helmet"], "target_images": 500,
+      "old_queries": ["helmet", "motorcycle helmet", "mũ bảo hiểm", "nón bảo hiểm"],
+      "class_terms": [{"name": "helmet", "en": "helmet", "synonyms": ["safety helmet", "motorcycle helmet"],
+        "local": {"vi": ["mũ bảo hiểm"]}, "context": ["rider", "traffic"], "avoid": []}]
+    },
+    {
+      "id": "r03", "group": "common", "user_request": "Phát hiện biển số xe Việt Nam, 300 ảnh, xuất YOLO",
+      "task_type": "object_detection", "classes": ["license_plate"], "target_images": 300,
+      "old_queries": ["license plate", "vietnamese license plate", "biển số xe", "biển số"],
+      "class_terms": [{"name": "license_plate", "en": "license plate", "synonyms": ["number plate", "licence plate"],
+        "local": {"vi": ["biển số xe"]}, "context": ["vehicle", "car"], "avoid": []}]
+    },
+    {
+      "id": "r04", "group": "common", "user_request": "Phát hiện đèn giao thông, 200 ảnh",
+      "task_type": "object_detection", "classes": ["traffic_light"], "target_images": 200,
+      "old_queries": ["traffic light", "traffic signal", "đèn giao thông", "đèn tín hiệu"],
+      "class_terms": [{"name": "traffic_light", "en": "traffic light", "synonyms": ["traffic signal"],
+        "local": {"vi": ["đèn giao thông"]}, "context": ["traffic", "road"], "avoid": []}]
+    },
+    {
+      "id": "r05", "group": "common", "user_request": "Phát hiện lửa và khói để cảnh báo cháy, 400 ảnh",
+      "task_type": "object_detection", "classes": ["fire", "smoke"], "target_images": 400,
+      "old_queries": ["fire", "smoke", "fire smoke", "cháy", "khói"],
+      "class_terms": [
+        {"name": "fire", "en": "fire", "synonyms": ["flame"], "local": {"vi": ["lửa"]}, "context": ["wildfire"], "avoid": ["fire truck", "fire hydrant"]},
+        {"name": "smoke", "en": "smoke", "synonyms": [], "local": {"vi": ["khói"]}, "context": ["wildfire"], "avoid": []}]
+    },
+    {
+      "id": "r06", "group": "common", "user_request": "Phát hiện ổ gà trên mặt đường, 300 ảnh",
+      "task_type": "object_detection", "classes": ["pothole"], "target_images": 300,
+      "old_queries": ["pothole", "road pothole", "ổ gà", "mặt đường hư hỏng"],
+      "class_terms": [{"name": "pothole", "en": "pothole", "synonyms": [], "local": {"vi": ["ổ gà"]},
+        "context": ["road damage", "road"], "avoid": []}]
+    },
+    {
+      "id": "r07", "group": "classification", "user_request": "Phân loại ảnh chó và mèo, 1000 ảnh",
+      "task_type": "classification", "classes": ["cat", "dog"], "target_images": 1000,
+      "old_queries": ["cat", "dog", "cats and dogs", "mèo", "chó"],
+      "class_terms": [
+        {"name": "cat", "en": "cat", "synonyms": [], "local": {"vi": ["mèo"]}, "context": ["pet"], "avoid": []},
+        {"name": "dog", "en": "dog", "synonyms": [], "local": {"vi": ["chó"]}, "context": ["pet"], "avoid": []}]
+    },
+    {
+      "id": "r08", "group": "classification", "user_request": "Phân loại bệnh lá lúa: bạc lá, đốm nâu, than đen",
+      "task_type": "classification", "classes": ["bacterial_leaf_blight", "brown_spot", "leaf_smut"], "target_images": 600,
+      "old_queries": ["rice leaf disease", "rice disease", "bệnh lá lúa", "lúa bệnh"],
+      "class_terms": [
+        {"name": "bacterial_leaf_blight", "en": "bacterial leaf blight", "synonyms": ["leaf blight"], "local": {"vi": ["bệnh bạc lá lúa"]}, "context": ["rice leaf disease", "rice"], "avoid": []},
+        {"name": "brown_spot", "en": "brown spot", "synonyms": [], "local": {"vi": ["bệnh đốm nâu lúa"]}, "context": ["rice leaf disease", "rice"], "avoid": []},
+        {"name": "leaf_smut", "en": "leaf smut", "synonyms": [], "local": {"vi": ["bệnh than đen lúa"]}, "context": ["rice leaf disease", "rice"], "avoid": []}]
+    },
+    {
+      "id": "r09", "group": "local", "user_request": "Phân loại món ăn Việt: phở, bánh mì, bún bò Huế",
+      "task_type": "classification", "classes": ["pho", "banh_mi", "bun_bo_hue"], "target_images": 600,
+      "old_queries": ["vietnamese food", "pho", "banh mi", "món ăn việt nam", "phở", "bánh mì"],
+      "class_terms": [
+        {"name": "pho", "en": "pho", "synonyms": ["pho noodle soup"], "local": {"vi": ["phở"]}, "context": ["vietnamese food"], "avoid": []},
+        {"name": "banh_mi", "en": "banh mi", "synonyms": ["vietnamese sandwich"], "local": {"vi": ["bánh mì"]}, "context": ["vietnamese food"], "avoid": []},
+        {"name": "bun_bo_hue", "en": "bun bo hue", "synonyms": ["hue beef noodle soup"], "local": {"vi": ["bún bò Huế"]}, "context": ["vietnamese food"], "avoid": []}]
+    },
+    {
+      "id": "r10", "group": "local", "user_request": "Phát hiện nón lá trong ảnh đường phố, 200 ảnh",
+      "task_type": "object_detection", "classes": ["non_la"], "target_images": 200,
+      "old_queries": ["nón lá", "conical hat", "vietnamese hat", "nón"],
+      "class_terms": [{"name": "non_la", "en": "conical hat", "synonyms": ["asian conical hat", "vietnamese conical hat"],
+        "local": {"vi": ["nón lá"]}, "context": ["hat"], "avoid": []}]
+    },
+    {
+      "id": "r11", "group": "local", "user_request": "Phát hiện xe ba gác, 150 ảnh",
+      "task_type": "object_detection", "classes": ["xe_ba_gac"], "target_images": 150,
+      "old_queries": ["xe ba gác", "cargo tricycle", "three wheeler", "xe ba bánh"],
+      "class_terms": [{"name": "xe_ba_gac", "en": "cargo tricycle", "synonyms": ["cargo trike", "three-wheeled cargo motorcycle"],
+        "local": {"vi": ["xe ba gác"]}, "context": ["tricycle", "vehicle"], "avoid": ["auto rickshaw"]}]
+    },
+    {
+      "id": "r12", "group": "local", "user_request": "Phát hiện chó Phú Quốc, 150 ảnh",
+      "task_type": "object_detection", "classes": ["phu_quoc_ridgeback"], "target_images": 150,
+      "old_queries": ["chó Phú Quốc", "Phu Quoc ridgeback", "ridgeback dog", "chó xoáy"],
+      "class_terms": [{"name": "phu_quoc_ridgeback", "en": "Phu Quoc ridgeback", "synonyms": ["ridgeback dog"],
+        "local": {"vi": ["chó Phú Quốc"]}, "context": ["dog"], "avoid": ["rhodesian ridgeback"]}]
+    }
+  ]
+}

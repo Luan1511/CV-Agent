@@ -1,0 +1,1332 @@
+{
+ "id": "r01",
+ "group": "common",
+ "task_type": "object_detection",
+ "classes": [
+  "motorbike"
+ ],
+ "terms": [
+  {
+   "name": "motorbike",
+   "en": "motorcycle",
+   "synonyms": [
+    "motorbike"
+   ],
+   "local": {
+    "vi": [
+     "xe máy"
+    ]
+   },
+   "context": [
+    "vehicle",
+    "traffic"
+   ],
+   "avoid": [
+    "kick scooter",
+    "e-scooter",
+    "motorcycle helmet"
+   ]
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:2uanDM/soict-motorbike-detection",
+   "huggingface:kellyhsu1993/Motorbike",
+   "huggingface:thaotran53057/scooter",
+   "huggingface:ScooterTaylor/DIV2K_captioned_subset",
+   "huggingface:khanhvo92089/scooter",
+   "huggingface:UniqueData/electric-scooters-tracking",
+   "huggingface:mlnomad/imnet1k_motor_scooter_scooter",
+   "huggingface:phuongle60346/motorcycle",
+   "huggingface:alirahman08/motorcycle-detection-dataset",
+   "huggingface:DenyTranDFW/Harley_Davidson_Motorcycle_Trust_2024_A_2017611"
+  ],
+  "search_prior": [
+   "huggingface:visaitech/vehicle-mixed-traffic-detection",
+   "huggingface:jasleen2737/vehicle-mixed-traffic-detection",
+   "huggingface:shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset",
+   "huggingface:vehicle-research/multi-weather_traffic_data",
+   "huggingface:thundarstrom/traffic-vehicle-detection",
+   "kaggle:sadhliroomyprime/motorcycle-night-ride-semantic-segmentation",
+   "kaggle:arup7365/traffic-classification-dataset",
+   "kaggle:nicolaspl86/moped-and-scooter-motorbike-detection",
+   "huggingface:dronefreak/LISA-Traffic-Lights",
+   "kaggle:raghavdharwal/vehicle-orientation-dataset-part-1"
+  ],
+  "no_probe": [
+   "kaggle:abtinzandi/obstacle-detection-dataset",
+   "kaggle:nadinpethiyagoda/vehicle-dataset-for-yolo",
+   "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "kaggle:pkdarabi/vehicle-detection-image-dataset",
+   "kaggle:abdallahwagih/cars-detection",
+   "coco:train2017:motorcycle",
+   "open_images:Motorcycle",
+   "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11",
+   "openverse:motorbike:motorcycle",
+   "openverse:motorbike:xe may"
+  ],
+  "full": [
+   "coco:train2017:motorcycle",
+   "open_images:Motorcycle",
+   "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11",
+   "kaggle:pkdarabi/vehicle-detection-image-dataset",
+   "kaggle:nadinpethiyagoda/vehicle-dataset-for-yolo",
+   "kaggle:abtinzandi/obstacle-detection-dataset",
+   "kaggle:abdallahwagih/cars-detection",
+   "openverse:motorbike:motorcycle",
+   "openverse:motorbike:xe may",
+   "wikimedia:motorbike:motorcycle"
+  ],
+  "full_no_ref": [
+   "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11",
+   "kaggle:pkdarabi/vehicle-detection-image-dataset",
+   "kaggle:nadinpethiyagoda/vehicle-dataset-for-yolo",
+   "kaggle:abtinzandi/obstacle-detection-dataset",
+   "kaggle:abdallahwagih/cars-detection",
+   "openverse:motorbike:motorcycle",
+   "openverse:motorbike:xe may",
+   "wikimedia:motorbike:motorcycle",
+   "wikimedia:motorbike:xe may"
+  ]
+ },
+ "evidence": {
+  "huggingface:2uanDM/soict-motorbike-detection": {
+   "key": "huggingface:2uanDM/soict-motorbike-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "2uanDM/soict-motorbike-detection",
+   "name": "2uanDM/soict-motorbike-detection",
+   "url": "https://huggingface.co/datasets/2uanDM/soict-motorbike-detection",
+   "license": "mit",
+   "tags": [
+    "license:mit",
+    "region:us"
+   ],
+   "downloads": 15,
+   "queries": [
+    "motorbike"
+   ],
+   "prior": 1.681,
+   "has_images": null,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "motorbike"
+   ],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 1.681).",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "0 ảnh rời, 1 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:kellyhsu1993/Motorbike": {
+   "key": "huggingface:kellyhsu1993/Motorbike",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "kellyhsu1993/Motorbike",
+   "name": "kellyhsu1993/Motorbike",
+   "url": "https://huggingface.co/datasets/kellyhsu1993/Motorbike",
+   "license": "unknown",
+   "tags": [
+    "region:us"
+   ],
+   "downloads": 3,
+   "queries": [
+    "motorbike"
+   ],
+   "prior": 1.59,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "motorbike"
+   ],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: không rõ.",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 1.59).",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: không rõ.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:thaotran53057/scooter": {
+   "key": "huggingface:thaotran53057/scooter",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "thaotran53057/scooter",
+   "name": "thaotran53057/scooter",
+   "url": "https://huggingface.co/datasets/thaotran53057/scooter",
+   "license": "unknown",
+   "tags": [
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "scooter"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .arrow, .h5, .hdf5, .model, .pb, .pth, .safetensors.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .arrow, .h5, .hdf5, .model, .pb, .pth, .safetensors.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:ScooterTaylor/DIV2K_captioned_subset": {
+   "key": "huggingface:ScooterTaylor/DIV2K_captioned_subset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "ScooterTaylor/DIV2K_captioned_subset",
+   "name": "ScooterTaylor/DIV2K_captioned_subset",
+   "url": "https://huggingface.co/datasets/ScooterTaylor/DIV2K_captioned_subset",
+   "license": "unknown",
+   "tags": [
+    "size_categories:n<1K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "scooter"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 192,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "192 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:khanhvo92089/scooter": {
+   "key": "huggingface:khanhvo92089/scooter",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "khanhvo92089/scooter",
+   "name": "khanhvo92089/scooter",
+   "url": "https://huggingface.co/datasets/khanhvo92089/scooter",
+   "license": "unknown",
+   "tags": [
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "scooter"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .arrow, .h5, .hdf5, .model, .pb, .pth, .safetensors.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .arrow, .h5, .hdf5, .model, .pb, .pth, .safetensors.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:visaitech/vehicle-mixed-traffic-detection": {
+   "key": "huggingface:visaitech/vehicle-mixed-traffic-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "visaitech/vehicle-mixed-traffic-detection",
+   "name": "visaitech/vehicle-mixed-traffic-detection",
+   "url": "https://huggingface.co/datasets/visaitech/vehicle-mixed-traffic-detection",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:cc-by-4.0",
+    "size_categories:n<1K",
+    "modality:image",
+    "modality:text",
+    "modality:video",
+    "region:us",
+    "traffic",
+    "vehicles",
+    "autonomous-driving",
+    "south-asia",
+    "dashcam",
+    "yolo"
+   ],
+   "downloads": 1679,
+   "queries": [
+    "vehicle",
+    "traffic"
+   ],
+   "prior": 5.284,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "pedestrian",
+    "2-wheeler",
+    "3-wheeler",
+    "4-wheeler"
+   ],
+   "class_map": {},
+   "mentions": [
+    "motorbike"
+   ],
+   "image_count": 299,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "299 ảnh rời, 0 tệp ZIP, 293 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (4 lớp: pedestrian, 2-wheeler, 3-wheeler, 4-wheeler) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVisaitech Mixed-Traffic Vehicle Detection Dataset (v0.1)\n\t\n\nDashcam frames annotated for pedestrian / 2-wheeler / 3-wheeler / 4-wheeler\ndetection in South Asian mixed traffic, a class taxonomy general-purpose\nCOCO-trained detectors don't cover (COCO has no concept of an auto-rickshaw\nor "
+  },
+  "huggingface:jasleen2737/vehicle-mixed-traffic-detection": {
+   "key": "huggingface:jasleen2737/vehicle-mixed-traffic-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "jasleen2737/vehicle-mixed-traffic-detection",
+   "name": "jasleen2737/vehicle-mixed-traffic-detection",
+   "url": "https://huggingface.co/datasets/jasleen2737/vehicle-mixed-traffic-detection",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "modality:video",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "traffic",
+    "vehicles",
+    "autonomous-driving",
+    "south-asia",
+    "dashcam",
+    "yolo"
+   ],
+   "downloads": 929,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 4.945,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "pedestrian",
+    "2-wheeler",
+    "3-wheeler",
+    "4-wheeler"
+   ],
+   "class_map": {},
+   "mentions": [
+    "motorbike"
+   ],
+   "image_count": 299,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "299 ảnh rời, 0 tệp ZIP, 293 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (4 lớp: pedestrian, 2-wheeler, 3-wheeler, 4-wheeler) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVisaitech Mixed-Traffic Vehicle Detection Dataset (v0.1)\n\t\n\nDashcam frames annotated for pedestrian / 2-wheeler / 3-wheeler / 4-wheeler\ndetection in South Asian mixed traffic, a class taxonomy general-purpose\nCOCO-trained detectors don't cover (COCO has no concept of an auto-rickshaw\nor "
+  },
+  "huggingface:shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset": {
+   "key": "huggingface:shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset",
+   "name": "shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset",
+   "url": "https://huggingface.co/datasets/shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset",
+   "license": "cc-by-nc-sa-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-nc-sa-4.0",
+    "size_categories:n<1K",
+    "modality:text",
+    "region:us",
+    "Object Detection",
+    "Image Segmentation",
+    "Traffic Safety Monitoring",
+    "Accident Analysis",
+    "Intelligent Transportation Systems"
+   ],
+   "downloads": 45,
+   "queries": [
+    "motorcycle",
+    "traffic"
+   ],
+   "prior": 4.049,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "motorbike"
+   ],
+   "image_count": 5,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "5 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tRoad Motorcycle Traffic Accident Scene Image Dataset\n\t\n\nTraffic accidents are currently frequent, especially motorcycle accidents, seriously affecting road safety and traffic flow. Existing traffic monitoring systems have delays and insufficient accuracy in accident detection and analysi"
+  },
+  "huggingface:vehicle-research/multi-weather_traffic_data": {
+   "key": "huggingface:vehicle-research/multi-weather_traffic_data",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "vehicle-research/multi-weather_traffic_data",
+   "name": "vehicle-research/multi-weather_traffic_data",
+   "url": "https://huggingface.co/datasets/vehicle-research/multi-weather_traffic_data",
+   "license": "cc-by-nc-4.0",
+   "tags": [
+    "task_categories:image-feature-extraction",
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-nc-4.0",
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "vehicle-re-identification",
+    "cross-view",
+    "traffic",
+    "adverse-weather",
+    "intelligent-transportation"
+   ],
+   "downloads": 45472,
+   "queries": [
+    "vehicle",
+    "traffic"
+   ],
+   "prior": 3.999,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 42254,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "access",
+     "ok": false,
+     "detail": "Dataset yêu cầu đăng nhập hoặc chấp nhận điều khoản trên Hugging Face.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "42254 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVN2V-Weather\n\t\n\nA multi-weather traffic vehicle re-identification dataset collected in Ho Chi\nMinh City, Vietnam, in May 2026, from two paired camera views of the same\ntraffic scene. Both cameras were positioned on a pedestrian footbridge over a\nnational highway: one faces approaching tr"
+  },
+  "huggingface:thundarstrom/traffic-vehicle-detection": {
+   "key": "huggingface:thundarstrom/traffic-vehicle-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "thundarstrom/traffic-vehicle-detection",
+   "name": "thundarstrom/traffic-vehicle-detection",
+   "url": "https://huggingface.co/datasets/thundarstrom/traffic-vehicle-detection",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-4.0",
+    "size_categories:10K<n<100K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "traffic",
+    "cctv",
+    "yolo",
+    "vehicle-detection",
+    "ua-detrac",
+    "smart-city"
+   ],
+   "downloads": 7416,
+   "queries": [
+    "vehicle",
+    "traffic"
+   ],
+   "prior": 3.881,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "car",
+    "bus",
+    "truck",
+    "van"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 2815,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2815 ảnh rời, 0 tệp ZIP, 9403 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (4 lớp: car, bus, truck, van) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tEdge-AI Traffic Vehicle Detection (UA-DETRAC CCTV)\n\t\n\nPart of the Edge-AI Traffic & Vehicle Analytics System repository by thundarstrom.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nCurated and normalized 23,319 CCTV traffic images from fixed intersection surveillance cameras (UA-DETRAC benchmark). Co"
+  },
+  "kaggle:abtinzandi/obstacle-detection-dataset": {
+   "key": "kaggle:abtinzandi/obstacle-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "abtinzandi/obstacle-detection-dataset",
+   "name": "Obstacle Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/abtinzandi/obstacle-detection-dataset",
+   "license": "MIT",
+   "tags": [
+    "computer vision",
+    "image",
+    "yolo",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 10283,
+   "queries": [
+    "motorcycle detection"
+   ],
+   "prior": 3.401,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench",
+    "Traffic Cone",
+    "Fire hydrant",
+    "Teraffic Barrel",
+    "Plant Pot",
+    "Electrical Box",
+    "Chair",
+    "Bicycle Rack"
+   ],
+   "class_map": {
+    "Motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 1629,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 6,
+    "relevant": 2,
+    "uncertain": 0,
+    "rate": 0.25
+   },
+   "score": 0.475,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.25,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1629+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "2/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.25
+    }
+   ],
+   "description": "YOLO obstacle-detection dataset for indoor/outdoor enviroments and street scenes"
+  },
+  "kaggle:nadinpethiyagoda/vehicle-dataset-for-yolo": {
+   "key": "kaggle:nadinpethiyagoda/vehicle-dataset-for-yolo",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "nadinpethiyagoda/vehicle-dataset-for-yolo",
+   "name": "Vehicle Dataset for YOLO",
+   "url": "https://www.kaggle.com/datasets/nadinpethiyagoda/vehicle-dataset-for-yolo",
+   "license": "Database: Open Database, Contents: Database Contents",
+   "tags": [
+    "automobiles and vehicles",
+    "yolo",
+    "yolov5",
+    "object detection"
+   ],
+   "downloads": 9938,
+   "queries": [
+    "motorbike detection"
+   ],
+   "prior": 3.4,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "car",
+    "threewheel",
+    "bus",
+    "truck",
+    "motorbike",
+    "van"
+   ],
+   "class_map": {
+    "motorbike": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 2100,
+   "inspected": true,
+   "probe": {
+    "n": 7,
+    "message": "Đọc 7/8 ảnh từ Kaggle, 1 tệp lỗi.",
+    "labelled": 7,
+    "relevant": 2,
+    "uncertain": 0,
+    "rate": 0.286
+   },
+   "score": 0.5002,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.286,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2100+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: motorbike → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "2/7 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.2857142857142857
+    }
+   ],
+   "description": "3000 vehicle images containing 6 classes for YOLO object detection"
+  },
+  "kaggle:mohamedgobara/26-class-object-detection-dataset": {
+   "key": "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "mohamedgobara/26-class-object-detection-dataset",
+   "name": "26 Class Object detection dataset",
+   "url": "https://www.kaggle.com/datasets/mohamedgobara/26-class-object-detection-dataset",
+   "license": "Apache 2.0",
+   "tags": [
+    "computer science",
+    "computer vision",
+    "image",
+    "multiclass classification",
+    "object detection"
+   ],
+   "downloads": 9058,
+   "queries": [
+    "motorcycle detection"
+   ],
+   "prior": 3.396,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "cars-bikes-people",
+    "Bus",
+    "Bushes",
+    "Person",
+    "Truck",
+    "backpack",
+    "bench",
+    "bicycle",
+    "boat",
+    "branch",
+    "car",
+    "chair",
+    "clock",
+    "crosswalk",
+    "door",
+    "elevator",
+    "fire_hydrant",
+    "green_light",
+    "gun",
+    "handbag",
+    "motorcycle",
+    "person",
+    "pothole",
+    "rat",
+    "red_light",
+    "scooter",
+    "sheep",
+    "stairs",
+    "stop_sign",
+    "suitcase",
+    "traffic light",
+    "traffic_cone",
+    "train",
+    "tree",
+    "truck",
+    "umbrella",
+    "yellow_light"
+   ],
+   "class_map": {
+    "motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 2997,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 0,
+    "uncertain": 0,
+    "rate": 0.0
+   },
+   "score": 0.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "rejected",
+   "reject_reason": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2997+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 1 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": false,
+     "detail": "0/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+     "value": null
+    }
+   ],
+   "description": "Comprehensive 26-Class Object Detection Dataset for Urban Scenes"
+  },
+  "kaggle:pkdarabi/vehicle-detection-image-dataset": {
+   "key": "kaggle:pkdarabi/vehicle-detection-image-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "pkdarabi/vehicle-detection-image-dataset",
+   "name": "Vehicle Detection Image Dataset",
+   "url": "https://www.kaggle.com/datasets/pkdarabi/vehicle-detection-image-dataset",
+   "license": "Attribution 4.0 International (CC BY 4.0)",
+   "tags": [
+    "computer science",
+    "automobiles and vehicles",
+    "computer vision",
+    "video",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 8177,
+   "queries": [
+    "vehicle detection"
+   ],
+   "prior": 3.391,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Bus",
+    "Car",
+    "Motorcycle",
+    "Pickup",
+    "Truck"
+   ],
+   "class_map": {
+    "Motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 1280,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 0,
+    "relevant": 3,
+    "uncertain": 0,
+    "rate": 0.375
+   },
+   "score": 0.5625,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.375,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1280 ảnh, 0 ZIP, 46 ảnh mẫu có nhãn YOLO, 6 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "3/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.375
+    }
+   ],
+   "description": "Vehicle Detection Image Dataset: Suitable for Object Detection Tasks"
+  },
+  "kaggle:abdallahwagih/cars-detection": {
+   "key": "kaggle:abdallahwagih/cars-detection",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "abdallahwagih/cars-detection",
+   "name": "Cars Detection",
+   "url": "https://www.kaggle.com/datasets/abdallahwagih/cars-detection",
+   "license": "Apache 2.0",
+   "tags": [
+    "automobiles and vehicles",
+    "computer vision",
+    "deep learning",
+    "image",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 6600,
+   "queries": [
+    "motorcycle detection"
+   ],
+   "prior": 3.382,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Ambulance",
+    "Bus",
+    "Car",
+    "Motorcycle",
+    "Truck"
+   ],
+   "class_map": {
+    "Motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 1254,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 2,
+    "uncertain": 0,
+    "rate": 0.25
+   },
+   "score": 0.475,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.25,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1254 ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "2/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.25
+    }
+   ],
+   "description": "Cars Detection Dataset"
+  },
+  "coco:train2017:motorcycle": {
+   "key": "coco:train2017:motorcycle",
+   "platform": "coco",
+   "kind": "reference",
+   "dataset_id": "coco/train2017",
+   "name": "COCO train2017 · motorcycle",
+   "url": "https://cocodataset.org/",
+   "license": "CC BY 4.0 (nhãn) · ảnh theo giấy phép Flickr gốc",
+   "tags": [],
+   "downloads": 0,
+   "queries": [],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "motorcycle"
+   ],
+   "class_map": {
+    "motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 3431,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ COCO train2017 · motorcycle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "ontology",
+     "ok": true,
+     "detail": "Lớp yêu cầu có trong COCO: motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "index",
+     "ok": true,
+     "detail": "3431 ảnh có box của lớp yêu cầu (đã bỏ box nhóm/tranh vẽ/crowd).",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "open_images:Motorcycle": {
+   "key": "open_images:Motorcycle",
+   "platform": "open_images",
+   "kind": "reference",
+   "dataset_id": "open-images-v7/validation+test",
+   "name": "Open Images V7 · Motorcycle",
+   "url": "https://storage.googleapis.com/openimages/web/index.html",
+   "license": "CC BY 2.0 (ảnh) · CC BY 4.0 (nhãn)",
+   "tags": [],
+   "downloads": 0,
+   "queries": [],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Motorcycle"
+   ],
+   "class_map": {
+    "Motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 564,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Open Images V7 · Motorcycle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.9587,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.917,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "ontology",
+     "ok": true,
+     "detail": "Lớp yêu cầu có trong Open Images: Motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "index",
+     "ok": true,
+     "detail": "564 ảnh có box của lớp yêu cầu (đã bỏ box nhóm/tranh vẽ/crowd).",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11": {
+   "key": "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "redzapdos123/indian-driving-dataset-detections-yolov11",
+   "name": "Indian Driving Dataset-Detections (YOLOv11)",
+   "url": "https://www.kaggle.com/datasets/redzapdos123/indian-driving-dataset-detections-yolov11",
+   "license": "CC BY-NC-SA 4.0",
+   "tags": [
+    "arts and entertainment",
+    "automobiles and vehicles",
+    "computer vision",
+    "yolo",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 9286,
+   "queries": [
+    "motorcycle detection"
+   ],
+   "prior": 3.397,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "animal",
+    "autorickshaw",
+    "bicycle",
+    "bus",
+    "car",
+    "caravan",
+    "motorcycle",
+    "person",
+    "rider",
+    "traffic light",
+    "traffic sign",
+    "trailer",
+    "train",
+    "truck",
+    "vehicle fallback"
+   ],
+   "class_map": {
+    "motorcycle": "motorbike"
+   },
+   "mentions": [],
+   "image_count": 2997,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 7,
+    "uncertain": 0,
+    "rate": 0.875
+   },
+   "score": 0.7756,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.875,
+    "availability": 1.0,
+    "license": 0.85
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2997+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Danh sách tệp chưa đầy đủ; nhãn YOLO được suy ra từ data.yaml và sẽ được kiểm tra khi tải ảnh mẫu.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: motorcycle → motorbike.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "7/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.875
+    }
+   ],
+   "description": "The YOLOv11, structured version of the Indian Driving Dataset for Detections."
+  }
+ },
+ "seconds": 89.1
+}

@@ -1,0 +1,901 @@
+{
+ "id": "r07",
+ "group": "classification",
+ "task_type": "classification",
+ "classes": [
+  "cat",
+  "dog"
+ ],
+ "terms": [
+  {
+   "name": "cat",
+   "en": "cat",
+   "synonyms": [],
+   "local": {
+    "vi": [
+     "mèo"
+    ]
+   },
+   "context": [
+    "pet"
+   ],
+   "avoid": []
+  },
+  {
+   "name": "dog",
+   "en": "dog",
+   "synonyms": [],
+   "local": {
+    "vi": [
+     "chó"
+    ]
+   },
+   "context": [
+    "pet"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:hide1/MOSS-Image-Character-Catalog",
+   "huggingface:cschell/xr-motion-dataset-catalogue",
+   "huggingface:catt-bench/vtok101-distr-attribution-baselines",
+   "huggingface:xupy21/Category_Data",
+   "huggingface:huggingface/cats-image",
+   "huggingface:Voxel51/Stanford-Dogs-Imbalanced",
+   "huggingface:PeetPedro/ultrawhale-dogfood",
+   "huggingface:shibin4/DogSpeak_Dataset",
+   "huggingface:Dognellaf/russian-road-signs",
+   "huggingface:ksaml/Stanford_dogs"
+  ],
+  "search_prior": [
+   "kaggle:bhavikjikadara/dog-and-cat-classification-dataset",
+   "huggingface:Bingsu/Cat_and_Dog",
+   "huggingface:rokmr/pets",
+   "kaggle:abhayayare/cats-vs-dogs-image-dataset",
+   "huggingface:shravya11/dog-cat-dataset",
+   "huggingface:firstoff/animalmind-oxford-pet",
+   "huggingface:lance-format/oxford-pets-lance",
+   "huggingface:aronvictoria/Cat_and_Dog",
+   "kaggle:sunilthite/cat-or-dog-image-classification",
+   "huggingface:sasha/dog-food"
+  ],
+  "no_probe": [
+   "huggingface:Bingsu/Cat_and_Dog",
+   "huggingface:rokmr/pets",
+   "huggingface:aronvictoria/Cat_and_Dog",
+   "kaggle:sunilthite/cat-or-dog-image-classification",
+   "kaggle:anthonytherrien/dog-vs-cat",
+   "kaggle:vrajesh0sharma7/cat-vs-dog-classification",
+   "coco:train2017:cat,dog",
+   "open_images:Cat,Dog",
+   "kaggle:mattop/ai-cat-and-dog-images-dalle-mini",
+   "kaggle:muniryadi/cat-vs-rabbit"
+  ],
+  "full": [
+   "huggingface:Bingsu/Cat_and_Dog",
+   "huggingface:rokmr/pets",
+   "huggingface:aronvictoria/Cat_and_Dog",
+   "kaggle:sunilthite/cat-or-dog-image-classification",
+   "kaggle:anthonytherrien/dog-vs-cat",
+   "kaggle:vrajesh0sharma7/cat-vs-dog-classification",
+   "open_images:Cat,Dog",
+   "coco:train2017:cat,dog",
+   "kaggle:mattop/ai-cat-and-dog-images-dalle-mini",
+   "kaggle:muniryadi/cat-vs-rabbit"
+  ],
+  "full_no_ref": [
+   "huggingface:Bingsu/Cat_and_Dog",
+   "huggingface:rokmr/pets",
+   "huggingface:aronvictoria/Cat_and_Dog",
+   "kaggle:sunilthite/cat-or-dog-image-classification",
+   "kaggle:anthonytherrien/dog-vs-cat",
+   "kaggle:vrajesh0sharma7/cat-vs-dog-classification",
+   "kaggle:mattop/ai-cat-and-dog-images-dalle-mini",
+   "kaggle:muniryadi/cat-vs-rabbit",
+   "openverse:cat:cat",
+   "openverse:dog:dog"
+  ]
+ },
+ "evidence": {
+  "huggingface:hide1/MOSS-Image-Character-Catalog": {
+   "key": "huggingface:hide1/MOSS-Image-Character-Catalog",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "hide1/MOSS-Image-Character-Catalog",
+   "name": "hide1/MOSS-Image-Character-Catalog",
+   "url": "https://huggingface.co/datasets/hide1/MOSS-Image-Character-Catalog",
+   "license": "unknown",
+   "tags": [
+    "language:en",
+    "language:ja",
+    "size_categories:10K<n<100K",
+    "modality:image",
+    "region:us",
+    "image",
+    "text-to-image",
+    "synthetic"
+   ],
+   "downloads": 0,
+   "queries": [
+    "cat"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 69418,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "69418 ảnh rời, 3 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tMOSS-Image catalog data\n\t\n\n34,395 character samples + 314 styles = 34,709 generated images, plus a 280-pixel thumbnail for each. Eight mutually exclusive style categories. Uncurated; no pass/fail labels. These are synthetic samples, not AnimaDex/Krea2 reference artwork. Not a validated c"
+  },
+  "huggingface:cschell/xr-motion-dataset-catalogue": {
+   "key": "huggingface:cschell/xr-motion-dataset-catalogue",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "cschell/xr-motion-dataset-catalogue",
+   "name": "cschell/xr-motion-dataset-catalogue",
+   "url": "https://huggingface.co/datasets/cschell/xr-motion-dataset-catalogue",
+   "license": "unknown",
+   "tags": [
+    "language:en",
+    "arxiv:2306.03381",
+    "region:us",
+    "kinematic research",
+    "XR user motions",
+    "VR user motions",
+    "AR user motions",
+    "motions"
+   ],
+   "downloads": 0,
+   "queries": [
+    "cat"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .md, .parquet.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .md, .parquet.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tXR Motion Dataset Catalogue\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tOverview\n\t\n\nThe XR Motion Dataset Catalogue, accompanying our paper \"Navigating the Kinematic Maze: A Comprehensive Guide to XR Motion Dataset Standards,\" standardizes and simplifies access to Extended Reality (XR) motion datasets. The catalogue"
+  },
+  "huggingface:catt-bench/vtok101-distr-attribution-baselines": {
+   "key": "huggingface:catt-bench/vtok101-distr-attribution-baselines",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "catt-bench/vtok101-distr-attribution-baselines",
+   "name": "catt-bench/vtok101-distr-attribution-baselines",
+   "url": "https://huggingface.co/datasets/catt-bench/vtok101-distr-attribution-baselines",
+   "license": "unknown",
+   "tags": [
+    "license:mit",
+    "arxiv:2610.40655",
+    "region:us",
+    "data-attribution",
+    "influence-functions",
+    "interpretability"
+   ],
+   "downloads": 0,
+   "queries": [
+    "cat"
+   ],
+   "prior": 0.0,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .json, .md, .npz.",
+   "evidence": [
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .json, .md, .npz.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tvtok101-distr attribution scores (Function Bindings with distractors)\n\t\n\nThe attribution scores of \"Elucidating the Design Space of LM Data Attribution\"\non Function Bindings with distractors, for the LoRA adapters in\ncatt-bench/Qwen3.5-4B-d0-vtok101-distr-lora-seeds. The CATT code releas"
+  },
+  "huggingface:xupy21/Category_Data": {
+   "key": "huggingface:xupy21/Category_Data",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "xupy21/Category_Data",
+   "name": "xupy21/Category_Data",
+   "url": "https://huggingface.co/datasets/xupy21/Category_Data",
+   "license": "unknown",
+   "tags": [
+    "task_categories:text-generation",
+    "language:en",
+    "license:other",
+    "size_categories:n<1K",
+    "format:csv",
+    "modality:image",
+    "modality:tabular",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant"
+   ],
+   "downloads": 0,
+   "queries": [
+    "cat"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 1248,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1248 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tCompetitive programming problems by algorithm category\n\t\n\n967 problems, 157 from the ICPC World Finals (2011–2025) and 810 from AtCoder\n(ABC / ARC / AGC, difficulty ≥ 1200), each tagged with 1–3 categories from a\n31-category algorithm taxonomy and stored under its primary category. Every"
+  },
+  "huggingface:huggingface/cats-image": {
+   "key": "huggingface:huggingface/cats-image",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "huggingface/cats-image",
+   "name": "huggingface/cats-image",
+   "url": "https://huggingface.co/datasets/huggingface/cats-image",
+   "license": "unknown",
+   "tags": [
+    "size_categories:n<1K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 17882,
+   "queries": [
+    "cat"
+   ],
+   "prior": 1.638,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 1,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 1.638).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 1 ảnh trong config 'default'.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "kaggle:bhavikjikadara/dog-and-cat-classification-dataset": {
+   "key": "kaggle:bhavikjikadara/dog-and-cat-classification-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "bhavikjikadara/dog-and-cat-classification-dataset",
+   "name": "Cats and Dogs Classification Dataset",
+   "url": "https://www.kaggle.com/datasets/bhavikjikadara/dog-and-cat-classification-dataset",
+   "license": "Apache 2.0",
+   "tags": [
+    "animals",
+    "artificial intelligence",
+    "computer vision",
+    "classification",
+    "cnn",
+    "image classification"
+   ],
+   "downloads": 57147,
+   "queries": [
+    "cat classification",
+    "dog classification"
+   ],
+   "prior": 5.276,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 3000,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "3000+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "The Cat and Dog Classification dataset is a standard computer vision dataset."
+  },
+  "huggingface:Bingsu/Cat_and_Dog": {
+   "key": "huggingface:Bingsu/Cat_and_Dog",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Bingsu/Cat_and_Dog",
+   "name": "Bingsu/Cat_and_Dog",
+   "url": "https://huggingface.co/datasets/Bingsu/Cat_and_Dog",
+   "license": "cc0-1.0",
+   "tags": [
+    "task_categories:image-classification",
+    "source_datasets:original",
+    "language:en",
+    "license:cc0-1.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+   ],
+   "downloads": 856,
+   "queries": [
+    "cat",
+    "dog"
+   ],
+   "prior": 5.24,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "cat",
+    "dog"
+   ],
+   "class_map": {
+    "cat": "cat",
+    "dog": "dog"
+   },
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 10000,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Bingsu/Cat_and_Dog.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 10000 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: cat → cat, dog → dog.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nA dataset from kaggle with duplicate data removed.\n\n\t\n\t\t\n\t\n\t\n\t\tData Fields\n\t\n\nThe data instances have the following fields:\n\nimage: A PIL.Image.Image object containing the image. Note that when accessing the image column: dataset[0][\"image\"] the image file is automatic"
+  },
+  "huggingface:rokmr/pets": {
+   "key": "huggingface:rokmr/pets",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "rokmr/pets",
+   "name": "rokmr/pets",
+   "url": "https://huggingface.co/datasets/rokmr/pets",
+   "license": "mit",
+   "tags": [
+    "task_categories:image-classification",
+    "language:en",
+    "license:mit",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 96,
+   "queries": [
+    "pet"
+   ],
+   "prior": 4.798,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "cat",
+    "dog",
+    "rabbit"
+   ],
+   "class_map": {
+    "cat": "cat",
+    "dog": "dog"
+   },
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 1050,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ rokmr/pets.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 1050 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: cat → cat, dog → dog.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nMini(24 MB) Classification dataset for mini projects.\nCats, dogs and rabbit are included as pet in this dataset.\n\n\t\n\t\t\n\t\n\t\n\t\tSupported Tasks and Leaderboards\n\t\n\nimage-classification: Based on a pet image, the goal of this task is to predict the type of pet (i.e., dog o"
+  },
+  "kaggle:abhayayare/cats-vs-dogs-image-dataset": {
+   "key": "kaggle:abhayayare/cats-vs-dogs-image-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "abhayayare/cats-vs-dogs-image-dataset",
+   "name": "Cat–Dog Classification Dataset",
+   "url": "https://www.kaggle.com/datasets/abhayayare/cats-vs-dogs-image-dataset",
+   "license": "Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)",
+   "tags": [
+    "animals",
+    "image",
+    "image classification"
+   ],
+   "downloads": 606,
+   "queries": [
+    "cat classification"
+   ],
+   "prior": 4.778,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 3000,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "3000+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "A curated collection of labeled cat and dog images for training ML and CV models"
+  },
+  "huggingface:shravya11/dog-cat-dataset": {
+   "key": "huggingface:shravya11/dog-cat-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "shravya11/dog-cat-dataset",
+   "name": "shravya11/dog-cat-dataset",
+   "url": "https://huggingface.co/datasets/shravya11/dog-cat-dataset",
+   "license": "other",
+   "tags": [
+    "task_categories:image-classification",
+    "license:other",
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "computer-vision",
+    "dog",
+    "cat",
+    "dogs-vs-cats"
+   ],
+   "downloads": 65,
+   "queries": [
+    "cat"
+   ],
+   "prior": 4.773,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 24989,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 24989 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDogs vs Cats Dataset\n\t\n\nThis repository contains the Dogs vs Cats dataset, consisting of 24,989 images of dogs and cats divided into train and test splits.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Structure\n\t\n\nThe dataset is partitioned into train and test folders, each containing separate subfolders for cat"
+  },
+  "huggingface:aronvictoria/Cat_and_Dog": {
+   "key": "huggingface:aronvictoria/Cat_and_Dog",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "aronvictoria/Cat_and_Dog",
+   "name": "aronvictoria/Cat_and_Dog",
+   "url": "https://huggingface.co/datasets/aronvictoria/Cat_and_Dog",
+   "license": "cc0-1.0",
+   "tags": [
+    "task_categories:image-classification",
+    "source_datasets:original",
+    "language:en",
+    "license:cc0-1.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 22,
+   "queries": [
+    "cat"
+   ],
+   "prior": 4.704,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "cat",
+    "dog"
+   ],
+   "class_map": {
+    "cat": "cat",
+    "dog": "dog"
+   },
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 10000,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ aronvictoria/Cat_and_Dog.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 10000 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: cat → cat, dog → dog.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nA dataset from kaggle with duplicate data removed.\n\n\t\n\t\t\n\t\n\t\n\t\tData Fields\n\t\n\nThe data instances have the following fields:\n\nimage: A PIL.Image.Image object containing the image. Note that when accessing the image column: dataset[0][\"image\"] the image file is automatic"
+  },
+  "kaggle:sunilthite/cat-or-dog-image-classification": {
+   "key": "kaggle:sunilthite/cat-or-dog-image-classification",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "sunilthite/cat-or-dog-image-classification",
+   "name": "Cat or Dog Image Classification",
+   "url": "https://www.kaggle.com/datasets/sunilthite/cat-or-dog-image-classification",
+   "license": "Other (specified in description)",
+   "tags": [
+    "image"
+   ],
+   "downloads": 3621,
+   "queries": [
+    "cat classification",
+    "pet classification",
+    "dog classification"
+   ],
+   "prior": 4.456,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Cat",
+    "Dog"
+   ],
+   "class_map": {
+    "Cat": "cat",
+    "Dog": "dog"
+   },
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 3000,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "3000+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Cat → cat, Dog → dog.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "High-Quality Dataset for Training and Evaluating Cat vs Dog Image Classification"
+  },
+  "kaggle:anthonytherrien/dog-vs-cat": {
+   "key": "kaggle:anthonytherrien/dog-vs-cat",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "anthonytherrien/dog-vs-cat",
+   "name": "Dog vs Cat",
+   "url": "https://www.kaggle.com/datasets/anthonytherrien/dog-vs-cat",
+   "license": "CC BY-SA 4.0",
+   "tags": [
+    "arts and entertainment",
+    "animals",
+    "computer vision",
+    "image",
+    "binary classification"
+   ],
+   "downloads": 16763,
+   "queries": [
+    "cat classification",
+    "dog classification"
+   ],
+   "prior": 4.222,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "cat",
+    "dog"
+   ],
+   "class_map": {
+    "cat": "cat",
+    "dog": "dog"
+   },
+   "mentions": [
+    "cat",
+    "dog"
+   ],
+   "image_count": 1000,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1000 ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: cat → cat, dog → dog.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Dog vs Cat Classification Dataset"
+  }
+ },
+ "seconds": 44.4
+}

@@ -1,0 +1,954 @@
+{
+ "id": "r02",
+ "group": "common",
+ "task_type": "object_detection",
+ "classes": [
+  "helmet"
+ ],
+ "terms": [
+  {
+   "name": "helmet",
+   "en": "helmet",
+   "synonyms": [
+    "safety helmet",
+    "motorcycle helmet"
+   ],
+   "local": {
+    "vi": [
+     "mũ bảo hiểm"
+    ]
+   },
+   "context": [
+    "rider",
+    "traffic"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:phat06/Safety-helmet-dataset",
+   "huggingface:ersace/IITU_Safety-Helmet_Dataset_v1.0",
+   "huggingface:princeton-nlp/HELMET",
+   "huggingface:Horace3956/Safety-helmet-dataset",
+   "huggingface:xing-shadow/Safety-helmet-dataset",
+   "huggingface:customdirtbikegraphics/custom-motorcycle-helmet-styles",
+   "kaggle:andrewmvd/helmet-detection",
+   "kaggle:andrewmvd/hard-hat-detection",
+   "kaggle:aneesarom/rider-with-helmet-without-helmet-number-plate",
+   "kaggle:savanagrawal/helmet-detection-yolov3"
+  ],
+  "search_prior": [
+   "huggingface:phat06/Safety-helmet-dataset",
+   "huggingface:Horace3956/Safety-helmet-dataset",
+   "huggingface:xing-shadow/Safety-helmet-dataset",
+   "huggingface:toborobot/Safety-helmet-dataset",
+   "huggingface:dadawdsdaw/Safety-helmet-dataset",
+   "kaggle:aneesarom/rider-with-helmet-without-helmet-number-plate",
+   "huggingface:cute-face/bike-helmet-dataset",
+   "huggingface:shravya11/bike-helmet-dataset",
+   "huggingface:thundarstrom/traffic-helmet-violation",
+   "kaggle:anushkagovindkadam/smart-helmet-detection-using-dl"
+  ],
+  "no_probe": [
+   "kaggle:abuzarkhaaan/helmetbehncode",
+   "kaggle:archisman24/new-dataset",
+   "open_images:Helmet",
+   "kaggle:rishabhzen/helmet-detection",
+   "kaggle:rajeevsekar21/on-vehicle-helmet-detection-dataset",
+   "openverse:helmet:helmet",
+   "wikimedia:helmet:helmet",
+   "wikimedia:helmet:mu bao hiem",
+   "openverse:helmet:mu bao hiem"
+  ],
+  "full": [
+   "kaggle:archisman24/new-dataset",
+   "open_images:Helmet",
+   "kaggle:abuzarkhaaan/helmetbehncode",
+   "kaggle:rishabhzen/helmet-detection",
+   "kaggle:rajeevsekar21/on-vehicle-helmet-detection-dataset",
+   "openverse:helmet:helmet",
+   "wikimedia:helmet:helmet",
+   "wikimedia:helmet:mu bao hiem",
+   "openverse:helmet:mu bao hiem"
+  ],
+  "full_no_ref": [
+   "kaggle:archisman24/new-dataset",
+   "kaggle:abuzarkhaaan/helmetbehncode",
+   "kaggle:rishabhzen/helmet-detection",
+   "kaggle:rajeevsekar21/on-vehicle-helmet-detection-dataset",
+   "openverse:helmet:helmet",
+   "wikimedia:helmet:helmet",
+   "wikimedia:helmet:mu bao hiem",
+   "openverse:helmet:mu bao hiem"
+  ]
+ },
+ "evidence": {
+  "huggingface:phat06/Safety-helmet-dataset": {
+   "key": "huggingface:phat06/Safety-helmet-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "phat06/Safety-helmet-dataset",
+   "name": "phat06/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/phat06/Safety-helmet-dataset",
+   "license": "mit",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:mit",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 5444,
+   "queries": [
+    "helmet",
+    "safety helmet"
+   ],
+   "prior": 6.36,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 7035,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 7035 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:ersace/IITU_Safety-Helmet_Dataset_v1.0": {
+   "key": "huggingface:ersace/IITU_Safety-Helmet_Dataset_v1.0",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "ersace/IITU_Safety-Helmet_Dataset_v1.0",
+   "name": "ersace/IITU_Safety-Helmet_Dataset_v1.0",
+   "url": "https://huggingface.co/datasets/ersace/IITU_Safety-Helmet_Dataset_v1.0",
+   "license": "cc-by-4.0",
+   "tags": [
+    "annotations_creators:expert-generated",
+    "language_creators:crowdsourced",
+    "multilinguality:monolingual",
+    "language:en",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "modality:image",
+    "modality:text",
+    "doi:10.57967/hf/6371",
+    "region:us",
+    "object-detection",
+    "classification",
+    "safety-helmet",
+    "hardhat-detection",
+    "construction-safety",
+    "drone-imagery",
+    "night-vision",
+    "computer-vision",
+    "yolo-format",
+    "color-classification"
+   ],
+   "downloads": 4180,
+   "queries": [
+    "helmet",
+    "safety helmet"
+   ],
+   "prior": 4.343,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 1664,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 4.343).",
+     "value": null
+    },
+    {
+     "kind": "access",
+     "ok": false,
+     "detail": "Dataset yêu cầu đăng nhập hoặc chấp nhận điều khoản trên Hugging Face.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1664 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tIITU Safety-Helmet Dataset v1.0\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tOverview:\n\t\n\nThis dataset contains annotated images of safety helmets captured both by drone and at ground level, designed for helmet detection and color classification tasks in computer vision.\n\n\n\t\n\t\t\n\t\n\t\n\t\t📖 Dataset Summary\n\t\n\nThis dataset"
+  },
+  "huggingface:princeton-nlp/HELMET": {
+   "key": "huggingface:princeton-nlp/HELMET",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "princeton-nlp/HELMET",
+   "name": "princeton-nlp/HELMET",
+   "url": "https://huggingface.co/datasets/princeton-nlp/HELMET",
+   "license": "unknown",
+   "tags": [
+    "arxiv:2410.02694",
+    "region:us"
+   ],
+   "downloads": 3684,
+   "queries": [
+    "helmet"
+   ],
+   "prior": 3.035,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .gz, .md.",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 3.035).",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .gz, .md.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tHELMET: How to Evaluate Long-context Language Models Effectively and Thoroughly\n\t\n\n[Paper][Code]\nHELMET is a comprehensive benchmark for long-context language models covering seven diverse categories of tasks.\nThe datasets are application-centric and are designed to evaluate models at di"
+  },
+  "huggingface:Horace3956/Safety-helmet-dataset": {
+   "key": "huggingface:Horace3956/Safety-helmet-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Horace3956/Safety-helmet-dataset",
+   "name": "Horace3956/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/Horace3956/Safety-helmet-dataset",
+   "license": "mit",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:mit",
+    "size_categories:1K<n<10K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 2156,
+   "queries": [
+    "helmet",
+    "safety helmet"
+   ],
+   "prior": 6.3,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 7035,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 7035 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:xing-shadow/Safety-helmet-dataset": {
+   "key": "huggingface:xing-shadow/Safety-helmet-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "xing-shadow/Safety-helmet-dataset",
+   "name": "xing-shadow/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/xing-shadow/Safety-helmet-dataset",
+   "license": "mit",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:mit",
+    "size_categories:10K<n<100K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 1556,
+   "queries": [
+    "helmet",
+    "safety helmet"
+   ],
+   "prior": 6.279,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 7035,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "7035 ảnh rời, 0 tệp ZIP, 7035 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:toborobot/Safety-helmet-dataset": {
+   "key": "huggingface:toborobot/Safety-helmet-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "toborobot/Safety-helmet-dataset",
+   "name": "toborobot/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/toborobot/Safety-helmet-dataset",
+   "license": "mit",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:mit",
+    "size_categories:10K<n<100K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 1052,
+   "queries": [
+    "helmet",
+    "safety helmet"
+   ],
+   "prior": 6.253,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 7035,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "7035 ảnh rời, 0 tệp ZIP, 7035 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:dadawdsdaw/Safety-helmet-dataset": {
+   "key": "huggingface:dadawdsdaw/Safety-helmet-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "dadawdsdaw/Safety-helmet-dataset",
+   "name": "dadawdsdaw/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/dadawdsdaw/Safety-helmet-dataset",
+   "license": "mit",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:mit",
+    "size_categories:10K<n<100K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 24,
+   "queries": [
+    "helmet",
+    "safety helmet"
+   ],
+   "prior": 6.01,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 7035,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "7035 ảnh rời, 0 tệp ZIP, 7035 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "kaggle:abuzarkhaaan/helmetbehncode": {
+   "key": "kaggle:abuzarkhaaan/helmetbehncode",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "abuzarkhaaan/helmetbehncode",
+   "name": "Helmet Detection Using Yolov8 ",
+   "url": "https://www.kaggle.com/datasets/abuzarkhaaan/helmetbehncode",
+   "license": "Community Data License Agreement - Permissive - Version 1.0",
+   "tags": [
+    "asia",
+    "law",
+    "intermediate",
+    "computer vision",
+    "image"
+   ],
+   "downloads": 763,
+   "queries": [
+    "helmet detection",
+    "safety helmet detection",
+    "rider detection"
+   ],
+   "prior": 5.388,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Bike",
+    "Helmet",
+    "Passenger"
+   ],
+   "class_map": {
+    "Helmet": "helmet"
+   },
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 1707,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 4,
+    "uncertain": 0,
+    "rate": 0.5
+   },
+   "score": 0.65,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.5,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1707+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Helmet → helmet.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "4/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.5
+    }
+   ],
+   "description": "Helmet detection photos, which classifies into two class i.e. Helmet,No_helmet"
+  },
+  "kaggle:archisman24/new-dataset": {
+   "key": "kaggle:archisman24/new-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "archisman24/new-dataset",
+   "name": "Safety Helmet Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/archisman24/new-dataset",
+   "license": "MIT",
+   "tags": [
+    "computer vision",
+    "deep learning",
+    "image",
+    "image classification",
+    "yolo"
+   ],
+   "downloads": 4054,
+   "queries": [
+    "helmet detection",
+    "safety helmet detection"
+   ],
+   "prior": 5.161,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Helmet",
+    "No Helmet",
+    "Worker"
+   ],
+   "class_map": {
+    "Helmet": "helmet"
+   },
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 2572,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2572+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Helmet → helmet.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "This contains nearly 28k labelled images in YOLO format. "
+  },
+  "open_images:Helmet": {
+   "key": "open_images:Helmet",
+   "platform": "open_images",
+   "kind": "reference",
+   "dataset_id": "open-images-v7/validation+test",
+   "name": "Open Images V7 · Helmet",
+   "url": "https://storage.googleapis.com/openimages/web/index.html",
+   "license": "CC BY 2.0 (ảnh) · CC BY 4.0 (nhãn)",
+   "tags": [],
+   "downloads": 0,
+   "queries": [],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Helmet"
+   ],
+   "class_map": {
+    "Helmet": "helmet"
+   },
+   "mentions": [],
+   "image_count": 1143,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Open Images V7 · Helmet.",
+    "labelled": 8,
+    "relevant": 6,
+    "uncertain": 0,
+    "rate": 0.75
+   },
+   "score": 0.825,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.75,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "ontology",
+     "ok": true,
+     "detail": "Lớp yêu cầu có trong Open Images: Helmet → helmet.",
+     "value": 1.0
+    },
+    {
+     "kind": "index",
+     "ok": true,
+     "detail": "1143 ảnh có box của lớp yêu cầu (đã bỏ box nhóm/tranh vẽ/crowd).",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "6/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.75
+    }
+   ],
+   "description": ""
+  },
+  "kaggle:rishabhzen/helmet-detection": {
+   "key": "kaggle:rishabhzen/helmet-detection",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "rishabhzen/helmet-detection",
+   "name": "Helmet Detection",
+   "url": "https://www.kaggle.com/datasets/rishabhzen/helmet-detection",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "computer vision"
+   ],
+   "downloads": 457,
+   "queries": [
+    "helmet detection"
+   ],
+   "prior": 5.266,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "helmet",
+    "no_helmet",
+    "no helmet"
+   ],
+   "class_map": {
+    "helmet": "helmet"
+   },
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 1599,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.4,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.4,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1599 ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: helmet → helmet.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "A Dataset for Identifying Helmet Usage in Traffic Scenarios for Safety."
+  },
+  "kaggle:rajeevsekar21/on-vehicle-helmet-detection-dataset": {
+   "key": "kaggle:rajeevsekar21/on-vehicle-helmet-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "rajeevsekar21/on-vehicle-helmet-detection-dataset",
+   "name": "On Vehicle Helmet Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/rajeevsekar21/on-vehicle-helmet-detection-dataset",
+   "license": "Database: Open Database, Contents: Database Contents",
+   "tags": [
+    "artificial intelligence",
+    "automobiles and vehicles",
+    "computer vision",
+    "image"
+   ],
+   "downloads": 1116,
+   "queries": [
+    "helmet detection",
+    "rider detection"
+   ],
+   "prior": 5.105,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Helmet",
+    "Person_no_helmet",
+    "no_person"
+   ],
+   "class_map": {
+    "Helmet": "helmet"
+   },
+   "mentions": [
+    "helmet"
+   ],
+   "image_count": 672,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.3885,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.4,
+    "probe": 1.0,
+    "availability": 0.943,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "672 ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Helmet → helmet.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Images taken in an angle where camera is placed on top of the rear view mirror."
+  },
+  "openverse:helmet:helmet": {
+   "key": "openverse:helmet:helmet",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "helmet",
+   "name": "Openverse · “helmet”",
+   "url": "https://openverse.org/search/image?q=helmet",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "helmet"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "helmet"
+   ],
+   "class_map": {
+    "helmet": "helmet"
+   },
+   "mentions": [],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “helmet”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.314,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.794,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈240.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  }
+ },
+ "seconds": 40.8
+}

@@ -1,5 +1,5 @@
 """Public dataset search for the web workflow, using existing discovery models."""
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, urlencode  # noqa: F401
 
 import httpx
 
@@ -38,48 +38,22 @@ def source_entries(plan: dict) -> list[dict]:
     } for item in plan["source_plans"]]
 
 
-async def search_datasets(client: httpx.AsyncClient, source: str, query: str) -> list[DatasetSearchResult]:
-    if source == "huggingface":
-        response = await client.get("https://huggingface.co/api/datasets", params={
-            "search": query, "limit": 5, "full": "true", "sort": "downloads", "direction": -1,
-        })
-    elif source == "kaggle":
-        response = await client.get("https://www.kaggle.com/api/v1/datasets/list", params={
-            "search": query, "page": 1, "sortBy": "relevance",
-        })
-    else:
+async def search_datasets(client: httpx.AsyncClient, source: str, query: str,
+                          task_type: str = "object_detection") -> list[DatasetSearchResult]:
+    """Top 5 datasets for one query, ranked by image/task metadata instead of raw downloads.
+
+    The adapters search several Hub filters and drop text/tabular datasets, which fixes the old
+    behaviour of returning the most downloaded dataset whose name merely contained the word.
+    """
+    if source not in AUTOMATIC_SOURCES:
         raise ValueError("Source does not support automatic search.")
-    response.raise_for_status()
-    records = response.json()
-    if not isinstance(records, list):
-        raise ValueError("Source returned an invalid dataset list.")
+    from src.sources import huggingface, kaggle
 
-    found = []
-    for record in records[:5]:
-        dataset_id = record.get("id") if source == "huggingface" else record.get("ref")
-        if not isinstance(dataset_id, str) or not dataset_id:
-            continue
-        if source == "huggingface":
-            if record.get("private") or record.get("disabled"):
-                continue
-            tags = record.get("tags") or []
-            card = record.get("cardData") or {}
-            license_name = card.get("license") or next((tag[8:] for tag in tags if tag.startswith("license:")), "unknown")
-            url = "https://huggingface.co/datasets/" + quote(dataset_id, safe="/")
-            name = dataset_id
-            description = record.get("description") or ""
-            downloads = record.get("downloads") or 0
-        else:
-            tags = [tag.get("name", "") for tag in record.get("tags", []) if isinstance(tag, dict)]
-            license_name = record.get("licenseName") or "unknown"
-            url = "https://www.kaggle.com/datasets/" + quote(dataset_id, safe="/")
-            name = record.get("title") or dataset_id
-            description = record.get("subtitle") or ""
-            downloads = record.get("downloadCount") or 0
-        found.append(DatasetSearchResult(
-            dataset_id=dataset_id, platform=source, name=name,
-            description=description[:1200], tags=tags, downloads=downloads,
-            license=str(license_name), url=url, search_query=query,
-        ))
-    return found
-
+    module = huggingface if source == "huggingface" else kaggle
+    adapter = huggingface.HuggingFaceAdapter() if source == "huggingface" else kaggle.KaggleAdapter()
+    candidates = await adapter.search(client, query, task_type)
+    ranked = sorted(candidates, key=lambda item: module.prior(item, task_type), reverse=True)
+    return [DatasetSearchResult(
+        dataset_id=item.dataset_id, platform=source, name=item.name, description=item.description[:1200],
+        tags=item.tags, downloads=item.downloads, license=item.license, url=item.url, search_query=query,
+    ) for item in ranked[:5] if module.prior(item, task_type) > -1]

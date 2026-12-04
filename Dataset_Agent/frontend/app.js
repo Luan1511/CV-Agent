@@ -34,6 +34,8 @@ let state = readState();
 let dataset = state.dataset || demo;
 let reviews = state.reviews || {};
 let runs = state.runs || {};
+// The illustrative dataset opens only when chosen; otherwise the newest saved request opens.
+let explicitDemo = Boolean(state.explicitDemo);
 let page = "overview";
 let selectedPhoto = 1;
 let selectedBox = 0;
@@ -44,7 +46,7 @@ let running = new Set();
 let timer;
 
 function persist() {
-  try { localStorage.setItem("dataset-agent-demo-v1", JSON.stringify({dataset,reviews,runs})); } catch {}
+  try { localStorage.setItem("dataset-agent-demo-v1", JSON.stringify({dataset,reviews,runs,explicitDemo})); } catch {}
 }
 const escape = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const ico = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -61,8 +63,24 @@ function toast(message) {
   timer = setTimeout(()=>{notice.hidden=true;},3100);
 }
 
+function agentStep() {
+  const latest = window.agentRun?.summary(dataset.id);
+  if (latest === undefined) return "";
+  const active = latest && ["queued","running","waiting"].includes(latest.status);
+  const title = !latest ? "Để agent tự xây dataset" : latest.status === "waiting" ? "Agent đang chờ bạn quyết định" :
+    active ? "Agent đang thu thập" : latest.status === "completed" ? "Agent đã xây xong dataset" : "Lượt chạy của agent đã dừng";
+  const description = !latest ? "Agent tự tìm và kiểm chứng nguồn, tải ảnh, lọc, gán nhãn, rồi xuất dataset có phiên bản. Bạn chỉ duyệt các ảnh mà hai detector không đồng ý." :
+    `Trạng thái: ${escape(window.agentRun.statusLabel(latest.status))}. Mở lượt chạy để xem tiến độ, duyệt ảnh và tải phiên bản.`;
+  return `<section class="panel next-step" aria-label="Bước tiếp theo">
+    <div><p class="phase-step">BƯỚC TIẾP THEO</p><h2>${title}</h2><p class="muted">${description}</p></div>
+    <div class="workflow-actions"><a class="button secondary" href="#sources">Tìm nguồn thủ công</a>
+      <a class="button primary" href="#agent">${latest ? "Mở lượt chạy" : "Chạy agent thu thập"}</a></div></section>`;
+}
+
 function nextStep() {
   if (isDemo()) return "";
+  const agent = agentStep();
+  if (agent) return agent;
   const search = window.datasetSources?.summary(dataset.id);
   const searching = search?.status === "running";
   const searched = ["completed", "partial", "failed", "interrupted"].includes(search?.status);
@@ -96,6 +114,14 @@ function overview() {
   const search = window.datasetSources?.summary(dataset.id);
   if (!isDemo()) {
     const counts = window.samples?.counts() || {all:0, pending:0, verified:0};
+    const agent = window.agentRun?.summary(dataset.id);
+    if (agent?.coverage) return `<div class="heading"><div><h1>${escape(dataset.name)}</h1><p>${escape(dataset.task)} · ${escape(dataset.format)} · ${vn(dataset.target)} ảnh mục tiêu</p></div>
+      <button class="button secondary" data-action="create">Tạo dataset</button></div>
+      ${nextStep()}
+      <div class="metrics"><a class="panel metric" href="#agent"><span>Ảnh đã nhận / mục tiêu</span><strong>${vn(agent.coverage.accepted)} / ${vn(agent.target)}</strong></a>
+      <a class="panel metric" href="#review"><span>Chờ bạn duyệt</span><strong>${vn(agent.coverage.review)}</strong></a>
+      <div class="panel metric"><span>Ảnh bị loại</span><strong>${vn(agent.coverage.rejected)}</strong></div></div>
+      <section class="panel source-panel"><h2>Yêu cầu đã lưu</h2><p>Lớp mục tiêu · ${dataset.classes.map(escape).join(", ")}</p></section>`;
     return `<div class="heading"><div><h1>${escape(dataset.name)}</h1><p>${escape(dataset.task)} · ${escape(dataset.format)} · ${vn(dataset.target)} ảnh mục tiêu</p></div>
       <button class="button secondary" data-action="create">Tạo dataset</button></div>
       ${counts.all ? window.samples.reviewGuide() : nextStep()}
@@ -194,6 +220,13 @@ function render() {
   document.querySelector("#workspace-mode").textContent = isDemo() ? "Không gian làm việc demo" : "Dataset của bạn";
   if (page === "lab") {
     if (ui.firstElementChild !== window.datasetLab) ui.replaceChildren(window.datasetLab);
+  } else if (page === "agent" && !isDemo() && window.agentRun) {
+    const view = window.agentRun.mount(dataset, agentOptions);
+    agentOptions = {};
+    if (ui.firstElementChild !== view) ui.replaceChildren(view);
+  } else if (page === "agent") {
+    ui.innerHTML = `<div class="heading"><h1>Agent thu thập</h1></div><section class="panel empty"><h2>Tạo yêu cầu dataset để chạy agent</h2>
+      <p class="muted">Agent cần biết bài toán, các lớp và số ảnh mục tiêu.</p><button class="button primary" data-action="create">Tạo dataset</button></section>`;
   } else {
     ui.innerHTML = ({overview,review,experiments,sources})[page]();
   }
@@ -201,11 +234,17 @@ function render() {
   if (switcher.querySelector(`option[value="${CSS.escape(dataset.id)}"]`)) switcher.value=dataset.id;
   window.samples?.sync(dataset.id);
   window.datasetSources?.sync(dataset);
+  if (!isDemo()) window.agentRun?.sync(dataset);
 }
 
+let agentOptions = {};
 function navigate() {
   const route = location.hash.slice(1);
-  page = ["overview","review","experiments","sources","lab"].includes(route)?route:"overview";
+  page = ["overview","review","experiments","sources","lab","agent"].includes(route)?route:"overview";
+  if (page === "review" && !isDemo() && window.agentRun?.hasRun(dataset.id)) {
+    page = "agent";
+    agentOptions = {tab:"review"};
+  }
   render();
   window.scrollTo(0,0);
 }
@@ -280,7 +319,7 @@ ui.addEventListener("click",async event=>{
   } else if (d.action==="create") {
     window.dispatchEvent(new Event("open-phase1"));
   } else if (d.action==="load-demo") {
-    dataset=demo; persist(); render(); toast("Đã mở dataset minh họa.");
+    dataset=demo; explicitDemo=true; persist(); render(); toast("Đã mở dataset minh họa.");
   } else if (d.action==="edit-review") {
     editing=true; render();
   } else if (d.action==="save-review" || d.action==="approve") {
@@ -332,6 +371,7 @@ window.addEventListener("phase1-confirmed", event => {
   const req = record.requirement;
   dataset = {id:record.id, name:record.name, task:window.phase1TaskName(req.task_type),
     format:record.output_format, classes:req.classes, target:req.target_images, requirement:record};
+  explicitDemo = false;
   stage = -1;
   persist();
   location.hash = "overview";
@@ -346,6 +386,11 @@ function updateSavedPlan(event) {
   persist();
   render();
 }
+window.addEventListener("agent-runs-changed", () => {
+  // The run list arrives after the first render: re-route #review to the agent's queue once it is known.
+  if (page === "review" && location.hash === "#review") navigate();
+  else if (page === "overview") render();
+});
 window.addEventListener("sources-changed", () => { if (page==="sources" || page==="overview") render(); });
 window.addEventListener("open-sources", () => {
   location.hash = "sources";
@@ -365,14 +410,13 @@ async function loadProjectList() {
     const res = await fetch("/api/phase1/requirements");
     if (!res.ok) return;
     const rows = await res.json();
-    select.replaceChildren(new Option("Dataset minh họa", "traffic"), ...rows.map(r=>new Option(r.name+" · "+new Date(r.confirmed_at).toLocaleString("vi-VN"),r.id)));
+    select.replaceChildren(...rows.map(r=>new Option(r.name+" · "+new Date(r.confirmed_at).toLocaleString("vi-VN"),r.id)),
+      new Option("Dữ liệu minh họa (giả lập)", "traffic"));
     select.value=dataset.id;
+    if (isDemo() && !explicitDemo && rows.length) openRequirement(rows[0].id, ++projectSelection);
   } catch { toast("Chưa tải được danh sách dataset."); }
 }
-document.querySelector("#dataset-switch").addEventListener("change", async event => {
-  const selection = ++projectSelection;
-  const id=event.target.value;
-  if(id==="traffic") {dataset=demo;persist();location.hash="overview";render();return;}
+async function openRequirement(id, selection) {
   try {
     const response=await fetch("/api/phase1/requirements/"+encodeURIComponent(id));
     if(!response.ok) throw Error();
@@ -381,6 +425,12 @@ document.querySelector("#dataset-switch").addEventListener("change", async event
   } catch {
     if (selection === projectSelection) { toast("Không mở được dataset."); render(); }
   }
+}
+document.querySelector("#dataset-switch").addEventListener("change", async event => {
+  const selection = ++projectSelection;
+  const id=event.target.value;
+  if(id==="traffic") {dataset=demo;explicitDemo=true;persist();location.hash="overview";render();return;}
+  await openRequirement(id, selection);
 });
 window.addEventListener("phase1-confirmed",loadProjectList);
 loadProjectList();

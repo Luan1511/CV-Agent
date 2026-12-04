@@ -21,11 +21,14 @@ class NVIDIAResponseFormatError(ValueError):
 
 
 class NVIDIAProvider(BaseLLMProvider):
-    def __init__(self, *, reasoning_budget: int = 2048, timeout: float = 40) -> None:
+    def __init__(self, *, reasoning_budget: int = 2048, timeout: float = 40, role: str | None = None) -> None:
         self._api_key = os.getenv("NVIDIA_API_KEY", "").strip()
         if not self._api_key:
             raise NVIDIAConfigurationError("NVIDIA_API_KEY is required.")
-        self._model = os.getenv("NVIDIA_REQUIREMENT_MODEL") or os.getenv("NVIDIA_CLASSIFY_MODEL") or DEFAULT_MODEL
+        # NVIDIA_{ROLE}_MODEL (e.g. NVIDIA_PLANNER_MODEL) picks a model per agent role.
+        role_model = os.getenv(f"NVIDIA_{role.upper()}_MODEL") if role else None
+        self._model = (role_model or os.getenv("NVIDIA_REQUIREMENT_MODEL") or os.getenv("NVIDIA_CLASSIFY_MODEL")
+                       or DEFAULT_MODEL)
         self._reasoning_budget = reasoning_budget
         self._timeout = timeout
         self._url = os.getenv("NVIDIA_INVOKE_URL") or DEFAULT_URL

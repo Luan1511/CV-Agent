@@ -24,6 +24,7 @@ SAMPLE = {
     "search_scope": "expanded",
     "search_keywords_by_language": {"en": ["urban traffic", "city bus"], "vi": ["xe buýt đô thị"]},
     "suggested_sources": ["huggingface", "wikimedia", "web_crawl"],
+    "class_terms": [],
     "confidence": 0.95,
 }
 

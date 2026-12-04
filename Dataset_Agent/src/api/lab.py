@@ -37,8 +37,10 @@ class TrainingRequest(BaseModel):
     batch_size: int = Field(default=2, ge=1, le=4)
     learning_rate: float = Field(default=0.0025, ge=0.00001, le=0.05)
     seed: int = Field(default=2017, ge=0, le=2147483647)
-    label_source: Literal["grounding_dino", "coco"] = "grounding_dino"
+    label_source: Literal["grounding_dino", "coco", "agent"] = "grounding_dino"
     teacher_threshold: float = Field(default=0.35, ge=0, le=1)
+    agent_run_id: str | None = Field(default=None, max_length=40)
+    agent_version: int | None = Field(default=None, ge=1)
 
 
 def recover_lab(database: Path):
@@ -53,8 +55,23 @@ def decode_run(row):
     return {**json.loads(row[1]), "status": row[0]}
 
 
-def lab_routes(data_dir: Path, database: Path):
+def lab_routes(data_dir: Path, database: Path, agent_store=None):
     router = APIRouter(prefix="/api/lab")
+
+    def agent_version_dir(request: "TrainingRequest") -> str:
+        if agent_store is None or not request.agent_run_id or not request.agent_version:
+            raise HTTPException(422, "Chọn một phiên bản dataset do agent tạo.")
+        run = agent_store.run(request.agent_run_id)
+        version = next((item for item in agent_store.versions(request.agent_run_id)
+                        if item["version"] == request.agent_version), None) if run else None
+        if version is None:
+            raise HTTPException(404, "Không tìm thấy phiên bản dataset.")
+        if run["spec"]["task_type"] != "object_detection" or version["format"] not in ("COCO", "YOLO"):
+            raise HTTPException(422, "Lab cần dataset phát hiện đối tượng ở định dạng COCO hoặc YOLO.")
+        from src.core.terms import match_label, resolve_terms
+        if not any(match_label(name, resolve_terms({"classes": ["motorcycle"]})) for name in run["spec"]["classes"]):
+            raise HTTPException(422, "Tập test của Lab là xe máy (COCO); dataset cần có lớp xe máy.")
+        return str(agent_store.files / version["path"])
 
     def reference_ready(*packages):
         reference = coco_reference(data_dir)
@@ -130,8 +147,11 @@ def lab_routes(data_dir: Path, database: Path):
 
     @router.post("/training-runs", status_code=202)
     def start_training(request: TrainingRequest, tasks: BackgroundTasks):
+        config = request.model_dump()
+        if request.label_source == "agent":
+            config["agent_dataset_dir"] = agent_version_dir(request)
         reference_ready("pycocotools")
-        run = create_run(kind="training", config=request.model_dump(), history=[],
+        run = create_run(kind="training", config=config, history=[],
                          epoch=0, completed=0, total=0)
         tasks.add_task(train, run.copy())
         return run

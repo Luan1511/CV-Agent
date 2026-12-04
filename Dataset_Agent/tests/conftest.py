@@ -20,3 +20,15 @@ def pytest_configure(config):
         get_settings.cache_clear()
     except Exception:
         pass
+
+
+def pytest_collection_modifyitems(config, items):
+    """Run tests that call real LLM or dataset APIs only when explicitly requested."""
+    if os.getenv("CV_AGENT_LIVE_TESTS") == "1":
+        return
+    import pytest
+
+    live = pytest.mark.skip(reason="Gọi API thật. Đặt CV_AGENT_LIVE_TESTS=1 và API key để chạy.")
+    for item in items:
+        if item.cls is not None and item.cls.__name__.endswith("Integration"):
+            item.add_marker(live)

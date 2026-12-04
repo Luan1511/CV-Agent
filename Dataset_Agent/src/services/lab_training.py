@@ -39,8 +39,72 @@ def split_images(images, annotations, seed):
 
 
 def read_image(image_dir, item):
-    with Image.open(image_dir / f"{item['id']:012d}.jpg") as source:
+    path = item.get("path") or image_dir / f"{item['id']:012d}.jpg"
+    with Image.open(path) as source:
         return source.convert("RGB")
+
+
+AGENT_IMAGE_IDS = 10_000_000   # Agent images get ids far above COCO ids.
+
+
+def agent_dataset(root, target="motorcycle"):
+    """Images and xyxy boxes of one class from an exported agent dataset version (COCO or YOLO).
+
+    Every split of the version is used for training: the Lab validates and tests on its own COCO
+    val2017 split, which the agent never collects from (it only uses COCO train2017).
+    """
+    from pathlib import Path
+
+    import yaml
+
+    from src.core.terms import match_label, resolve_terms
+
+    root = Path(root)
+    manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    terms = resolve_terms({"classes": [target]})
+    wanted = {name for name in manifest["classes"] if match_label(name, terms) or name == target}
+    if not wanted:
+        raise ValueError(f"Dataset version has no '{target}' class: {manifest['classes']}")
+    images, boxes = [], {}
+
+    def add(path, width, height, rects):
+        image_id = AGENT_IMAGE_IDS + len(images)
+        images.append({"id": image_id, "path": str(path), "width": width, "height": height})
+        boxes[image_id] = list(clip_boxes(rects, width, height))
+
+    if manifest["format"] == "COCO":
+        for split in ("train", "val", "test"):
+            file = root / split / "annotations.json"
+            if not file.is_file():
+                continue
+            data = json.loads(file.read_text(encoding="utf-8"))
+            keep = {item["id"] for item in data["categories"] if item["name"] in wanted}
+            by_image = defaultdict(list)
+            for ann in data["annotations"]:
+                if ann["category_id"] in keep:
+                    x, y, w, h = ann["bbox"]
+                    by_image[ann["image_id"]].append((x, y, x + w, y + h))
+            for item in data["images"]:
+                add(root / split / "images" / item["file_name"], item["width"], item["height"], by_image[item["id"]])
+    elif manifest["format"] == "YOLO":
+        names = yaml.safe_load((root / "data.yaml").read_text(encoding="utf-8"))["names"]
+        names = names if isinstance(names, dict) else dict(enumerate(names))
+        keep = {int(index) for index, name in names.items() if name in wanted}
+        for path in sorted((root / "images").rglob("*.jpg")):
+            label = root / "labels" / path.parent.name / (path.stem + ".txt")
+            with Image.open(path) as source:
+                width, height = source.size
+            rects = []
+            for line in label.read_text(encoding="utf-8").splitlines() if label.is_file() else []:
+                parts = line.split()
+                if len(parts) == 5 and int(parts[0]) in keep:
+                    cx, cy, w, h = (float(value) for value in parts[1:])
+                    rects.append(((cx - w / 2) * width, (cy - h / 2) * height,
+                                  (cx + w / 2) * width, (cy + h / 2) * height))
+            add(path, width, height, rects)
+    else:
+        raise ValueError("Lab trains detection models from COCO or YOLO versions only")
+    return images, boxes
 
 
 class DetectionImages(Dataset):
@@ -164,7 +228,10 @@ def train_lab_model(data_dir, output_dir, config, progress):
     split = {"train": len(train), "val": len(val), "test": len(test)}
     ground_truth = ground_truth_boxes(data["images"], annotations)
 
-    if config["label_source"] == "grounding_dino":
+    if config["label_source"] == "agent":
+        train, train_boxes = agent_dataset(config["agent_dataset_dir"])
+        split["train"] = len(train)
+    elif config["label_source"] == "grounding_dino":
         train_boxes = label_images(train, image_dir, cache, config["teacher_threshold"], progress)
         torch.cuda.empty_cache()
     else:

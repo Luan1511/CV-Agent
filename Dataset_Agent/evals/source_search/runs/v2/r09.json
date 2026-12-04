@@ -1,0 +1,1112 @@
+{
+ "id": "r09",
+ "group": "local",
+ "task_type": "classification",
+ "classes": [
+  "pho",
+  "banh_mi",
+  "bun_bo_hue"
+ ],
+ "terms": [
+  {
+   "name": "pho",
+   "en": "pho",
+   "synonyms": [
+    "pho noodle soup"
+   ],
+   "local": {
+    "vi": [
+     "phở"
+    ]
+   },
+   "context": [
+    "vietnamese food"
+   ],
+   "avoid": []
+  },
+  {
+   "name": "banh_mi",
+   "en": "banh mi",
+   "synonyms": [
+    "vietnamese sandwich"
+   ],
+   "local": {
+    "vi": [
+     "bánh mì"
+    ]
+   },
+   "context": [
+    "vietnamese food"
+   ],
+   "avoid": []
+  },
+  {
+   "name": "bun_bo_hue",
+   "en": "bun bo hue",
+   "synonyms": [
+    "hue beef noodle soup"
+   ],
+   "local": {
+    "vi": [
+     "bún bò Huế"
+    ]
+   },
+   "context": [
+    "vietnamese food"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:dung3008/vqa-food-vietnamese",
+   "huggingface:TuyenTrungLe/vietnamese_food_images",
+   "huggingface:ThanThoai9x/vietnamese-food-images",
+   "huggingface:Hoppaaa/Vietnamese-Food-VQA",
+   "huggingface:rabbitKabbit/VietnameseFoodProcessed",
+   "huggingface:syvai/danish-passport-photos-synthetic",
+   "huggingface:Rabornkraken/xhs-travel-photos",
+   "huggingface:phonsobon/khmer-text-cleaned-tts",
+   "huggingface:palshub/phonemizer-dicts",
+   "huggingface:NoeFlandre/GeoReSeT-geotagged-photos"
+  ],
+  "search_prior": [
+   "huggingface:ThanThoai9x/vietnamese-food-images",
+   "huggingface:Hoppaaa/Vietnamese-Food-VQA",
+   "huggingface:TuyenTrungLe/vietnamese_food_images",
+   "huggingface:Rabornkraken/xhs-travel-photos",
+   "huggingface:AxonData/Selfie_and_Official_ID_Photo_Dataset",
+   "huggingface:blambert/ne_plant_photos",
+   "huggingface:danielrosehill/Israel-Photos",
+   "huggingface:sochastic/PHOEBI",
+   "huggingface:Voxel51/getting-started-labeled-photos",
+   "huggingface:Project-AgML/vine_virus_photo_dataset"
+  ],
+  "no_probe": [
+   "huggingface:TuyenTrungLe/vietnamese_food_images",
+   "kaggle:quandang/vietnamese-foods",
+   "kaggle:meowluvmatcha/vnfood-30-100",
+   "openverse:pho:pho",
+   "openverse:banh_mi:banh mi",
+   "openverse:bun_bo_hue:bun bo hue",
+   "wikimedia:pho:pho",
+   "wikimedia:banh_mi:banh mi",
+   "wikimedia:bun_bo_hue:bun bo hue"
+  ],
+  "full": [
+   "huggingface:TuyenTrungLe/vietnamese_food_images",
+   "kaggle:quandang/vietnamese-foods",
+   "kaggle:meowluvmatcha/vnfood-30-100",
+   "openverse:pho:pho",
+   "openverse:banh_mi:banh mi",
+   "openverse:bun_bo_hue:bun bo hue",
+   "wikimedia:pho:pho",
+   "wikimedia:banh_mi:banh mi",
+   "wikimedia:bun_bo_hue:bun bo hue"
+  ],
+  "full_no_ref": [
+   "huggingface:TuyenTrungLe/vietnamese_food_images",
+   "kaggle:quandang/vietnamese-foods",
+   "kaggle:meowluvmatcha/vnfood-30-100",
+   "openverse:pho:pho",
+   "openverse:banh_mi:banh mi",
+   "openverse:bun_bo_hue:bun bo hue",
+   "wikimedia:pho:pho",
+   "wikimedia:banh_mi:banh mi",
+   "wikimedia:bun_bo_hue:bun bo hue"
+  ]
+ },
+ "evidence": {
+  "huggingface:dung3008/vqa-food-vietnamese": {
+   "key": "huggingface:dung3008/vqa-food-vietnamese",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "dung3008/vqa-food-vietnamese",
+   "name": "dung3008/vqa-food-vietnamese",
+   "url": "https://huggingface.co/datasets/dung3008/vqa-food-vietnamese",
+   "license": "unknown",
+   "tags": [
+    "size_categories:10K<n<100K",
+    "format:json",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 638,
+   "queries": [
+    "vietnamese food"
+   ],
+   "prior": -0.079,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 1470,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ -0.079).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1470 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:TuyenTrungLe/vietnamese_food_images": {
+   "key": "huggingface:TuyenTrungLe/vietnamese_food_images",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "TuyenTrungLe/vietnamese_food_images",
+   "name": "TuyenTrungLe/vietnamese_food_images",
+   "url": "https://huggingface.co/datasets/TuyenTrungLe/vietnamese_food_images",
+   "license": "unknown",
+   "tags": [
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:dask",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us"
+   ],
+   "downloads": 102,
+   "queries": [
+    "vietnamese food"
+   ],
+   "prior": 2.802,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Banh beo",
+    "Banh bot loc",
+    "Banh can",
+    "Banh canh",
+    "Banh chung",
+    "Banh cuon",
+    "Banh duc",
+    "Banh gio",
+    "Banh khot",
+    "Banh mi",
+    "Banh pia",
+    "Banh tet",
+    "Banh trang nuong",
+    "Banh xeo",
+    "Bun bo Hue",
+    "Bun dau mam tom",
+    "Bun mam",
+    "Bun rieu",
+    "Bun thit nuong",
+    "Ca kho to",
+    "Canh chua",
+    "Cao lau",
+    "Chao long",
+    "Com tam",
+    "Goi cuon",
+    "Hu tieu",
+    "Mi quang",
+    "Nem chua",
+    "Pho",
+    "Xoi xeo"
+   ],
+   "class_map": {
+    "Banh mi": "banh_mi",
+    "Bun bo Hue": "bun_bo_hue",
+    "Pho": "pho"
+   },
+   "mentions": [],
+   "image_count": 25136,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ TuyenTrungLe/vietnamese_food_images.",
+    "relevant": 7,
+    "uncertain": 0,
+    "rate": 0.875
+   },
+   "score": 0.6844,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.875,
+    "availability": 1.0,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 25136 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Banh mi → banh_mi, Bun bo Hue → bun_bo_hue, Pho → pho.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "7/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.875
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:ThanThoai9x/vietnamese-food-images": {
+   "key": "huggingface:ThanThoai9x/vietnamese-food-images",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "ThanThoai9x/vietnamese-food-images",
+   "name": "ThanThoai9x/vietnamese-food-images",
+   "url": "https://huggingface.co/datasets/ThanThoai9x/vietnamese-food-images",
+   "license": "cc-by-nc-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "language:vi",
+    "license:cc-by-nc-4.0",
+    "size_categories:10K<n<100K",
+    "format:parquet",
+    "format:optimized-parquet",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "food",
+    "vietnamese-cuisine",
+    "google-maps",
+    "restaurant"
+   ],
+   "downloads": 44,
+   "queries": [
+    "vietnamese food"
+   ],
+   "prior": 4.748,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .md, .parquet.",
+   "evidence": [
+    {
+     "kind": "access",
+     "ok": false,
+     "detail": "Dataset yêu cầu đăng nhập hoặc chấp nhận điều khoản trên Hugging Face.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .md, .parquet.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tvietnamese-food-images\n\t\n\nFood images collected from Google Maps restaurant reviews, with rich metadata\n(place, location, review, dish classification, image-quality scores).\nBuilt with the pipeline in\ncrawl_image — crawl review photos → AI food/dish\nclassification + quality filtering → u"
+  },
+  "huggingface:Hoppaaa/Vietnamese-Food-VQA": {
+   "key": "huggingface:Hoppaaa/Vietnamese-Food-VQA",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Hoppaaa/Vietnamese-Food-VQA",
+   "name": "Hoppaaa/Vietnamese-Food-VQA",
+   "url": "https://huggingface.co/datasets/Hoppaaa/Vietnamese-Food-VQA",
+   "license": "cc-by-4.0",
+   "tags": [
+    "license:cc-by-4.0",
+    "size_categories:n<1K",
+    "format:json",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 39,
+   "queries": [
+    "vietnamese food"
+   ],
+   "prior": 3.74,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "pho",
+    "banh_mi"
+   ],
+   "image_count": 310,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "310 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVietnamese Food VQA Dataset\n\t\n\nBộ dữ liệu Hỏi đáp Hình ảnh (VQA) chuyên biệt cho các món ăn Việt Nam. Được xây dựng phục vụ cho mục đích nghiên cứu và học tập trong lĩnh vực Deep Learning.\n\n\t\n\t\t\n\t\n\t\n\t\tThông tin bộ dữ liệu\n\t\n\n\nNgôn ngữ: Tiếng Việt\nLĩnh vực: Ẩm thực Việt Nam (Phở, Bún bò, "
+  },
+  "huggingface:rabbitKabbit/VietnameseFoodProcessed": {
+   "key": "huggingface:rabbitKabbit/VietnameseFoodProcessed",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "rabbitKabbit/VietnameseFoodProcessed",
+   "name": "rabbitKabbit/VietnameseFoodProcessed",
+   "url": "https://huggingface.co/datasets/rabbitKabbit/VietnameseFoodProcessed",
+   "license": "unknown",
+   "tags": [
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 8,
+   "queries": [
+    "vietnamese food"
+   ],
+   "prior": -0.357,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 24313,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ -0.357).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 24313 ảnh trong config 'default'.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:Rabornkraken/xhs-travel-photos": {
+   "key": "huggingface:Rabornkraken/xhs-travel-photos",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Rabornkraken/xhs-travel-photos",
+   "name": "Rabornkraken/xhs-travel-photos",
+   "url": "https://huggingface.co/datasets/Rabornkraken/xhs-travel-photos",
+   "license": "cc-by-nc-4.0",
+   "tags": [
+    "task_categories:image-classification",
+    "task_categories:image-to-text",
+    "language:zh",
+    "license:cc-by-nc-4.0",
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "travel",
+    "photography",
+    "xiaohongshu",
+    "china",
+    "southeast-asia"
+   ],
+   "downloads": 43658,
+   "queries": [
+    "pho"
+   ],
+   "prior": 2.196,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "5af26da0937426496976b939",
+    "5b0d0d48910cf62e279e3cd0",
+    "5b2dad1707ef1c1d01423f15",
+    "5c41aef8000000000f0141f1",
+    "5c6c373c000000000d02a6cc",
+    "5cab2b5f000000000d03c9c8",
+    "5cb1cf15000000000d02e145",
+    "5cc57e24000000000f02b420",
+    "5cc847f4000000000d02a1f2",
+    "5ccfe76b000000000f005d27",
+    "5ce16f24000000000f0261a0",
+    "5d1abe7d000000002802785c",
+    "5d2c56f20000000026022b65",
+    "5d3b29ef000000002600fb2b",
+    "5e50f330000000000100bddd",
+    "5f02ee9e0000000001006626",
+    "5f4cfa3b000000000100278e",
+    "5f5872b10000000001003f02",
+    "6039bc17000000000102a270",
+    "604472c0000000000102eb84",
+    "604f35f5000000002103fa64",
+    "6058954b000000002103c280",
+    "606832a5000000000102dd22",
+    "608aba17000000000102f224",
+    "60d979b9000000002103a289",
+    "610d1d93000000000102a4c5",
+    "614d77be0000000001024141",
+    "61cd95fd000000000102e581",
+    "6224b60100000000010261b9",
+    "622b1df600000000010285c4",
+    "6270ecc3000000000102da72",
+    "6273929e000000002103f504",
+    "62866aa100000000010263f0",
+    "62ab55fe0000000001026937",
+    "62b6b6c2000000000f003394",
+    "6364df81000000000601da0b",
+    "63b2b573000000001b01598f",
+    "63ca12d10000000002002b54",
+    "63d7d2e2000000001b007914",
+    "63eef94c00000000140271ef",
+    "63ff44750000000013013b36",
+    "63fff81c000000001300f203",
+    "64032eb50000000027028f88",
+    "640476f500000000130329dd",
+    "6407180c000000000703bfc4",
+    "6408c1a20000000027002e81",
+    "640a990e0000000027029f7d",
+    "6412d29d000000002702a28a",
+    "64131f07000000000703ae34",
+    "64143fa0000000001203d6b5",
+    "641afdd3000000000800c67e",
+    "642c1a3400000000130073e3",
+    "642fe583000000000703a089",
+    "6432ab770000000013006187",
+    "6434d28300000000110106fa",
+    "643cbea90000000027002fc3",
+    "643d64270000000011010eb3",
+    "643e5e730000000013035602",
+    "6444fdfe00000000110131f6",
+    "6448b8ae000000000800dec5",
+    "644b83b2000000000800f04c",
+    "644f730e0000000014027f4a",
+    "6454cd8f000000001402794a",
+    "645b6ae70000000027010a1e",
+    "645fa410000000001303221f",
+    "646604f7000000001203fed8",
+    "646829e60000000013013fe9",
+    "646d85e5000000000800c113",
+    "647bf986000000001303f638",
+    "647d4b8f00000000130130b8",
+    "647f30940000000013011571",
+    "64814a9c0000000013007f59",
+    "6482cb9a000000001101067f",
+    "648852af0000000027028884",
+    "648d61a6000000000800f2a1",
+    "6495ba36000000001300ff83",
+    "649808310000000014026091",
+    "64a1422500000000120305e4",
+    "64a8f7760000000012010657",
+    "64b24e4c0000000015031069",
+    "64b503b10000000035009544",
+    "64b7dd58000000002f02a930",
+    "64be76bc000000001700f20f",
+    "64c8dda6000000000103f3ac",
+    "64d048ff000000001700e8cf",
+    "64d068a2000000000800cc20",
+    "64d49ef70000000012019f47",
+    "64dae4e4000000000103fc6a",
+    "64e02e46000000001701a558",
+    "64e29c1b000000001700e531",
+    "64e320f40000000010032e0c",
+    "64ed2ff9000000001d01486f",
+    "64f983d8000000001e03e7d6",
+    "64fc8986000000001f006290",
+    "6507e66d0000000016031666",
+    "6509a7fa000000001e02f24b",
+    "650bb29300000000160335a4",
+    "65127556000000001a015ae0",
+    "6515972b000000001f037399",
+    "6516e631000000001a0163b1",
+    "6516f724000000001e03c028",
+    "65226a18000000001e03edbd",
+    "65251865000000001a0147e9",
+    "653340ea000000002201d62b",
+    "6541c9b2000000001f036bf5",
+    "655593d000000000330043f5",
+    "655867d200000000320317f8",
+    "6570730f0000000006029fd3",
+    "657aa1cc0000000038028a08",
+    "65815bab00000000390323f8",
+    "65815c7b000000003a00ec82",
+    "6585b59e0000000038021b5b",
+    "658d0f9b000000001101b834",
+    "6590f780000000001102ef11",
+    "6590f8fb00000000130345da",
+    "659404ee000000000f01d512",
+    "65941b0a000000001e00a085",
+    "6594e3f8000000000f01de2c",
+    "659940ed0000000010012458",
+    "659e0f58000000001001195f",
+    "65a3f5ec000000001d030864",
+    "65a4abf0000000001a002ad0",
+    "65a4bb39000000001200328b",
+    "65a7c260000000002a0055d0",
+    "65b126ad000000002c016eb7",
+    "65b39a92000000001100f80d",
+    "65b3a953000000002c015b42",
+    "65b63abe000000002c03813a",
+    "65bce5a1000000000202387a",
+    "65bde591000000001100f283",
+    "65ca31c4000000002c036aaf",
+    "65cd7ac700000000070272fe",
+    "65ceeaf70000000007006c8a",
+    "65cf02ba000000000b021f49",
+    "65d0f28a0000000007006e12",
+    "65d2ca710000000001029829",
+    "65d5bedb00000000070265c6",
+    "65d6eec5000000000b0211f5",
+    "65d816d9000000000b016db5",
+    "65d9f3050000000007026ef8",
+    "65dac7d20000000007024959",
+    "65dc19850000000007006ba4",
+    "65dc59d70000000007025842",
+    "65dd8a7d000000000b022404",
+    "65dda4770000000007024542",
+    "65ddf59e000000000b0141d1",
+    "65df2fa6000000000b01429a",
+    "65e077af00000000030323a6",
+    "65e2fa370000000004003800",
+    "65e30f500000000003033be7",
+    "65e3334d0000000003037dbe",
+    "65ea7edb000000000600da71",
+    "65ea92c9000000000600f771",
+    "65eb24b40000000004001681",
+    "65ebfca7000000000b022533",
+    "65ed7e49000000000d00c9eb",
+    "65edc3de000000000d00c5f3",
+    "65eed71200000000120303fd",
+    "65ef0a0c0000000012034c70",
+    "65f06f3d00000000120362be",
+    "65f160e00000000012031597",
+    "65f3e09400000000120376e3",
+    "65f3fb810000000012023982",
+    "65f6dab50000000013024cf2",
+    "65f70cf10000000014006d65",
+    "65f792490000000012034b3e",
+    "65f7dacb00000000120210b8",
+    "65f956ab000000000d00fc20",
+    "65f98f4c0000000012033b95",
+    "65fbd6c5000000001203e885",
+    "65fbe3df000000001203e7ba",
+    "65fbfd04000000000d00fdcc",
+    "65fc19490000000012022267",
+    "65fce8e8000000001203da39",
+    "65fda3a900000000120373e0",
+    "65fe574e000000000d00d9b7",
+    "65ffc8470000000013026c7c",
+    "66004f6200000000140062e1",
+    "6601048d0000000012022a91",
+    "660278c5000000000d00fb9a",
+    "6602dbf8000000001202046c",
+    "6604de070000000012023420",
+    "66064dd90000000014004d3c",
+    "66066f0e0000000014004925",
+    "66068e67000000001a010116",
+    "6607d9b700000000040190ea",
+    "6607f64c000000001b009b63",
+    "66095d90000000001a011f7c",
+    "660c058e000000001b01375a",
+    "660d115e000000001a014a09",
+    "660ebaa7000000000401adc3",
+    "6610e0c6000000001b00b059",
+    "66137c3d000000001b00a81f",
+    "6613a52a000000001a0120c6",
+    "6613dd62000000001b009488",
+    "6615f79a000000001a00f3ad",
+    "66165816000000001b00f079",
+    "6617caf3000000001b00ae77",
+    "6618a44a000000001a016912",
+    "6618b4ce000000001a0110e8"
+   ],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 17400,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 17400 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (200 lớp: 5af26da0937426496976b939, 5b0d0d48910cf62e279e3cd0, 5b2dad1707ef1c1d01423f15, 5c41aef8000000000f0141f1, 5c6c373c000000000d02a6cc, 5cab2b5f000000000d03c9c8, 5cb1cf15000000000d02e145, 5cc57e24000000000f02b420, 5cc847f4000000000d02a1f2, 5ccfe76b000000000f005d27, 5ce16f24000000000f0261a0, 5d1abe7d000000002802785c…) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tXHS Travel Photos\n\t\n\nTravel photography from Xiaohongshu (Little Red Book) across 19 destinations in China and Southeast Asia.\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\n\n\t\n\t\t\nMetric\nCount\n\n\n\t\t\nNotes\n2,882\n\n\nImages\n28,005\n\n\nTotal size\n7.3 GB\n\n\nKeyword folders\n19\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDestinations\n\t\n\n\n\t\n\t"
+  },
+  "huggingface:AxonData/Selfie_and_Official_ID_Photo_Dataset": {
+   "key": "huggingface:AxonData/Selfie_and_Official_ID_Photo_Dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "AxonData/Selfie_and_Official_ID_Photo_Dataset",
+   "name": "AxonData/Selfie_and_Official_ID_Photo_Dataset",
+   "url": "https://huggingface.co/datasets/AxonData/Selfie_and_Official_ID_Photo_Dataset",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:image-feature-extraction",
+    "task_categories:image-classification",
+    "task_categories:video-classification",
+    "language:en",
+    "license:cc-by-4.0",
+    "modality:image",
+    "region:us",
+    "liveness detection",
+    "face-recognition",
+    "selfie",
+    "id-dataset",
+    "kyc",
+    "identity-verification",
+    "biometric",
+    "face-identification",
+    "passport",
+    "selfie-with-id",
+    "anti-spoofing",
+    "biometrics",
+    "facial recognition",
+    "machine learning",
+    "deep learning",
+    "AI",
+    "paper mask attack",
+    "iBeta certification",
+    "PAD attack",
+    "security",
+    "ibeta",
+    "face recognition",
+    "pad",
+    "authentication",
+    "fraud"
+   ],
+   "downloads": 613,
+   "queries": [
+    "pho"
+   ],
+   "prior": 1.918,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 313,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "313 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "12,000+ people, 150,000+ images. Selfie with ID dataset for KYC verification, face identification and biometric training. Selfies paired with 2 official ID photos (passport, ID card, driver's license, residence permit). 10-15 photos per person with balanced demographics across ethnicity (Caucasian, "
+  },
+  "kaggle:quandang/vietnamese-foods": {
+   "key": "kaggle:quandang/vietnamese-foods",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "quandang/vietnamese-foods",
+   "name": "30VNFoods",
+   "url": "https://www.kaggle.com/datasets/quandang/vietnamese-foods",
+   "license": "CC BY-NC-SA 4.0",
+   "tags": [
+    "image",
+    "multiclass classification",
+    "food"
+   ],
+   "downloads": 6915,
+   "queries": [
+    "vietnamese food classification"
+   ],
+   "prior": 0.884,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Banh beo",
+    "Banh bot loc",
+    "Banh can",
+    "Banh canh",
+    "Banh chung",
+    "Banh cuon",
+    "Banh duc",
+    "Banh gio",
+    "Banh khot",
+    "Banh mi",
+    "Banh pia",
+    "Banh tet",
+    "Banh trang nuong",
+    "Banh xeo",
+    "Bun bo Hue",
+    "Bun dau mam tom",
+    "Bun mam",
+    "Bun rieu"
+   ],
+   "class_map": {
+    "Banh mi": "banh_mi",
+    "Bun bo Hue": "bun_bo_hue"
+   },
+   "mentions": [],
+   "image_count": 3000,
+   "inspected": true,
+   "probe": {
+    "n": 7,
+    "message": "Đọc 7/8 ảnh từ Kaggle, 1 tệp lỗi.",
+    "relevant": 5,
+    "uncertain": 0,
+    "rate": 0.714
+   },
+   "score": 0.4532,
+   "score_parts": {
+    "class_match": 0.667,
+    "label_fit": 1.0,
+    "probe": 0.714,
+    "availability": 1.0,
+    "license": 0.85
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "3000+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: Banh mi → banh_mi, Bun bo Hue → bun_bo_hue.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "5/7 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.7142857142857143
+    }
+   ],
+   "description": "25136 images of 30 Vietnamese foods with URLs "
+  },
+  "kaggle:meowluvmatcha/vnfood-30-100": {
+   "key": "kaggle:meowluvmatcha/vnfood-30-100",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "meowluvmatcha/vnfood-30-100",
+   "name": "VNFood 30 + 3 + 100 = 103",
+   "url": "https://www.kaggle.com/datasets/meowluvmatcha/vnfood-30-100",
+   "license": "CC BY-NC-SA 4.0",
+   "tags": [
+    "categorical",
+    "computer vision",
+    "classification",
+    "image"
+   ],
+   "downloads": 91,
+   "queries": [
+    "pho classification",
+    "vietnamese food classification",
+    "banh mi classification"
+   ],
+   "prior": 1.296,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "baba-nau-chuoi-dau",
+    "banh-bao",
+    "banh-beo",
+    "banh-bo",
+    "banh-bot-loc",
+    "banh-can",
+    "banh-canh",
+    "banh-chung",
+    "banh-cong",
+    "banh-cuon",
+    "banh-da-cua",
+    "banh-da-lon",
+    "banh-duc",
+    "banh-gai",
+    "banh-giay",
+    "banh-gio",
+    "banh-hoi",
+    "banh-khot",
+    "banh-la",
+    "banh-mi-chao",
+    "banh-mi",
+    "banh-pia",
+    "banh-tai-heo",
+    "banh-tet",
+    "banh-tieu",
+    "banh-tom-ho-tay",
+    "banh-trang-nuong",
+    "banh-troi-nuoc",
+    "banh-trung-thu",
+    "banh-u",
+    "banh-xeo",
+    "bo-kho",
+    "bo-la-lot"
+   ],
+   "class_map": {
+    "banh-mi": "banh_mi"
+   },
+   "mentions": [],
+   "image_count": 2999,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.2833,
+   "score_parts": {
+    "class_match": 0.333,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 0.85
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2999+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: banh-mi → banh_mi.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Vietnamese food gathered and merge from previous work"
+  },
+  "openverse:pho:pho": {
+   "key": "openverse:pho:pho",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "pho",
+   "name": "Openverse · “pho”",
+   "url": "https://openverse.org/search/image?q=pho",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "pho"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "pho"
+   ],
+   "class_map": {
+    "pho": "pho"
+   },
+   "mentions": [],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “pho”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.1794,
+   "score_parts": {
+    "class_match": 0.333,
+    "label_fit": 0.6,
+    "probe": 1.0,
+    "availability": 0.794,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈240.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "openverse:banh_mi:banh mi": {
+   "key": "openverse:banh_mi:banh mi",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "banh mi",
+   "name": "Openverse · “banh mi”",
+   "url": "https://openverse.org/search/image?q=banh mi",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "banh mi"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "banh_mi"
+   ],
+   "class_map": {
+    "banh_mi": "banh_mi"
+   },
+   "mentions": [],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “banh mi”.",
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.1794,
+   "score_parts": {
+    "class_match": 0.333,
+    "label_fit": 0.6,
+    "probe": 1.0,
+    "availability": 0.794,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈240.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  }
+ },
+ "seconds": 29.8
+}

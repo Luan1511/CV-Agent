@@ -32,6 +32,24 @@ class AnnotationType(str, Enum):
     KEYPOINT = "keypoint"
 
 
+ShortTerm = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+
+
+class ClassTerms(BaseModel):
+    """How one requested class is named in sources, kept separate from display keywords.
+
+    ``en`` is the canonical English name used to match source labels and ontologies.
+    ``context`` holds broader words for registries that only match dataset names.
+    ``avoid`` lists senses that look similar in text but are a different object.
+    """
+    name: ShortTerm
+    en: ShortTerm
+    synonyms: list[ShortTerm] = Field(default_factory=list, max_length=8)
+    local: dict[SearchLanguage, list[ShortTerm]] = Field(default_factory=dict)
+    context: list[ShortTerm] = Field(default_factory=list, max_length=6)
+    avoid: list[ShortTerm] = Field(default_factory=list, max_length=8)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Agent 1 Output: DatasetRequirement
 # ─────────────────────────────────────────────────────────────────────────────
@@ -64,6 +82,7 @@ class DatasetRequirement(BaseModel):
     search_scope: SearchScope = "focused"
     search_keywords_by_language: dict[SearchLanguage, list[SearchTerm]] = Field(default_factory=dict)
     suggested_sources: list[DataSource] = Field(default_factory=list, max_length=8)
+    class_terms: list[ClassTerms] = Field(default_factory=list, max_length=100)
     confidence: float = Field(
         default=1.0,
         ge=0.0,

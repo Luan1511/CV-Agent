@@ -150,6 +150,18 @@
       if (!field.reportValidity()) return;
       settings[field.dataset.train] = field.type === "number" ? field.valueAsNumber : field.value;
     }
+    if (settings.label_source === "agent") {
+      const [runId, version] = String(settings.agent_version_key || "").split(":");
+      if (!runId || !version) {
+        const message = by("lab-validation");
+        message.textContent = "Chọn một phiên bản dataset do agent tạo.";
+        message.hidden = false;
+        return;
+      }
+      settings.agent_run_id = runId;
+      settings.agent_version = Number(version);
+    }
+    delete settings.agent_version_key;
     submitRun("/api/lab/training-runs", settings);
   }
 
@@ -310,6 +322,9 @@
       root.querySelector('[data-field="reference"]').focus();
     }
     if (event.target.dataset.train === "label_source") {
+      if (event.target.value === "agent") training.loadAgentVersions().then(() => {
+        if (current.kind === "training" && view === "setup") render();
+      });
       render();
       root.querySelector('[data-train="label_source"]')?.focus();
     }
@@ -342,6 +357,21 @@
     // Start from the sample experiments if saved state is unavailable.
   }
   window.datasetLab = root;
+  // "Huấn luyện trong Lab" on an agent dataset version opens the training setup with it selected.
+  window.addEventListener("lab-use-agent-version", async event => {
+    const {run_id: runId, version} = event.detail;
+    current = experiments.find(exp => exp.id === "training");
+    current.training = {...current.training, label_source:"agent", agent_version_key:`${runId}:${version}`};
+    currentRun = current.runs.at(-1) || null;
+    view = "setup";
+    render();
+    remember();
+    await training.loadAgentVersions();
+    if (current.kind === "training" && view === "setup") render();
+  });
+  training.loadAgentVersions().then(() => {
+    if (current.kind === "training" && view === "setup" && current.training?.label_source === "agent") render();
+  });
   window.addEventListener("resize", () => training.draw(root, currentRun?.job?.history));
   loadTrainingRuns();
   fetch("/api/lab/references", {cache: "no-store"})

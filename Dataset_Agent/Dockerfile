@@ -6,7 +6,7 @@ COPY requirements-web.txt .
 RUN pip install --no-cache-dir -r requirements-web.txt
 ARG TORCH_TARGET=cpu
 RUN pip install --no-cache-dir --index-url "https://download.pytorch.org/whl/${TORCH_TARGET}" torch==2.7.1 torchvision==0.22.1
-RUN pip install --no-cache-dir "transformers>=4.57,<5" "scipy>=1.11,<2" "pycocotools>=2.0.7,<3"
+RUN pip install --no-cache-dir "transformers>=4.57,<5" "scipy>=1.11,<2" "pycocotools>=2.0.7,<3" "sentencepiece>=0.2,<1" "protobuf>=7,<8"
 COPY config.py .
 COPY src/ src/
 COPY frontend/ frontend/

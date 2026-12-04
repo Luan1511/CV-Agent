@@ -1,0 +1,1036 @@
+{
+ "id": "r03",
+ "group": "common",
+ "task_type": "object_detection",
+ "classes": [
+  "license_plate"
+ ],
+ "terms": [
+  {
+   "name": "license_plate",
+   "en": "license plate",
+   "synonyms": [
+    "number plate",
+    "licence plate"
+   ],
+   "local": {
+    "vi": [
+     "biển số xe"
+    ]
+   },
+   "context": [
+    "vehicle",
+    "car"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:mabo7237/license-plates-700k",
+   "huggingface:bambok/license-plates-700k",
+   "huggingface:guica/license-plates-700k",
+   "huggingface:bodmedam/license-plate-data",
+   "huggingface:mukulboro/nepali-private-license-plates",
+   "huggingface:ntuanh2705/vietnameselicenseplatecharacters-simplest",
+   "huggingface:ntrThanh05/vietnamese-license-plate-ocr-244",
+   "kaggle:andrewmvd/car-plate-detection",
+   "kaggle:ronakgohil/license-plate-dataset",
+   "kaggle:saisirishan/indian-vehicle-dataset"
+  ],
+  "search_prior": [
+   "huggingface:shravya11/vehicle-registration-plate",
+   "huggingface:ud-smart-city/license-plate-dataset",
+   "kaggle:amirhoseinahmadnejad/car-license-plate-detection-iran",
+   "huggingface:UniDataPro/united-states-license-plate-dataset",
+   "huggingface:UniDataPro/france-license-plate-dataset",
+   "huggingface:UniDataPro/netherlands-license-plate-dataset",
+   "huggingface:UniDataPro/italy-license-plate-dataset",
+   "huggingface:UniDataPro/germany-license-plate-dataset",
+   "huggingface:UniDataPro/belgium-license-plate-dataset",
+   "huggingface:UniDataPro/poland-license-plate-dataset"
+  ],
+  "no_probe": [
+   "huggingface:justjuu/license-plate-detection",
+   "kaggle:ronakgohil/license-plate-dataset",
+   "kaggle:harshitsingh09/license-plate-detection-dataset-anpr-yolo-format",
+   "kaggle:sujaymann/car-number-plate-dataset-yolo-format",
+   "kaggle:deepakat002/indian-vehicle-number-plate-yolo-annotation",
+   "openverse:license_plate:license plate",
+   "wikimedia:license_plate:license plate",
+   "wikimedia:license_plate:bien so xe",
+   "openverse:license_plate:bien so xe"
+  ],
+  "full": [
+   "huggingface:justjuu/license-plate-detection",
+   "kaggle:ronakgohil/license-plate-dataset",
+   "kaggle:harshitsingh09/license-plate-detection-dataset-anpr-yolo-format",
+   "kaggle:sujaymann/car-number-plate-dataset-yolo-format",
+   "kaggle:deepakat002/indian-vehicle-number-plate-yolo-annotation",
+   "openverse:license_plate:license plate",
+   "wikimedia:license_plate:license plate",
+   "wikimedia:license_plate:bien so xe",
+   "openverse:license_plate:bien so xe"
+  ],
+  "full_no_ref": [
+   "huggingface:justjuu/license-plate-detection",
+   "kaggle:ronakgohil/license-plate-dataset",
+   "kaggle:harshitsingh09/license-plate-detection-dataset-anpr-yolo-format",
+   "kaggle:sujaymann/car-number-plate-dataset-yolo-format",
+   "kaggle:deepakat002/indian-vehicle-number-plate-yolo-annotation",
+   "openverse:license_plate:license plate",
+   "wikimedia:license_plate:license plate",
+   "wikimedia:license_plate:bien so xe",
+   "openverse:license_plate:bien so xe"
+  ]
+ },
+ "evidence": {
+  "huggingface:mabo7237/license-plates-700k": {
+   "key": "huggingface:mabo7237/license-plates-700k",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "mabo7237/license-plates-700k",
+   "name": "mabo7237/license-plates-700k",
+   "url": "https://huggingface.co/datasets/mabo7237/license-plates-700k",
+   "license": "unknown",
+   "tags": [
+    "license:mit",
+    "size_categories:100K<n<1M",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 185968,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 185968 ảnh trong config 'default'.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:bambok/license-plates-700k": {
+   "key": "huggingface:bambok/license-plates-700k",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "bambok/license-plates-700k",
+   "name": "bambok/license-plates-700k",
+   "url": "https://huggingface.co/datasets/bambok/license-plates-700k",
+   "license": "unknown",
+   "tags": [
+    "license:mit",
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 99998,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "99998 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:guica/license-plates-700k": {
+   "key": "huggingface:guica/license-plates-700k",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "guica/license-plates-700k",
+   "name": "guica/license-plates-700k",
+   "url": "https://huggingface.co/datasets/guica/license-plates-700k",
+   "license": "mit",
+   "tags": [
+    "license:mit",
+    "size_categories:100K<n<1M",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 27904,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 0.167,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 185968,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 0.167).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 185968 ảnh trong config 'default'.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:bodmedam/license-plate-data": {
+   "key": "huggingface:bodmedam/license-plate-data",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "bodmedam/license-plate-data",
+   "name": "bodmedam/license-plate-data",
+   "url": "https://huggingface.co/datasets/bodmedam/license-plate-data",
+   "license": "unknown",
+   "tags": [
+    "region:us"
+   ],
+   "downloads": 0,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "licence plates"
+   ],
+   "class_map": {
+    "licence plates": "license_plate"
+   },
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 24249,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "24249 ảnh rời, 0 tệp ZIP, 9466 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: licence plates → license_plate.",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:mukulboro/nepali-private-license-plates": {
+   "key": "huggingface:mukulboro/nepali-private-license-plates",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "mukulboro/nepali-private-license-plates",
+   "name": "mukulboro/nepali-private-license-plates",
+   "url": "https://huggingface.co/datasets/mukulboro/nepali-private-license-plates",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "region:us",
+    "yolo",
+    "license-plate",
+    "vehicles"
+   ],
+   "downloads": 2595,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 4.512,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 5860,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 4.512).",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "5860 ảnh rời, 0 tệp ZIP, 5861 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tNepali Private License Plates\n\t\n\nHF dataset: mukulboro/nepali-private-license-plates\nA YOLO-format object detection dataset of Nepali private vehicle license plates, labeled by\nplate type. Nepal currently has 3 different plate types for private vehicles (see Classes\nbelow). Each source p"
+  },
+  "huggingface:shravya11/vehicle-registration-plate": {
+   "key": "huggingface:shravya11/vehicle-registration-plate",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "shravya11/vehicle-registration-plate",
+   "name": "shravya11/vehicle-registration-plate",
+   "url": "https://huggingface.co/datasets/shravya11/vehicle-registration-plate",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "task_categories:image-classification",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "computer-vision",
+    "vehicle-registration-plate",
+    "license-plate",
+    "registration-plates",
+    "open-images"
+   ],
+   "downloads": 2636,
+   "queries": [
+    "vehicle"
+   ],
+   "prior": 6.513,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 7953,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "7953 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tVehicle Registration Plate Dataset\n\t\n\nThis repository contains multiple computer vision datasets for Vehicle Registration Plates (License Plates) sourced from the Open Images Dataset and programmatically harvested web collections.\n\n\t\n\t\t\n\t\n\t\n\t\t1. Vehicle Registration Plate Dataset (COCO/O"
+  },
+  "huggingface:ud-smart-city/license-plate-dataset": {
+   "key": "huggingface:ud-smart-city/license-plate-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "ud-smart-city/license-plate-dataset",
+   "name": "ud-smart-city/license-plate-dataset",
+   "url": "https://huggingface.co/datasets/ud-smart-city/license-plate-dataset",
+   "license": "cc-by-nc-nd-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:cc-by-nc-nd-4.0",
+    "size_categories:n<1K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "Data annotation",
+    "Detection",
+    "Auto",
+    "Machine Learning",
+    "Security",
+    "Car",
+    "License Plate",
+    "OCR"
+   ],
+   "downloads": 266,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 6.364,
+   "has_images": true,
+   "label_type": "class_label",
+   "class_names": [
+    "Argentina",
+    "France",
+    "Mexico",
+    "Portugal"
+   ],
+   "class_map": {},
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 20,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn class_label, 20 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (4 lớp: Argentina, France, Mexico, Portugal) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tLicense Plate Recognition - 1.9 Million images\n\t\n\nDataset comprises 1.9 million images of vehicle license plates across 86 countries, providing a comprehensive resource for OCR, traffic analysis, and autonomous vehicle systems.It focuses on plate recognitions and related detection system"
+  },
+  "kaggle:amirhoseinahmadnejad/car-license-plate-detection-iran": {
+   "key": "kaggle:amirhoseinahmadnejad/car-license-plate-detection-iran",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "amirhoseinahmadnejad/car-license-plate-detection-iran",
+   "name": "Car License Plate Detection",
+   "url": "https://www.kaggle.com/datasets/amirhoseinahmadnejad/car-license-plate-detection-iran",
+   "license": "Database: Open Database, Contents: Database Contents",
+   "tags": [
+    "law",
+    "image",
+    "middle east",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 1656,
+   "queries": [
+    "license plate detection"
+   ],
+   "prior": 6.322,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "car-license-plate",
+    "car-license-plate"
+   ],
+   "class_map": {},
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 844,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "844 ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 3 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (2 lớp: car-license-plate, car-license-plate) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "Cars License Plates (Iran's Format) for CLP-Detection and OCR "
+  },
+  "huggingface:UniDataPro/united-states-license-plate-dataset": {
+   "key": "huggingface:UniDataPro/united-states-license-plate-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "UniDataPro/united-states-license-plate-dataset",
+   "name": "UniDataPro/united-states-license-plate-dataset",
+   "url": "https://huggingface.co/datasets/UniDataPro/united-states-license-plate-dataset",
+   "license": "cc-by-nc-nd-4.0",
+   "tags": [
+    "task_categories:image-to-text",
+    "task_categories:object-detection",
+    "license:cc-by-nc-nd-4.0",
+    "size_categories:n<1K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "Image",
+    "Computer Vision",
+    "Automobiles",
+    "OCR",
+    "Image Text Recognition"
+   ],
+   "downloads": 100,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 6.301,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 5,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 5 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset of license plate recognition\n\t\n\nDataset offers 73,300+ images of vehicles featuring license plates from the USA, making it an excellent resource for tasks involving OCR (Optical Character Recognition), license plate identification, and vehicle registration data extraction. Each i"
+  },
+  "huggingface:UniDataPro/france-license-plate-dataset": {
+   "key": "huggingface:UniDataPro/france-license-plate-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "UniDataPro/france-license-plate-dataset",
+   "name": "UniDataPro/france-license-plate-dataset",
+   "url": "https://huggingface.co/datasets/UniDataPro/france-license-plate-dataset",
+   "license": "cc-by-nc-nd-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:cc-by-nc-nd-4.0",
+    "size_categories:n<1K",
+    "format:imagefolder",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "ANPR",
+    "OCR",
+    "License Plate",
+    "Plate Recognition",
+    "France"
+   ],
+   "downloads": 96,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 6.298,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 5,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn none, 5 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tLicense Plate Recognition Dataset\n\t\n\nDataset comprises 83,700+ photos of vehicle license plates, designed for OCR tasks, automatic number plate recognition (ANPR), and traffic management systems. It includes detailed coordinates for precise character segmentation, enabling high-accuracy "
+  },
+  "huggingface:justjuu/license-plate-detection": {
+   "key": "huggingface:justjuu/license-plate-detection",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "justjuu/license-plate-detection",
+   "name": "justjuu/license-plate-detection",
+   "url": "https://huggingface.co/datasets/justjuu/license-plate-detection",
+   "license": "cc-by-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "license:cc-by-4.0",
+    "size_categories:1K<n<10K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:polars",
+    "library:mlcroissant",
+    "region:us",
+    "license-plate",
+    "traffic",
+    "vehicles",
+    "alpr",
+    "vision",
+    "detection"
+   ],
+   "downloads": 96,
+   "queries": [
+    "license plate"
+   ],
+   "prior": 5.798,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "license_plate"
+   ],
+   "class_map": {
+    "license_plate": "license_plate"
+   },
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 8823,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ justjuu/license-plate-detection.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 8823 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: license_plate → license_plate.",
+     "value": 1.0
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tLicense Plate Detection Dataset\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tOverview\n\t\n\nThis dataset is designed for License Plate Detection using modern object detection models such as RT-DETR, DETR, YOLO, etc.\nIt is a cleaned and simplified version of a Roboflow-exported COCO dataset, converted into Hugging Face D"
+  },
+  "kaggle:ronakgohil/license-plate-dataset": {
+   "key": "kaggle:ronakgohil/license-plate-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "ronakgohil/license-plate-dataset",
+   "name": "License Plate Dataset",
+   "url": "https://www.kaggle.com/datasets/ronakgohil/license-plate-dataset",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "india",
+    "automobiles and vehicles",
+    "computer vision",
+    "image",
+    "object detection"
+   ],
+   "downloads": 6219,
+   "queries": [
+    "license plate detection"
+   ],
+   "prior": 4.879,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "license_plate"
+   ],
+   "class_map": {
+    "license_plate": "license_plate"
+   },
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 1695,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "1695+ ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: license_plate → license_plate.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "1695 images for license plate detection"
+  },
+  "kaggle:harshitsingh09/license-plate-detection-dataset-anpr-yolo-format": {
+   "key": "kaggle:harshitsingh09/license-plate-detection-dataset-anpr-yolo-format",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "harshitsingh09/license-plate-detection-dataset-anpr-yolo-format",
+   "name": "License Plate Detection Dataset ANPR (YOLO Format)",
+   "url": "https://www.kaggle.com/datasets/harshitsingh09/license-plate-detection-dataset-anpr-yolo-format",
+   "license": "Apache 2.0",
+   "tags": [
+    "computer vision",
+    "deep learning",
+    "pytorch",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 745,
+   "queries": [
+    "license plate detection"
+   ],
+   "prior": 5.787,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "number_plate"
+   ],
+   "class_map": {
+    "number_plate": "license_plate"
+   },
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 658,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.9698,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.94,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "658 ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: number_plate → license_plate.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "⚡️Ready-to-Go Labels for Plate Detection Tasks⚡️"
+  },
+  "kaggle:sujaymann/car-number-plate-dataset-yolo-format": {
+   "key": "kaggle:sujaymann/car-number-plate-dataset-yolo-format",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "sujaymann/car-number-plate-dataset-yolo-format",
+   "name": "Car Number Plate Dataset (YOLO Format)",
+   "url": "https://www.kaggle.com/datasets/sujaymann/car-number-plate-dataset-yolo-format",
+   "license": "Community Data License Agreement - Sharing - Version 1.0",
+   "tags": [
+    "law",
+    "automobiles and vehicles",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 3336,
+   "queries": [
+    "license plate detection",
+    "number plate detection"
+   ],
+   "prior": 4.152,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "license_plate"
+   ],
+   "class_map": {
+    "license_plate": "license_plate"
+   },
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 433,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.9396,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.879,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "433 ảnh, 0 ZIP, 400 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: license_plate → license_plate.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Car Number Plate Dataset with labels in YOLO format (Label, Xc, Yc, W, H)"
+  },
+  "kaggle:deepakat002/indian-vehicle-number-plate-yolo-annotation": {
+   "key": "kaggle:deepakat002/indian-vehicle-number-plate-yolo-annotation",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "deepakat002/indian-vehicle-number-plate-yolo-annotation",
+   "name": "Indian vehicle number plate yolo annotation",
+   "url": "https://www.kaggle.com/datasets/deepakat002/indian-vehicle-number-plate-yolo-annotation",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "india",
+    "law",
+    "artificial intelligence",
+    "computer vision",
+    "deep learning",
+    "image"
+   ],
+   "downloads": 4644,
+   "queries": [
+    "number plate detection"
+   ],
+   "prior": 4.367,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "number_plate"
+   ],
+   "class_map": {
+    "number_plate": "license_plate"
+   },
+   "mentions": [
+    "license_plate"
+   ],
+   "image_count": 160,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.8678,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.736,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "160 ảnh, 0 ZIP, 160 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: number_plate → license_plate.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": "Dataset for Indian vehicle number plate detection "
+  }
+ },
+ "seconds": 42.6
+}

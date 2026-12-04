@@ -1,0 +1,1353 @@
+{
+ "id": "r04",
+ "group": "common",
+ "task_type": "object_detection",
+ "classes": [
+  "traffic_light"
+ ],
+ "terms": [
+  {
+   "name": "traffic_light",
+   "en": "traffic light",
+   "synonyms": [
+    "traffic signal"
+   ],
+   "local": {
+    "vi": [
+     "đèn giao thông"
+    ]
+   },
+   "context": [
+    "traffic",
+    "road"
+   ],
+   "avoid": []
+  }
+ ],
+ "rankings": {
+  "baseline": [
+   "huggingface:dronefreak/LISA-Traffic-Lights",
+   "huggingface:lincolnn2026/traffic_light_dataset",
+   "huggingface:yin30lei/day_and_night_traffic_lights",
+   "huggingface:nai1gun/LEGO-Train-Traffic-Lights",
+   "huggingface:shpotes/bosch-small-traffic-lights-dataset",
+   "huggingface:Sayali9141/traffic_signal_images",
+   "huggingface:prakash970/traffic_signal_images",
+   "huggingface:Q-b1t/puzzlebot_traffic_signals",
+   "huggingface:PinkBro/vicroads-traffic-signals",
+   "huggingface:Asheesh7/traffic_signal_images"
+  ],
+  "search_prior": [
+   "huggingface:dronefreak/LISA-Traffic-Lights",
+   "huggingface:fandiilham/indonesian-traffic-light-yolo-sample",
+   "kaggle:sovitrath/s2tld-720x1280-traffic-light-detection-xml-format",
+   "kaggle:wjybuqi/traffic-light-detection-dataset",
+   "huggingface:Sayali9141/traffic_signal_images",
+   "huggingface:vzc-research-chapter/vzc-traffic-light-dataset",
+   "huggingface:prakash970/traffic_signal_images",
+   "huggingface:Asheesh7/traffic_signal_images",
+   "kaggle:farukece/traffic-light-detection-image-set",
+   "huggingface:vehicle-research/multi-weather_traffic_data"
+  ],
+  "no_probe": [
+   "kaggle:mohamedra9ab/object-detection-for-autonomous-cars-egypt",
+   "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "coco:train2017:traffic light",
+   "huggingface:Francesco/road-traffic",
+   "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11",
+   "open_images:Traffic light",
+   "openverse:traffic_light:traffic light",
+   "wikimedia:traffic_light:traffic light",
+   "wikimedia:traffic_light:den giao thong",
+   "openverse:traffic_light:den giao thong"
+  ],
+  "full": [
+   "coco:train2017:traffic light",
+   "open_images:Traffic light",
+   "huggingface:Francesco/road-traffic",
+   "openverse:traffic_light:traffic light",
+   "wikimedia:traffic_light:traffic light",
+   "wikimedia:traffic_light:den giao thong",
+   "openverse:traffic_light:den giao thong"
+  ],
+  "full_no_ref": [
+   "huggingface:Francesco/road-traffic",
+   "openverse:traffic_light:traffic light",
+   "wikimedia:traffic_light:traffic light",
+   "wikimedia:traffic_light:den giao thong",
+   "openverse:traffic_light:den giao thong"
+  ]
+ },
+ "evidence": {
+  "huggingface:dronefreak/LISA-Traffic-Lights": {
+   "key": "huggingface:dronefreak/LISA-Traffic-Lights",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "dronefreak/LISA-Traffic-Lights",
+   "name": "dronefreak/LISA-Traffic-Lights",
+   "url": "https://huggingface.co/datasets/dronefreak/LISA-Traffic-Lights",
+   "license": "cc-by-nc-sa-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "license:cc-by-nc-sa-4.0",
+    "size_categories:10K<n<100K",
+    "format:imagefolder",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "object-detection",
+    "traffic-lights",
+    "autonomous-driving",
+    "self-driving-cars",
+    "advanced-driver-assistance-systems",
+    "computer-vision",
+    "ultralytics",
+    "yolo"
+   ],
+   "downloads": 12615,
+   "queries": [
+    "traffic light",
+    "traffic"
+   ],
+   "prior": 6.915,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": 43016,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 43016 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "LISA Traffic Light Dataset (YOLO Box Export)\n\n\n\n\n\n\n\n\n\n\nUnofficial redistribution of the LISA Traffic Light Dataset's \"box\" annotation style, exported in YOLO format, under the original CC BY-NC-SA 4.0 license.\n\n\n\t\n\t\t\n\t\n\t\n\t\tDisclaimer\n\t\n\nThis repository is not an official release of the LISA Traffic "
+  },
+  "huggingface:lincolnn2026/traffic_light_dataset": {
+   "key": "huggingface:lincolnn2026/traffic_light_dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "lincolnn2026/traffic_light_dataset",
+   "name": "lincolnn2026/traffic_light_dataset",
+   "url": "https://huggingface.co/datasets/lincolnn2026/traffic_light_dataset",
+   "license": "unknown",
+   "tags": [
+    "region:us"
+   ],
+   "downloads": 2688,
+   "queries": [
+    "traffic light"
+   ],
+   "prior": 3.514,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": 4564,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 3.514).",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "4564 ảnh rời, 2 tệp ZIP, 4564 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Không đọc được tên lớp của nhãn nguồn.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:yin30lei/day_and_night_traffic_lights": {
+   "key": "huggingface:yin30lei/day_and_night_traffic_lights",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "yin30lei/day_and_night_traffic_lights",
+   "name": "yin30lei/day_and_night_traffic_lights",
+   "url": "https://huggingface.co/datasets/yin30lei/day_and_night_traffic_lights",
+   "license": "cc-by-4.0",
+   "tags": [
+    "license:cc-by-4.0",
+    "modality:image",
+    "region:us"
+   ],
+   "downloads": 1300,
+   "queries": [
+    "traffic light",
+    "traffic"
+   ],
+   "prior": 3.267,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 4924,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 3.267).",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "4924 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:nai1gun/LEGO-Train-Traffic-Lights": {
+   "key": "huggingface:nai1gun/LEGO-Train-Traffic-Lights",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "nai1gun/LEGO-Train-Traffic-Lights",
+   "name": "nai1gun/LEGO-Train-Traffic-Lights",
+   "url": "https://huggingface.co/datasets/nai1gun/LEGO-Train-Traffic-Lights",
+   "license": "mit",
+   "tags": [
+    "license:mit",
+    "size_categories:n<1K",
+    "modality:image",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us"
+   ],
+   "downloads": 1174,
+   "queries": [
+    "traffic light"
+   ],
+   "prior": 0.461,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [],
+   "image_count": 436,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0244,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 0.461).",
+     "value": null
+    },
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "436 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:shpotes/bosch-small-traffic-lights-dataset": {
+   "key": "huggingface:shpotes/bosch-small-traffic-lights-dataset",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "shpotes/bosch-small-traffic-lights-dataset",
+   "name": "shpotes/bosch-small-traffic-lights-dataset",
+   "url": "https://huggingface.co/datasets/shpotes/bosch-small-traffic-lights-dataset",
+   "license": "other",
+   "tags": [
+    "license:other",
+    "region:us"
+   ],
+   "downloads": 328,
+   "queries": [
+    "traffic light",
+    "traffic"
+   ],
+   "prior": 3.678,
+   "has_images": false,
+   "label_type": "unknown",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": null,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0183,
+   "score_parts": {
+    "class_match": 0.25,
+    "label_fit": 0.2,
+    "probe": -1.0,
+    "availability": 0.5,
+    "license": 0.75
+   },
+   "status": "rejected",
+   "reject_reason": "Không có tệp ảnh hoặc ZIP. Định dạng: .gz, .md, .py.",
+   "evidence": [
+    {
+     "kind": "prior",
+     "ok": null,
+     "detail": "Không kiểm tra (xếp hạng sơ bộ 3.678).",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có tệp ảnh hoặc ZIP. Định dạng: .gz, .md, .py.",
+     "value": null
+    }
+   ],
+   "description": "This dataset contains 13427 camera images at a resolution of 1280x720 pixels and contains about \n24000 annotated traffic lights. The annotations include bounding boxes of traffic lights as well \nas the current state (active light) of each traffic light. The camera images are provided as raw \n12bit H"
+  },
+  "huggingface:fandiilham/indonesian-traffic-light-yolo-sample": {
+   "key": "huggingface:fandiilham/indonesian-traffic-light-yolo-sample",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "fandiilham/indonesian-traffic-light-yolo-sample",
+   "name": "fandiilham/indonesian-traffic-light-yolo-sample",
+   "url": "https://huggingface.co/datasets/fandiilham/indonesian-traffic-light-yolo-sample",
+   "license": "cc-by-nc-4.0",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "language:id",
+    "license:cc-by-nc-4.0",
+    "size_categories:n<1K",
+    "format:text",
+    "modality:image",
+    "modality:text",
+    "library:datasets",
+    "library:mlcroissant",
+    "region:us",
+    "traffic-light",
+    "countdown-timer",
+    "yolo",
+    "computer-vision",
+    "autonomous-vehicles",
+    "object-detection",
+    "urban-mobility",
+    "smart-city",
+    "indonesia"
+   ],
+   "downloads": 156,
+   "queries": [
+    "traffic light"
+   ],
+   "prior": 6.329,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "traffic_light_red",
+    "traffic_light_yellow",
+    "traffic_light_green",
+    "traffic_light_off",
+    "countdown_timer"
+   ],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": 32,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": null,
+     "detail": "Viewer không thấy cột ảnh; kiểm tra danh sách tệp.",
+     "value": null
+    },
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "32 ảnh rời, 0 tệp ZIP, 32 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": false,
+     "detail": "Nhãn nguồn (5 lớp: traffic_light_red, traffic_light_yellow, traffic_light_green, traffic_light_off, countdown_timer) không có lớp yêu cầu.",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\t🚦 Indonesian Street Traffic Light Dataset for YOLO (Sample Pack)\n\t\n\nA curated, privacy-compliant computer vision dataset specifically built for detecting traffic light signal states (red, yellow, green, off) and active digital countdown timer boxes (countdown_timer) in complex real-world"
+  },
+  "kaggle:sovitrath/s2tld-720x1280-traffic-light-detection-xml-format": {
+   "key": "kaggle:sovitrath/s2tld-720x1280-traffic-light-detection-xml-format",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "sovitrath/s2tld-720x1280-traffic-light-detection-xml-format",
+   "name": "S2TLD_720x1280 Traffic Light Detection XML Format",
+   "url": "https://www.kaggle.com/datasets/sovitrath/s2tld-720x1280-traffic-light-detection-xml-format",
+   "license": "Other (specified in description)",
+   "tags": [
+    "computer vision",
+    "retinanet",
+    "object detection"
+   ],
+   "downloads": 307,
+   "queries": [
+    "traffic light detection"
+   ],
+   "prior": 6.249,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": 779,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "779+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "kaggle:wjybuqi/traffic-light-detection-dataset": {
+   "key": "kaggle:wjybuqi/traffic-light-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "wjybuqi/traffic-light-detection-dataset",
+   "name": "Traffic Light Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/wjybuqi/traffic-light-detection-dataset",
+   "license": "CC0: Public Domain",
+   "tags": [
+    "computer science",
+    "computer vision",
+    "classification",
+    "deep learning",
+    "image"
+   ],
+   "downloads": 9267,
+   "queries": [
+    "traffic light detection",
+    "traffic signal detection",
+    "traffic detection"
+   ],
+   "prior": 5.997,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": 2998,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2998+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "Traffic light forecast"
+  },
+  "huggingface:Sayali9141/traffic_signal_images": {
+   "key": "huggingface:Sayali9141/traffic_signal_images",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Sayali9141/traffic_signal_images",
+   "name": "Sayali9141/traffic_signal_images",
+   "url": "https://huggingface.co/datasets/Sayali9141/traffic_signal_images",
+   "license": "unknown",
+   "tags": [
+    "task_categories:object-detection",
+    "language:en",
+    "size_categories:10K<n<100K",
+    "region:us",
+    "computer vision",
+    "code",
+    "python",
+    "traffic",
+    "singapore",
+    "roadway"
+   ],
+   "downloads": 1809,
+   "queries": [
+    "traffic signal",
+    "traffic"
+   ],
+   "prior": 5.789,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [],
+   "class_map": {},
+   "mentions": [
+    "traffic_light"
+   ],
+   "image_count": 5,
+   "inspected": true,
+   "probe": null,
+   "score": 0.0,
+   "score_parts": {},
+   "status": "rejected",
+   "reject_reason": "Không có nhãn khớp lớp yêu cầu.",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "5 ảnh rời, 0 tệp ZIP, 0 tệp nhãn YOLO.",
+     "value": null
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Không có nhãn khớp lớp yêu cầu.",
+     "value": null
+    }
+   ],
+   "description": "This dataset contains traffic images from traffic signal cameras of singapore. The images are captured at 1.5 minute interval from 6 pm to 7 pm everyday for the month of January 2024."
+  },
+  "kaggle:mohamedra9ab/object-detection-for-autonomous-cars-egypt": {
+   "key": "kaggle:mohamedra9ab/object-detection-for-autonomous-cars-egypt",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "mohamedra9ab/object-detection-for-autonomous-cars-egypt",
+   "name": "Object Detection for Autonomous Cars Egypt",
+   "url": "https://www.kaggle.com/datasets/mohamedra9ab/object-detection-for-autonomous-cars-egypt",
+   "license": "CC BY-SA 4.0",
+   "tags": [
+    "computer vision",
+    "yolo",
+    "object detection"
+   ],
+   "downloads": 266,
+   "queries": [
+    "traffic light detection",
+    "traffic signal detection"
+   ],
+   "prior": 2.043,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "traffic light",
+    "traffic sign",
+    "car",
+    "person",
+    "bus",
+    "truck",
+    "rider",
+    "bike",
+    "motor",
+    "train",
+    "banner",
+    "tuktuk"
+   ],
+   "class_map": {
+    "traffic light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 2998,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 4,
+    "relevant": 0,
+    "uncertain": 0,
+    "rate": 0.0
+   },
+   "score": 0.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "rejected",
+   "reject_reason": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2998+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Danh sách tệp chưa đầy đủ; nhãn YOLO được suy ra từ data.yaml và sẽ được kiểm tra khi tải ảnh mẫu.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: traffic light → traffic_light.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": false,
+     "detail": "0/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+     "value": null
+    }
+   ],
+   "description": "object-detection-for-autonomous-cars-egypt"
+  },
+  "kaggle:mohamedgobara/26-class-object-detection-dataset": {
+   "key": "kaggle:mohamedgobara/26-class-object-detection-dataset",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "mohamedgobara/26-class-object-detection-dataset",
+   "name": "26 Class Object detection dataset",
+   "url": "https://www.kaggle.com/datasets/mohamedgobara/26-class-object-detection-dataset",
+   "license": "Apache 2.0",
+   "tags": [
+    "computer science",
+    "computer vision",
+    "image",
+    "multiclass classification",
+    "object detection"
+   ],
+   "downloads": 9058,
+   "queries": [
+    "traffic light detection"
+   ],
+   "prior": 1.896,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "cars-bikes-people",
+    "Bus",
+    "Bushes",
+    "Person",
+    "Truck",
+    "backpack",
+    "bench",
+    "bicycle",
+    "boat",
+    "branch",
+    "car",
+    "chair",
+    "clock",
+    "crosswalk",
+    "door",
+    "elevator",
+    "fire_hydrant",
+    "green_light",
+    "gun",
+    "handbag",
+    "motorcycle",
+    "person",
+    "pothole",
+    "rat",
+    "red_light",
+    "scooter",
+    "sheep",
+    "stairs",
+    "stop_sign",
+    "suitcase",
+    "traffic light",
+    "traffic_cone",
+    "train",
+    "tree",
+    "truck",
+    "umbrella",
+    "yellow_light"
+   ],
+   "class_map": {
+    "traffic light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 2997,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 0,
+    "uncertain": 0,
+    "rate": 0.0
+   },
+   "score": 0.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "rejected",
+   "reject_reason": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2997+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 1 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: traffic light → traffic_light.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": false,
+     "detail": "0/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+     "value": null
+    }
+   ],
+   "description": "Comprehensive 26-Class Object Detection Dataset for Urban Scenes"
+  },
+  "coco:train2017:traffic light": {
+   "key": "coco:train2017:traffic light",
+   "platform": "coco",
+   "kind": "reference",
+   "dataset_id": "coco/train2017",
+   "name": "COCO train2017 · traffic light",
+   "url": "https://cocodataset.org/",
+   "license": "CC BY 4.0 (nhãn) · ảnh theo giấy phép Flickr gốc",
+   "tags": [],
+   "downloads": 0,
+   "queries": [],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "traffic light"
+   ],
+   "class_map": {
+    "traffic light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 4097,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ COCO train2017 · traffic light.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 1.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 1.0,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "ontology",
+     "ok": true,
+     "detail": "Lớp yêu cầu có trong COCO: traffic light → traffic_light.",
+     "value": 1.0
+    },
+    {
+     "kind": "index",
+     "ok": true,
+     "detail": "4097 ảnh có box của lớp yêu cầu (đã bỏ box nhóm/tranh vẽ/crowd).",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "huggingface:Francesco/road-traffic": {
+   "key": "huggingface:Francesco/road-traffic",
+   "platform": "huggingface",
+   "kind": "dataset",
+   "dataset_id": "Francesco/road-traffic",
+   "name": "Francesco/road-traffic",
+   "url": "https://huggingface.co/datasets/Francesco/road-traffic",
+   "license": "cc",
+   "tags": [
+    "task_categories:object-detection",
+    "annotations_creators:crowdsourced",
+    "language_creators:found",
+    "multilinguality:monolingual",
+    "source_datasets:original",
+    "language:en",
+    "license:cc",
+    "size_categories:n<1K",
+    "format:parquet",
+    "modality:image",
+    "library:datasets",
+    "library:pandas",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us",
+    "rf100"
+   ],
+   "downloads": 134,
+   "queries": [
+    "traffic",
+    "road"
+   ],
+   "prior": 5.12,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "road-traffic",
+    "bicycles",
+    "buses",
+    "crosswalks",
+    "fire hydrants",
+    "motorcycles",
+    "traffic lights",
+    "vehicles"
+   ],
+   "class_map": {
+    "traffic lights": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 814,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Francesco/road-traffic.",
+    "labelled": 7,
+    "relevant": 4,
+    "uncertain": 0,
+    "rate": 0.5
+   },
+   "score": 0.6404,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 0.5,
+    "availability": 0.97,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "schema",
+     "ok": true,
+     "detail": "Cột ảnh 'image', kiểu nhãn bbox, 814 ảnh trong config 'default'.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: traffic lights → traffic_light.",
+     "value": 1.0
+    },
+    {
+     "kind": "bbox_format",
+     "ok": null,
+     "detail": "Định dạng bbox: xywh. Có box không hợp lệ nếu đọc theo góc, nên dùng xywh.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "4/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.5
+    }
+   ],
+   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for road-traffic\n\t\n\n** The original COCO dataset is stored at dataset.tar.gz**\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nroad-traffic\n\n\t\n\t\t\n\t\n\t\n\t\tSupported Tasks and Leaderboards\n\t\n\n\nobject-detection: The dataset can be used to train a model for Object Detection.\n\n\n\t\n\t\t\n\t\n\t\n\t\tLanguages"
+  },
+  "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11": {
+   "key": "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11",
+   "platform": "kaggle",
+   "kind": "dataset",
+   "dataset_id": "redzapdos123/indian-driving-dataset-detections-yolov11",
+   "name": "Indian Driving Dataset-Detections (YOLOv11)",
+   "url": "https://www.kaggle.com/datasets/redzapdos123/indian-driving-dataset-detections-yolov11",
+   "license": "CC BY-NC-SA 4.0",
+   "tags": [
+    "arts and entertainment",
+    "automobiles and vehicles",
+    "computer vision",
+    "yolo",
+    "object detection",
+    "yolov8"
+   ],
+   "downloads": 9287,
+   "queries": [
+    "traffic light detection"
+   ],
+   "prior": 1.897,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "animal",
+    "autorickshaw",
+    "bicycle",
+    "bus",
+    "car",
+    "caravan",
+    "motorcycle",
+    "person",
+    "rider",
+    "traffic light",
+    "traffic sign",
+    "trailer",
+    "train",
+    "truck",
+    "vehicle fallback"
+   ],
+   "class_map": {
+    "traffic light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 2997,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Kaggle.",
+    "labelled": 8,
+    "relevant": 0,
+    "uncertain": 0,
+    "rate": 0.0
+   },
+   "score": 0.0,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": -1.0,
+    "availability": 1.0,
+    "license": 0.85
+   },
+   "status": "rejected",
+   "reject_reason": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+   "evidence": [
+    {
+     "kind": "files",
+     "ok": true,
+     "detail": "2997+ ảnh, 0 ZIP, 0 ảnh mẫu có nhãn YOLO, 0 tệp COCO JSON.",
+     "value": null
+    },
+    {
+     "kind": "labels",
+     "ok": null,
+     "detail": "Danh sách tệp chưa đầy đủ; nhãn YOLO được suy ra từ data.yaml và sẽ được kiểm tra khi tải ảnh mẫu.",
+     "value": null
+    },
+    {
+     "kind": "class_match",
+     "ok": true,
+     "detail": "Nhãn nguồn khớp lớp yêu cầu: traffic light → traffic_light.",
+     "value": 1.0
+    },
+    {
+     "kind": "probe",
+     "ok": false,
+     "detail": "0/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.0
+    },
+    {
+     "kind": "reject",
+     "ok": false,
+     "detail": "Ảnh mẫu không đúng lớp (0/8 ảnh liên quan).",
+     "value": null
+    }
+   ],
+   "description": "The YOLOv11, structured version of the Indian Driving Dataset for Detections."
+  },
+  "open_images:Traffic light": {
+   "key": "open_images:Traffic light",
+   "platform": "open_images",
+   "kind": "reference",
+   "dataset_id": "open-images-v7/validation+test",
+   "name": "Open Images V7 · Traffic light",
+   "url": "https://storage.googleapis.com/openimages/web/index.html",
+   "license": "CC BY 2.0 (ảnh) · CC BY 4.0 (nhãn)",
+   "tags": [],
+   "downloads": 0,
+   "queries": [],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "bbox",
+   "class_names": [
+    "Traffic light"
+   ],
+   "class_map": {
+    "Traffic light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 87,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Đọc 8/8 ảnh từ Open Images V7 · Traffic light.",
+    "labelled": 8,
+    "relevant": 8,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.8241,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 1.0,
+    "probe": 1.0,
+    "availability": 0.648,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "ontology",
+     "ok": true,
+     "detail": "Lớp yêu cầu có trong Open Images: Traffic light → traffic_light.",
+     "value": 1.0
+    },
+    {
+     "kind": "index",
+     "ok": true,
+     "detail": "87 ảnh có box của lớp yêu cầu (đã bỏ box nhóm/tranh vẽ/crowd).",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "8/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "openverse:traffic_light:traffic light": {
+   "key": "openverse:traffic_light:traffic light",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "traffic light",
+   "name": "Openverse · “traffic light”",
+   "url": "https://openverse.org/search/image?q=traffic light",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "traffic light"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "traffic_light"
+   ],
+   "class_map": {
+    "traffic_light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 240,
+   "inspected": true,
+   "probe": {
+    "n": 8,
+    "message": "Tải 8/8 ảnh cho “traffic light”, bỏ 2 ảnh sai nghĩa/nhỏ.",
+    "relevant": 6,
+    "uncertain": 0,
+    "rate": 0.75
+   },
+   "score": 0.259,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 0.75,
+    "availability": 0.794,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "20 kết quả trang đầu, tổng ≈240; 2 bị loại vì sai nghĩa/kích thước.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "6/8 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 0.75
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:traffic_light:traffic light": {
+   "key": "wikimedia:traffic_light:traffic light",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "traffic light",
+   "name": "Wikimedia Commons · “traffic light”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=traffic light",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "traffic light"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "traffic_light"
+   ],
+   "class_map": {
+    "traffic_light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 19,
+   "inspected": true,
+   "probe": {
+    "n": 5,
+    "message": "Tải 5/8 ảnh cho “traffic light”.",
+    "relevant": 5,
+    "uncertain": 0,
+    "rate": 1.0
+   },
+   "score": 0.2509,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": 1.0,
+    "availability": 0.434,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "19 kết quả trang đầu.",
+     "value": null
+    },
+    {
+     "kind": "probe",
+     "ok": true,
+     "detail": "5/5 ảnh mẫu đúng lớp (SigLIP).",
+     "value": 1.0
+    }
+   ],
+   "description": ""
+  },
+  "wikimedia:traffic_light:den giao thong": {
+   "key": "wikimedia:traffic_light:den giao thong",
+   "platform": "wikimedia",
+   "kind": "image_search",
+   "dataset_id": "đèn giao thông",
+   "name": "Wikimedia Commons · “đèn giao thông”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=đèn giao thông",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "đèn giao thông"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "traffic_light"
+   ],
+   "class_map": {
+    "traffic_light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 18,
+   "inspected": true,
+   "probe": null,
+   "score": 0.1622,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": -1.0,
+    "availability": 0.426,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "18 kết quả trang đầu; 2 bị loại vì sai nghĩa/kích thước.",
+     "value": null
+    }
+   ],
+   "description": ""
+  },
+  "openverse:traffic_light:den giao thong": {
+   "key": "openverse:traffic_light:den giao thong",
+   "platform": "openverse",
+   "kind": "image_search",
+   "dataset_id": "đèn giao thông",
+   "name": "Openverse · “đèn giao thông”",
+   "url": "https://openverse.org/search/image?q=đèn giao thông",
+   "license": "CC/PD theo từng ảnh",
+   "tags": [],
+   "downloads": 0,
+   "queries": [
+    "đèn giao thông"
+   ],
+   "prior": 0.0,
+   "has_images": true,
+   "label_type": "none",
+   "class_names": [
+    "traffic_light"
+   ],
+   "class_map": {
+    "traffic_light": "traffic_light"
+   },
+   "mentions": [],
+   "image_count": 10,
+   "inspected": true,
+   "probe": null,
+   "score": 0.1532,
+   "score_parts": {
+    "class_match": 1.0,
+    "label_fit": 0.35,
+    "probe": -1.0,
+    "availability": 0.347,
+    "license": 1.0
+   },
+   "status": "candidate",
+   "reject_reason": "",
+   "evidence": [
+    {
+     "kind": "search",
+     "ok": true,
+     "detail": "10 kết quả trang đầu, tổng ≈10; 1 bị loại vì sai nghĩa/kích thước.",
+     "value": null
+    }
+   ],
+   "description": ""
+  }
+ },
+ "seconds": 54.0
+}

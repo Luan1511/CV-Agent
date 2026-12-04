@@ -1,0 +1,1377 @@
+{
+ "r01": {
+  "huggingface:2uanDM/soict-motorbike-detection": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['motorbike'] nhưng không đọc được nhãn khớp.",
+   "name": "2uanDM/soict-motorbike-detection",
+   "url": "https://huggingface.co/datasets/2uanDM/soict-motorbike-detection"
+  },
+  "huggingface:kellyhsu1993/Motorbike": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "kellyhsu1993/Motorbike",
+   "url": "https://huggingface.co/datasets/kellyhsu1993/Motorbike"
+  },
+  "huggingface:thaotran53057/scooter": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "thaotran53057/scooter",
+   "url": "https://huggingface.co/datasets/thaotran53057/scooter"
+  },
+  "huggingface:ScooterTaylor/DIV2K_captioned_subset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "ScooterTaylor/DIV2K_captioned_subset",
+   "url": "https://huggingface.co/datasets/ScooterTaylor/DIV2K_captioned_subset"
+  },
+  "huggingface:khanhvo92089/scooter": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "khanhvo92089/scooter",
+   "url": "https://huggingface.co/datasets/khanhvo92089/scooter"
+  },
+  "huggingface:visaitech/vehicle-mixed-traffic-detection": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['motorbike'] nhưng không đọc được nhãn khớp.",
+   "name": "visaitech/vehicle-mixed-traffic-detection",
+   "url": "https://huggingface.co/datasets/visaitech/vehicle-mixed-traffic-detection"
+  },
+  "huggingface:jasleen2737/vehicle-mixed-traffic-detection": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['motorbike'] nhưng không đọc được nhãn khớp.",
+   "name": "jasleen2737/vehicle-mixed-traffic-detection",
+   "url": "https://huggingface.co/datasets/jasleen2737/vehicle-mixed-traffic-detection"
+  },
+  "huggingface:shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['motorbike'] nhưng không đọc được nhãn khớp.",
+   "name": "shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset",
+   "url": "https://huggingface.co/datasets/shangzx/Road-Motorcycle-Traffic-Accident-Scene-Image-Dataset"
+  },
+  "huggingface:vehicle-research/multi-weather_traffic_data": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "vehicle-research/multi-weather_traffic_data",
+   "url": "https://huggingface.co/datasets/vehicle-research/multi-weather_traffic_data"
+  },
+  "huggingface:thundarstrom/traffic-vehicle-detection": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "thundarstrom/traffic-vehicle-detection",
+   "url": "https://huggingface.co/datasets/thundarstrom/traffic-vehicle-detection"
+  },
+  "kaggle:abtinzandi/obstacle-detection-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Obstacle Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/abtinzandi/obstacle-detection-dataset"
+  },
+  "kaggle:nadinpethiyagoda/vehicle-dataset-for-yolo": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Vehicle Dataset for YOLO",
+   "url": "https://www.kaggle.com/datasets/nadinpethiyagoda/vehicle-dataset-for-yolo"
+  },
+  "kaggle:mohamedgobara/26-class-object-detection-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Nhãn khớp ['motorbike'] nhưng ảnh mẫu ít đúng lớp.",
+   "name": "26 Class Object detection dataset",
+   "url": "https://www.kaggle.com/datasets/mohamedgobara/26-class-object-detection-dataset"
+  },
+  "kaggle:pkdarabi/vehicle-detection-image-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Vehicle Detection Image Dataset",
+   "url": "https://www.kaggle.com/datasets/pkdarabi/vehicle-detection-image-dataset"
+  },
+  "kaggle:abdallahwagih/cars-detection": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Cars Detection",
+   "url": "https://www.kaggle.com/datasets/abdallahwagih/cars-detection"
+  },
+  "coco:train2017:motorcycle": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "COCO train2017 · motorcycle",
+   "url": "https://cocodataset.org/"
+  },
+  "open_images:Motorcycle": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Open Images V7 · Motorcycle",
+   "url": "https://storage.googleapis.com/openimages/web/index.html"
+  },
+  "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Indian Driving Dataset-Detections (YOLOv11)",
+   "url": "https://www.kaggle.com/datasets/redzapdos123/indian-driving-dataset-detections-yolov11"
+  },
+  "kaggle:daudshah/vehicle-detection-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['motorbike'].",
+   "name": "Vehicle Detection Dataset image",
+   "url": "https://www.kaggle.com/datasets/daudshah/vehicle-detection-dataset"
+  },
+  "openverse:motorbike:motorcycle": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “motorcycle”",
+   "url": "https://openverse.org/search/image?q=motorcycle"
+  },
+  "openverse:motorbike:xe may": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “xe máy”",
+   "url": "https://openverse.org/search/image?q=xe máy"
+  },
+  "wikimedia:motorbike:motorcycle": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “motorcycle”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=motorcycle"
+  }
+ },
+ "r02": {
+  "huggingface:phat06/Safety-helmet-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "phat06/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/phat06/Safety-helmet-dataset"
+  },
+  "huggingface:ersace/IITU_Safety-Helmet_Dataset_v1.0": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "ersace/IITU_Safety-Helmet_Dataset_v1.0",
+   "url": "https://huggingface.co/datasets/ersace/IITU_Safety-Helmet_Dataset_v1.0"
+  },
+  "huggingface:princeton-nlp/HELMET": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "princeton-nlp/HELMET",
+   "url": "https://huggingface.co/datasets/princeton-nlp/HELMET"
+  },
+  "huggingface:Horace3956/Safety-helmet-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "Horace3956/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/Horace3956/Safety-helmet-dataset"
+  },
+  "huggingface:xing-shadow/Safety-helmet-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "xing-shadow/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/xing-shadow/Safety-helmet-dataset"
+  },
+  "kaggle:aneesarom/rider-with-helmet-without-helmet-number-plate": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "Rider, With Helmet, Without Helmet, Number Plate",
+   "url": "https://www.kaggle.com/datasets/aneesarom/rider-with-helmet-without-helmet-number-plate"
+  },
+  "kaggle:pkdarabi/helmet": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "HelmetViolations",
+   "url": "https://www.kaggle.com/datasets/pkdarabi/helmet"
+  },
+  "kaggle:abuzarkhaaan/helmetbehncode": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['helmet'].",
+   "name": "Helmet Detection Using Yolov8 ",
+   "url": "https://www.kaggle.com/datasets/abuzarkhaaan/helmetbehncode"
+  },
+  "kaggle:archisman24/new-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['helmet'].",
+   "name": "Safety Helmet Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/archisman24/new-dataset"
+  },
+  "open_images:Helmet": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['helmet'].",
+   "name": "Open Images V7 · Helmet",
+   "url": "https://storage.googleapis.com/openimages/web/index.html"
+  },
+  "kaggle:rajeevsekar21/on-vehicle-helmet-detection-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Có lớp ['helmet'] nhưng kiểu nhãn class_label không hợp bài toán.",
+   "name": "On Vehicle Helmet Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/rajeevsekar21/on-vehicle-helmet-detection-dataset"
+  },
+  "openverse:helmet:helmet": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “helmet”",
+   "url": "https://openverse.org/search/image?q=helmet"
+  },
+  "wikimedia:helmet:helmet": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “helmet”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=helmet"
+  },
+  "huggingface:toborobot/Safety-helmet-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "toborobot/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/toborobot/Safety-helmet-dataset"
+  },
+  "huggingface:dadawdsdaw/Safety-helmet-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['helmet'] nhưng không đọc được nhãn khớp.",
+   "name": "dadawdsdaw/Safety-helmet-dataset",
+   "url": "https://huggingface.co/datasets/dadawdsdaw/Safety-helmet-dataset"
+  },
+  "kaggle:rishabhzen/helmet-detection": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Có lớp ['helmet'] nhưng kiểu nhãn class_label không hợp bài toán.",
+   "name": "Helmet Detection",
+   "url": "https://www.kaggle.com/datasets/rishabhzen/helmet-detection"
+  }
+ },
+ "r03": {
+  "huggingface:mabo7237/license-plates-700k": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "mabo7237/license-plates-700k",
+   "url": "https://huggingface.co/datasets/mabo7237/license-plates-700k"
+  },
+  "huggingface:bambok/license-plates-700k": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "bambok/license-plates-700k",
+   "url": "https://huggingface.co/datasets/bambok/license-plates-700k"
+  },
+  "huggingface:guica/license-plates-700k": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "guica/license-plates-700k",
+   "url": "https://huggingface.co/datasets/guica/license-plates-700k"
+  },
+  "huggingface:bodmedam/license-plate-data": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "bodmedam/license-plate-data",
+   "url": "https://huggingface.co/datasets/bodmedam/license-plate-data"
+  },
+  "huggingface:mukulboro/nepali-private-license-plates": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "mukulboro/nepali-private-license-plates",
+   "url": "https://huggingface.co/datasets/mukulboro/nepali-private-license-plates"
+  },
+  "kaggle:aneesarom/rider-with-helmet-without-helmet-number-plate": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "Rider, With Helmet, Without Helmet, Number Plate",
+   "url": "https://www.kaggle.com/datasets/aneesarom/rider-with-helmet-without-helmet-number-plate"
+  },
+  "kaggle:sujaymann/car-number-plate-dataset-yolo-format": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "Car Number Plate Dataset (YOLO Format)",
+   "url": "https://www.kaggle.com/datasets/sujaymann/car-number-plate-dataset-yolo-format"
+  },
+  "huggingface:shravya11/vehicle-registration-plate": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "shravya11/vehicle-registration-plate",
+   "url": "https://huggingface.co/datasets/shravya11/vehicle-registration-plate"
+  },
+  "huggingface:tobni/algerian-license-plates": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['license_plate'] nhưng không đọc được nhãn khớp.",
+   "name": "tobni/algerian-license-plates",
+   "url": "https://huggingface.co/datasets/tobni/algerian-license-plates"
+  },
+  "huggingface:witvix/indian-truck-license-plates-sample": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "witvix/indian-truck-license-plates-sample",
+   "url": "https://huggingface.co/datasets/witvix/indian-truck-license-plates-sample"
+  },
+  "kaggle:ronakgohil/license-plate-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "License Plate Dataset",
+   "url": "https://www.kaggle.com/datasets/ronakgohil/license-plate-dataset"
+  },
+  "huggingface:justjuu/license-plate-detection": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "justjuu/license-plate-detection",
+   "url": "https://huggingface.co/datasets/justjuu/license-plate-detection"
+  },
+  "kaggle:harshitsingh09/license-plate-detection-dataset-anpr-yolo-format": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "License Plate Detection Dataset ANPR (YOLO Format)",
+   "url": "https://www.kaggle.com/datasets/harshitsingh09/license-plate-detection-dataset-anpr-yolo-format"
+  },
+  "huggingface:ud-smart-city/license-plate-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['license_plate'] nhưng không đọc được nhãn khớp.",
+   "name": "ud-smart-city/license-plate-dataset",
+   "url": "https://huggingface.co/datasets/ud-smart-city/license-plate-dataset"
+  },
+  "kaggle:amirhoseinahmadnejad/car-license-plate-detection-iran": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['license_plate'] nhưng không đọc được nhãn khớp.",
+   "name": "Car License Plate Detection",
+   "url": "https://www.kaggle.com/datasets/amirhoseinahmadnejad/car-license-plate-detection-iran"
+  },
+  "huggingface:UniDataPro/united-states-license-plate-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['license_plate'] nhưng không đọc được nhãn khớp.",
+   "name": "UniDataPro/united-states-license-plate-dataset",
+   "url": "https://huggingface.co/datasets/UniDataPro/united-states-license-plate-dataset"
+  },
+  "huggingface:UniDataPro/france-license-plate-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['license_plate'] nhưng không đọc được nhãn khớp.",
+   "name": "UniDataPro/france-license-plate-dataset",
+   "url": "https://huggingface.co/datasets/UniDataPro/france-license-plate-dataset"
+  },
+  "kaggle:deepakat002/indian-vehicle-number-plate-yolo-annotation": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['license_plate'].",
+   "name": "Indian vehicle number plate yolo annotation",
+   "url": "https://www.kaggle.com/datasets/deepakat002/indian-vehicle-number-plate-yolo-annotation"
+  }
+ },
+ "r04": {
+  "huggingface:dronefreak/LISA-Traffic-Lights": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['traffic_light'] nhưng không đọc được nhãn khớp.",
+   "name": "dronefreak/LISA-Traffic-Lights",
+   "url": "https://huggingface.co/datasets/dronefreak/LISA-Traffic-Lights"
+  },
+  "huggingface:lincolnn2026/traffic_light_dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['traffic_light'] nhưng không đọc được nhãn khớp.",
+   "name": "lincolnn2026/traffic_light_dataset",
+   "url": "https://huggingface.co/datasets/lincolnn2026/traffic_light_dataset"
+  },
+  "huggingface:yin30lei/day_and_night_traffic_lights": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "yin30lei/day_and_night_traffic_lights",
+   "url": "https://huggingface.co/datasets/yin30lei/day_and_night_traffic_lights"
+  },
+  "huggingface:nai1gun/LEGO-Train-Traffic-Lights": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "nai1gun/LEGO-Train-Traffic-Lights",
+   "url": "https://huggingface.co/datasets/nai1gun/LEGO-Train-Traffic-Lights"
+  },
+  "huggingface:shpotes/bosch-small-traffic-lights-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "shpotes/bosch-small-traffic-lights-dataset",
+   "url": "https://huggingface.co/datasets/shpotes/bosch-small-traffic-lights-dataset"
+  },
+  "huggingface:fandiilham/indonesian-traffic-light-yolo-sample": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['traffic_light'] nhưng không đọc được nhãn khớp.",
+   "name": "fandiilham/indonesian-traffic-light-yolo-sample",
+   "url": "https://huggingface.co/datasets/fandiilham/indonesian-traffic-light-yolo-sample"
+  },
+  "kaggle:sovitrath/s2tld-720x1280-traffic-light-detection-xml-format": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['traffic_light'] nhưng không đọc được nhãn khớp.",
+   "name": "S2TLD_720x1280 Traffic Light Detection XML Format",
+   "url": "https://www.kaggle.com/datasets/sovitrath/s2tld-720x1280-traffic-light-detection-xml-format"
+  },
+  "kaggle:wjybuqi/traffic-light-detection-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['traffic_light'] nhưng không đọc được nhãn khớp.",
+   "name": "Traffic Light Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/wjybuqi/traffic-light-detection-dataset"
+  },
+  "huggingface:Sayali9141/traffic_signal_images": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['traffic_light'] nhưng không đọc được nhãn khớp.",
+   "name": "Sayali9141/traffic_signal_images",
+   "url": "https://huggingface.co/datasets/Sayali9141/traffic_signal_images"
+  },
+  "kaggle:mohamedra9ab/object-detection-for-autonomous-cars-egypt": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Nhãn khớp ['traffic_light'] nhưng ảnh mẫu ít đúng lớp.",
+   "name": "Object Detection for Autonomous Cars Egypt",
+   "url": "https://www.kaggle.com/datasets/mohamedra9ab/object-detection-for-autonomous-cars-egypt"
+  },
+  "kaggle:mohamedgobara/26-class-object-detection-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Nhãn khớp ['traffic_light'] nhưng ảnh mẫu ít đúng lớp.",
+   "name": "26 Class Object detection dataset",
+   "url": "https://www.kaggle.com/datasets/mohamedgobara/26-class-object-detection-dataset"
+  },
+  "kaggle:a7madmostafa/bdd100k-yolo": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['traffic_light'].",
+   "name": "bdd100k Yolo-Format Dataset",
+   "url": "https://www.kaggle.com/datasets/a7madmostafa/bdd100k-yolo"
+  },
+  "coco:train2017:traffic light": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['traffic_light'].",
+   "name": "COCO train2017 · traffic light",
+   "url": "https://cocodataset.org/"
+  },
+  "huggingface:Francesco/road-traffic": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['traffic_light'].",
+   "name": "Francesco/road-traffic",
+   "url": "https://huggingface.co/datasets/Francesco/road-traffic"
+  },
+  "open_images:Traffic light": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['traffic_light'].",
+   "name": "Open Images V7 · Traffic light",
+   "url": "https://storage.googleapis.com/openimages/web/index.html"
+  },
+  "openverse:traffic_light:traffic light": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “traffic light”",
+   "url": "https://openverse.org/search/image?q=traffic light"
+  },
+  "wikimedia:traffic_light:traffic light": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “traffic light”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=traffic light"
+  },
+  "wikimedia:traffic_light:den giao thong": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “đèn giao thông”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=đèn giao thông"
+  },
+  "kaggle:redzapdos123/indian-driving-dataset-detections-yolov11": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Nhãn khớp ['traffic_light'] nhưng ảnh mẫu ít đúng lớp.",
+   "name": "Indian Driving Dataset-Detections (YOLOv11)",
+   "url": "https://www.kaggle.com/datasets/redzapdos123/indian-driving-dataset-detections-yolov11"
+  },
+  "openverse:traffic_light:den giao thong": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “đèn giao thông”",
+   "url": "https://openverse.org/search/image?q=đèn giao thông"
+  }
+ },
+ "r05": {
+  "huggingface:FireCRT/CoinVE-200K": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "FireCRT/CoinVE-200K",
+   "url": "https://huggingface.co/datasets/FireCRT/CoinVE-200K"
+  },
+  "huggingface:yx21e/fire-eye-forecasts-preview": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire'] nhưng không đọc được nhãn khớp.",
+   "name": "yx21e/fire-eye-forecasts-preview",
+   "url": "https://huggingface.co/datasets/yx21e/fire-eye-forecasts-preview"
+  },
+  "huggingface:betasecond/jimei-fire-smoke-yolo-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "betasecond/jimei-fire-smoke-yolo-dataset",
+   "url": "https://huggingface.co/datasets/betasecond/jimei-fire-smoke-yolo-dataset"
+  },
+  "huggingface:badsaarow/d-fire": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire'] nhưng không đọc được nhãn khớp.",
+   "name": "badsaarow/d-fire",
+   "url": "https://huggingface.co/datasets/badsaarow/d-fire"
+  },
+  "huggingface:torq1/fire-fusion-cascades-500m": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire'] nhưng không đọc được nhãn khớp.",
+   "name": "torq1/fire-fusion-cascades-500m",
+   "url": "https://huggingface.co/datasets/torq1/fire-fusion-cascades-500m"
+  },
+  "huggingface:fireviewer/fireviewer_fire_smoke_flame_v3_native": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire', 'smoke'] nhưng không đọc được nhãn khớp.",
+   "name": "fireviewer/fireviewer_fire_smoke_flame_v3_native",
+   "url": "https://huggingface.co/datasets/fireviewer/fireviewer_fire_smoke_flame_v3_native"
+  },
+  "kaggle:azimjaan21/fire-and-smoke-dataset-object-detection-yolo": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire', 'smoke'] nhưng không đọc được nhãn khớp.",
+   "name": "Fire & Smoke Dataset | Object Detection | YOLO",
+   "url": "https://www.kaggle.com/datasets/azimjaan21/fire-and-smoke-dataset-object-detection-yolo"
+  },
+  "huggingface:baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire', 'smoke'] nhưng không đọc được nhãn khớp.",
+   "name": "baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire",
+   "url": "https://huggingface.co/datasets/baizhanquan/FireDetectionDataset-flame-forest-flameye-wildfire"
+  },
+  "huggingface:Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire', 'smoke'] nhưng không đọc được nhãn khớp.",
+   "name": "Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset",
+   "url": "https://huggingface.co/datasets/Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset"
+  },
+  "huggingface:KeenForgeAI/DBA_Fire_Smoke-corrected": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "KeenForgeAI/DBA_Fire_Smoke-corrected",
+   "url": "https://huggingface.co/datasets/KeenForgeAI/DBA_Fire_Smoke-corrected"
+  },
+  "kaggle:sayedgamal99/smoke-fire-detection-yolo": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "Smoke-Fire-Detection-YOLO",
+   "url": "https://www.kaggle.com/datasets/sayedgamal99/smoke-fire-detection-yolo"
+  },
+  "kaggle:roscoekerby/firesmoke-detection-yolo-v9": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "Fire/Smoke Detection YOLO v9",
+   "url": "https://www.kaggle.com/datasets/roscoekerby/firesmoke-detection-yolo-v9"
+  },
+  "huggingface:athkot/fire-and-smoke-synthetic-10k": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "athkot/fire-and-smoke-synthetic-10k",
+   "url": "https://huggingface.co/datasets/athkot/fire-and-smoke-synthetic-10k"
+  },
+  "kaggle:melihh0/multi-scale-fire-smoke-and-flame-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "Multi-Scale-Fire-Smoke-and-Flame-Dataset",
+   "url": "https://www.kaggle.com/datasets/melihh0/multi-scale-fire-smoke-and-flame-dataset"
+  },
+  "kaggle:simuletic/cctv-smoke-and-fire-emergency-detection-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "CCTV Smoke & Fire Detection Dataset (YOLO)",
+   "url": "https://www.kaggle.com/datasets/simuletic/cctv-smoke-and-fire-emergency-detection-dataset"
+  },
+  "huggingface:Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['smoke'].",
+   "name": "Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset",
+   "url": "https://huggingface.co/datasets/Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset"
+  },
+  "huggingface:baizhanquan/firesafety-wildfire": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire', 'smoke'] nhưng không đọc được nhãn khớp.",
+   "name": "baizhanquan/firesafety-wildfire",
+   "url": "https://huggingface.co/datasets/baizhanquan/firesafety-wildfire"
+  },
+  "huggingface:fireviewer/fire-smoke-detection-corpus-v1": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['fire', 'smoke'] nhưng không đọc được nhãn khớp.",
+   "name": "fireviewer/fire-smoke-detection-corpus-v1",
+   "url": "https://huggingface.co/datasets/fireviewer/fire-smoke-detection-corpus-v1"
+  },
+  "kaggle:ironwolf437/fire-detection-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['fire', 'smoke'].",
+   "name": "fire detection - dataset",
+   "url": "https://www.kaggle.com/datasets/ironwolf437/fire-detection-dataset"
+  }
+ },
+ "r06": {
+  "huggingface:2ineddine/PotholeCrack2": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "2ineddine/PotholeCrack2",
+   "url": "https://huggingface.co/datasets/2ineddine/PotholeCrack2"
+  },
+  "huggingface:Ryukijano/Pothole-detection-Yolov8": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['pothole'] nhưng không đọc được nhãn khớp.",
+   "name": "Ryukijano/Pothole-detection-Yolov8",
+   "url": "https://huggingface.co/datasets/Ryukijano/Pothole-detection-Yolov8"
+  },
+  "huggingface:taroii/pothole-detection": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Có lớp ['pothole'] nhưng kiểu nhãn class_label không hợp bài toán.",
+   "name": "taroii/pothole-detection",
+   "url": "https://huggingface.co/datasets/taroii/pothole-detection"
+  },
+  "huggingface:VarunVV/byates_potholes": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['pothole'] nhưng không đọc được nhãn khớp.",
+   "name": "VarunVV/byates_potholes",
+   "url": "https://huggingface.co/datasets/VarunVV/byates_potholes"
+  },
+  "huggingface:tuklu/potholes_garbage": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "tuklu/potholes_garbage",
+   "url": "https://huggingface.co/datasets/tuklu/potholes_garbage"
+  },
+  "huggingface:STAM/genova-road-damage": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "STAM/genova-road-damage",
+   "url": "https://huggingface.co/datasets/STAM/genova-road-damage"
+  },
+  "kaggle:muskanverma24/pothole-detection-dataset-yolov11-optimized": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "Pothole Detection Dataset: YOLOv11 Optimized",
+   "url": "https://www.kaggle.com/datasets/muskanverma24/pothole-detection-dataset-yolov11-optimized"
+  },
+  "huggingface:manot/pothole-segmentation": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "manot/pothole-segmentation",
+   "url": "https://huggingface.co/datasets/manot/pothole-segmentation"
+  },
+  "huggingface:TamAko783/Unified_Road_Defect_Dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "TamAko783/Unified_Road_Defect_Dataset",
+   "url": "https://huggingface.co/datasets/TamAko783/Unified_Road_Defect_Dataset"
+  },
+  "kaggle:anggadwisunarto/potholes-detection-yolov8": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "Potholes-Detection-YOLOv8",
+   "url": "https://www.kaggle.com/datasets/anggadwisunarto/potholes-detection-yolov8"
+  },
+  "kaggle:rajdalsaniya/pothole-detection-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "Pothole Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/rajdalsaniya/pothole-detection-dataset"
+  },
+  "kaggle:jocelyndumlao/multi-weather-pothole-detection-mwpd": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "Multi-Weather Pothole Detection (MWPD)",
+   "url": "https://www.kaggle.com/datasets/jocelyndumlao/multi-weather-pothole-detection-mwpd"
+  },
+  "kaggle:raunakkesharwani/pothole-image-segmentation-dataset": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "Pothole Image Segmentation Dataset",
+   "url": "https://www.kaggle.com/datasets/raunakkesharwani/pothole-image-segmentation-dataset"
+  },
+  "huggingface:Programmer-RD-AI/road-issues-detection-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Programmer-RD-AI/road-issues-detection-dataset",
+   "url": "https://huggingface.co/datasets/Programmer-RD-AI/road-issues-detection-dataset"
+  },
+  "huggingface:Dderedor/obstacles_on_the_road": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn bbox cho ['pothole'].",
+   "name": "Dderedor/obstacles_on_the_road",
+   "url": "https://huggingface.co/datasets/Dderedor/obstacles_on_the_road"
+  }
+ },
+ "r07": {
+  "huggingface:hide1/MOSS-Image-Character-Catalog": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "hide1/MOSS-Image-Character-Catalog",
+   "url": "https://huggingface.co/datasets/hide1/MOSS-Image-Character-Catalog"
+  },
+  "huggingface:cschell/xr-motion-dataset-catalogue": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "cschell/xr-motion-dataset-catalogue",
+   "url": "https://huggingface.co/datasets/cschell/xr-motion-dataset-catalogue"
+  },
+  "huggingface:catt-bench/vtok101-distr-attribution-baselines": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "catt-bench/vtok101-distr-attribution-baselines",
+   "url": "https://huggingface.co/datasets/catt-bench/vtok101-distr-attribution-baselines"
+  },
+  "huggingface:xupy21/Category_Data": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "xupy21/Category_Data",
+   "url": "https://huggingface.co/datasets/xupy21/Category_Data"
+  },
+  "huggingface:huggingface/cats-image": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "huggingface/cats-image",
+   "url": "https://huggingface.co/datasets/huggingface/cats-image"
+  },
+  "kaggle:bhavikjikadara/dog-and-cat-classification-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['cat', 'dog'] nhưng không đọc được nhãn khớp.",
+   "name": "Cats and Dogs Classification Dataset",
+   "url": "https://www.kaggle.com/datasets/bhavikjikadara/dog-and-cat-classification-dataset"
+  },
+  "huggingface:Bingsu/Cat_and_Dog": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['cat', 'dog'].",
+   "name": "Bingsu/Cat_and_Dog",
+   "url": "https://huggingface.co/datasets/Bingsu/Cat_and_Dog"
+  },
+  "huggingface:rokmr/pets": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['cat', 'dog'].",
+   "name": "rokmr/pets",
+   "url": "https://huggingface.co/datasets/rokmr/pets"
+  },
+  "kaggle:abhayayare/cats-vs-dogs-image-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['cat', 'dog'] nhưng không đọc được nhãn khớp.",
+   "name": "Cat–Dog Classification Dataset",
+   "url": "https://www.kaggle.com/datasets/abhayayare/cats-vs-dogs-image-dataset"
+  },
+  "huggingface:shravya11/dog-cat-dataset": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['cat', 'dog'] nhưng không đọc được nhãn khớp.",
+   "name": "shravya11/dog-cat-dataset",
+   "url": "https://huggingface.co/datasets/shravya11/dog-cat-dataset"
+  },
+  "huggingface:aronvictoria/Cat_and_Dog": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['cat', 'dog'].",
+   "name": "aronvictoria/Cat_and_Dog",
+   "url": "https://huggingface.co/datasets/aronvictoria/Cat_and_Dog"
+  },
+  "kaggle:sunilthite/cat-or-dog-image-classification": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['cat', 'dog'].",
+   "name": "Cat or Dog Image Classification",
+   "url": "https://www.kaggle.com/datasets/sunilthite/cat-or-dog-image-classification"
+  },
+  "kaggle:anthonytherrien/dog-vs-cat": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['cat', 'dog'].",
+   "name": "Dog vs Cat",
+   "url": "https://www.kaggle.com/datasets/anthonytherrien/dog-vs-cat"
+  },
+  "huggingface:firstoff/animalmind-oxford-pet": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['cat', 'dog'] nhưng không đọc được nhãn khớp.",
+   "name": "firstoff/animalmind-oxford-pet",
+   "url": "https://huggingface.co/datasets/firstoff/animalmind-oxford-pet"
+  },
+  "huggingface:feiwu77777/animime-cat-breeds": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['cat'] nhưng không đọc được nhãn khớp.",
+   "name": "feiwu77777/animime-cat-breeds",
+   "url": "https://huggingface.co/datasets/feiwu77777/animime-cat-breeds"
+  },
+  "kaggle:vrajesh0sharma7/cat-vs-dog-classification": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['cat', 'dog'].",
+   "name": "Cat vs Dog Classification",
+   "url": "https://www.kaggle.com/datasets/vrajesh0sharma7/cat-vs-dog-classification"
+  }
+ },
+ "r08": {
+  "huggingface:Project-AgML/rice_leaf_disease_classification_india": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['brown_spot'].",
+   "name": "Project-AgML/rice_leaf_disease_classification_india",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_india"
+  },
+  "huggingface:Project-AgML/rice_leaf_disease_classification": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['bacterial_leaf_blight', 'brown_spot'].",
+   "name": "Project-AgML/rice_leaf_disease_classification",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification"
+  },
+  "huggingface:Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['brown_spot'].",
+   "name": "Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification",
+   "url": "https://huggingface.co/datasets/Project-AgML/Dhan-Shomadhan_rice_leaf_disease_classification"
+  },
+  "huggingface:Project-AgML/rice_leaf_disease_classification_bd": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['bacterial_leaf_blight', 'brown_spot'].",
+   "name": "Project-AgML/rice_leaf_disease_classification_bd",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_bd"
+  },
+  "huggingface:Project-AgML/rice_leaf_disease_classification_2": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['bacterial_leaf_blight', 'brown_spot'].",
+   "name": "Project-AgML/rice_leaf_disease_classification_2",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_disease_classification_2"
+  },
+  "huggingface:Project-AgML/uci_rice_leaf_diseases_classification": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['bacterial_leaf_blight', 'brown_spot', 'leaf_smut'].",
+   "name": "Project-AgML/uci_rice_leaf_diseases_classification",
+   "url": "https://huggingface.co/datasets/Project-AgML/uci_rice_leaf_diseases_classification"
+  },
+  "huggingface:InriaXagriscienceFM/riceleafdiseases_classification": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['brown_spot', 'leaf_smut'].",
+   "name": "InriaXagriscienceFM/riceleafdiseases_classification",
+   "url": "https://huggingface.co/datasets/InriaXagriscienceFM/riceleafdiseases_classification"
+  },
+  "kaggle:kushagra3204/wheat-plant-diseases": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Wheat Plant Diseases",
+   "url": "https://www.kaggle.com/datasets/kushagra3204/wheat-plant-diseases"
+  },
+  "huggingface:shanmuga12234/ricemaize": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['brown_spot', 'leaf_smut'].",
+   "name": "shanmuga12234/ricemaize",
+   "url": "https://huggingface.co/datasets/shanmuga12234/ricemaize"
+  },
+  "kaggle:vishalgorule/rice-leaf-diseases": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['bacterial_leaf_blight', 'brown_spot', 'leaf_smut'].",
+   "name": "Rice Leaf Diseases",
+   "url": "https://www.kaggle.com/datasets/vishalgorule/rice-leaf-diseases"
+  },
+  "huggingface:Project-AgML/rice_leaf_bacterial_fungal": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['bacterial_leaf_blight', 'brown_spot'].",
+   "name": "Project-AgML/rice_leaf_bacterial_fungal",
+   "url": "https://huggingface.co/datasets/Project-AgML/rice_leaf_bacterial_fungal"
+  }
+ },
+ "r09": {
+  "huggingface:dung3008/vqa-food-vietnamese": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "dung3008/vqa-food-vietnamese",
+   "url": "https://huggingface.co/datasets/dung3008/vqa-food-vietnamese"
+  },
+  "huggingface:TuyenTrungLe/vietnamese_food_images": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['banh_mi', 'bun_bo_hue', 'pho'].",
+   "name": "TuyenTrungLe/vietnamese_food_images",
+   "url": "https://huggingface.co/datasets/TuyenTrungLe/vietnamese_food_images"
+  },
+  "huggingface:ThanThoai9x/vietnamese-food-images": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "ThanThoai9x/vietnamese-food-images",
+   "url": "https://huggingface.co/datasets/ThanThoai9x/vietnamese-food-images"
+  },
+  "huggingface:Hoppaaa/Vietnamese-Food-VQA": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Tên/mô tả nhắc tới ['pho', 'banh_mi'] nhưng không đọc được nhãn khớp.",
+   "name": "Hoppaaa/Vietnamese-Food-VQA",
+   "url": "https://huggingface.co/datasets/Hoppaaa/Vietnamese-Food-VQA"
+  },
+  "huggingface:rabbitKabbit/VietnameseFoodProcessed": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "rabbitKabbit/VietnameseFoodProcessed",
+   "url": "https://huggingface.co/datasets/rabbitKabbit/VietnameseFoodProcessed"
+  },
+  "huggingface:Rabornkraken/xhs-travel-photos": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Rabornkraken/xhs-travel-photos",
+   "url": "https://huggingface.co/datasets/Rabornkraken/xhs-travel-photos"
+  },
+  "huggingface:AxonData/Selfie_and_Official_ID_Photo_Dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "AxonData/Selfie_and_Official_ID_Photo_Dataset",
+   "url": "https://huggingface.co/datasets/AxonData/Selfie_and_Official_ID_Photo_Dataset"
+  },
+  "huggingface:blambert/ne_plant_photos": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "blambert/ne_plant_photos",
+   "url": "https://huggingface.co/datasets/blambert/ne_plant_photos"
+  },
+  "huggingface:danielrosehill/Israel-Photos": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "danielrosehill/Israel-Photos",
+   "url": "https://huggingface.co/datasets/danielrosehill/Israel-Photos"
+  },
+  "huggingface:sochastic/PHOEBI": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "sochastic/PHOEBI",
+   "url": "https://huggingface.co/datasets/sochastic/PHOEBI"
+  },
+  "kaggle:quandang/vietnamese-foods": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['banh_mi', 'bun_bo_hue'].",
+   "name": "30VNFoods",
+   "url": "https://www.kaggle.com/datasets/quandang/vietnamese-foods"
+  },
+  "kaggle:meowluvmatcha/vnfood-30-100": {
+   "grade": 2,
+   "by": "auto-prelim",
+   "why": "Có ảnh và nhãn class_label cho ['banh_mi'].",
+   "name": "VNFood 30 + 3 + 100 = 103",
+   "url": "https://www.kaggle.com/datasets/meowluvmatcha/vnfood-30-100"
+  },
+  "openverse:pho:pho": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “pho”",
+   "url": "https://openverse.org/search/image?q=pho"
+  },
+  "openverse:banh_mi:banh mi": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “banh mi”",
+   "url": "https://openverse.org/search/image?q=banh mi"
+  },
+  "openverse:bun_bo_hue:bun bo hue": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “bun bo hue”",
+   "url": "https://openverse.org/search/image?q=bun bo hue"
+  }
+ },
+ "r10": {
+  "kaggle:cthng123/hate-speech-detection-vietnamese": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Hate Speech Detection Vietnamese",
+   "url": "https://www.kaggle.com/datasets/cthng123/hate-speech-detection-vietnamese"
+  },
+  "kaggle:quocdatlam/ppe-unified-v1fix-v11": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (helmet, no_helmet, vest, no_vest, gloves, no_gloves).",
+   "name": "PPE-Unified v1-fix and v1.1",
+   "url": "https://www.kaggle.com/datasets/quocdatlam/ppe-unified-v1fix-v11"
+  },
+  "kaggle:namnguyenviethoang/vietnamese-food-composition-table-2007": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Vietnamese Food Composition Table 2007",
+   "url": "https://www.kaggle.com/datasets/namnguyenviethoang/vietnamese-food-composition-table-2007"
+  },
+  "huggingface:Voxel51/hard-hat-detection": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Voxel51/hard-hat-detection",
+   "url": "https://huggingface.co/datasets/Voxel51/hard-hat-detection"
+  },
+  "huggingface:hoangbang/hard-hat-heroes": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "hoangbang/hard-hat-heroes",
+   "url": "https://huggingface.co/datasets/hoangbang/hard-hat-heroes"
+  },
+  "huggingface:steven0226/safesynth-hard-hat": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "steven0226/safesynth-hard-hat",
+   "url": "https://huggingface.co/datasets/steven0226/safesynth-hard-hat"
+  },
+  "kaggle:muhammetzahitaydn/hardhat-vest-dataset-v3": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "HardHat-Vest Dataset",
+   "url": "https://www.kaggle.com/datasets/muhammetzahitaydn/hardhat-vest-dataset-v3"
+  },
+  "huggingface:keremberke/hard-hat-detection": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "keremberke/hard-hat-detection",
+   "url": "https://huggingface.co/datasets/keremberke/hard-hat-detection"
+  },
+  "openverse:non_la:conical hat": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “conical hat”",
+   "url": "https://openverse.org/search/image?q=conical hat"
+  },
+  "wikimedia:non_la:conical hat": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “conical hat”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=conical hat"
+  },
+  "wikimedia:non_la:non la": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “nón lá”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=nón lá"
+  },
+  "openverse:non_la:non la": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “nón lá”",
+   "url": "https://openverse.org/search/image?q=nón lá"
+  },
+  "kaggle:adilshamim8/safety-helmet-detection-for-construction-sites": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Safety Helmet Detection for Construction Sites",
+   "url": "https://www.kaggle.com/datasets/adilshamim8/safety-helmet-detection-for-construction-sites"
+  }
+ },
+ "r11": {
+  "kaggle:shree0910/electric-vehicle-usage-2019-2026": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Plug & Play | Electric Vehicle Mobility Usage",
+   "url": "https://www.kaggle.com/datasets/shree0910/electric-vehicle-usage-2019-2026"
+  },
+  "kaggle:gianetan/bajaj-finance-limited-bajfinance": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Bajaj Finance  Stock Market (NSE) dataset",
+   "url": "https://www.kaggle.com/datasets/gianetan/bajaj-finance-limited-bajfinance"
+  },
+  "kaggle:siridheeraj/three-wheeler-vehicles-sales-dataset-india": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Three Wheeler Vehicles sales dataset (India)",
+   "url": "https://www.kaggle.com/datasets/siridheeraj/three-wheeler-vehicles-sales-dataset-india"
+  },
+  "kaggle:shalukaimbs/road-accident-data-by-vehicle-type": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Road Accident Data by Vehicle Type",
+   "url": "https://www.kaggle.com/datasets/shalukaimbs/road-accident-data-by-vehicle-type"
+  },
+  "kaggle:tanzimmostafa14/dhaka-occluded-objects-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (roadobjects, bicycle, bus, car, cng, motorcycle).",
+   "name": "Dhaka Occluded Objects Dataset ",
+   "url": "https://www.kaggle.com/datasets/tanzimmostafa14/dhaka-occluded-objects-dataset"
+  },
+  "huggingface:vehicle-research/multi-weather_traffic_data": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "vehicle-research/multi-weather_traffic_data",
+   "url": "https://huggingface.co/datasets/vehicle-research/multi-weather_traffic_data"
+  },
+  "huggingface:thundarstrom/traffic-vehicle-detection": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "thundarstrom/traffic-vehicle-detection",
+   "url": "https://huggingface.co/datasets/thundarstrom/traffic-vehicle-detection"
+  },
+  "huggingface:amir-kazemi/aidovecl-vehicle-detection-classification-localization": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "amir-kazemi/aidovecl-vehicle-detection-classification-localization",
+   "url": "https://huggingface.co/datasets/amir-kazemi/aidovecl-vehicle-detection-classification-localization"
+  },
+  "huggingface:shravya11/vehicle-registration-plate": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "shravya11/vehicle-registration-plate",
+   "url": "https://huggingface.co/datasets/shravya11/vehicle-registration-plate"
+  },
+  "huggingface:PRAS4NTH/traffic-vehicle-detection": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "PRAS4NTH/traffic-vehicle-detection",
+   "url": "https://huggingface.co/datasets/PRAS4NTH/traffic-vehicle-detection"
+  },
+  "openverse:xe_ba_gac:cargo tricycle": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “cargo tricycle”",
+   "url": "https://openverse.org/search/image?q=cargo tricycle"
+  },
+  "wikimedia:xe_ba_gac:cargo tricycle": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “cargo tricycle”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=cargo tricycle"
+  },
+  "openverse:xe_ba_gac:xe ba gac": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “xe ba gác”",
+   "url": "https://openverse.org/search/image?q=xe ba gác"
+  },
+  "wikimedia:xe_ba_gac:xe ba gac": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “xe ba gác”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=xe ba gác"
+  }
+ },
+ "r12": {
+  "kaggle:amandam1/120-dog-breeds-breed-classification": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Nhãn nguồn không có lớp yêu cầu (không rõ).",
+   "name": "120 Dog Breeds - classification",
+   "url": "https://www.kaggle.com/datasets/amandam1/120-dog-breeds-breed-classification"
+  },
+  "kaggle:paultimothymooney/best-in-show-data-about-dogs": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "Best in Show (data about dogs)",
+   "url": "https://www.kaggle.com/datasets/paultimothymooney/best-in-show-data-about-dogs"
+  },
+  "kaggle:pvt961996/dogbreed": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có ảnh.",
+   "name": "dogbreed",
+   "url": "https://www.kaggle.com/datasets/pvt961996/dogbreed"
+  },
+  "huggingface:Dognellaf/russian-road-signs": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Dognellaf/russian-road-signs",
+   "url": "https://huggingface.co/datasets/Dognellaf/russian-road-signs"
+  },
+  "huggingface:bohan666/cat-dog-yolo-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "bohan666/cat-dog-yolo-dataset",
+   "url": "https://huggingface.co/datasets/bohan666/cat-dog-yolo-dataset"
+  },
+  "huggingface:sankalpa1998/cat-dog-yolo-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "sankalpa1998/cat-dog-yolo-dataset",
+   "url": "https://huggingface.co/datasets/sankalpa1998/cat-dog-yolo-dataset"
+  },
+  "kaggle:abtinzandi/obstacle-detection-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Obstacle Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/abtinzandi/obstacle-detection-dataset"
+  },
+  "huggingface:dmtrpk/cat-dog-yolo-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "dmtrpk/cat-dog-yolo-dataset",
+   "url": "https://huggingface.co/datasets/dmtrpk/cat-dog-yolo-dataset"
+  },
+  "wikimedia:phu_quoc_ridgeback:phu quoc ridgeback": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “Phu Quoc ridgeback”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=Phu Quoc ridgeback"
+  },
+  "wikimedia:phu_quoc_ridgeback:cho phu quoc": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Wikimedia Commons · “chó Phú Quốc”",
+   "url": "https://commons.wikimedia.org/w/index.php?search=chó Phú Quốc"
+  },
+  "openverse:phu_quoc_ridgeback:cho phu quoc": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “chó Phú Quốc”",
+   "url": "https://openverse.org/search/image?q=chó Phú Quốc"
+  },
+  "openverse:phu_quoc_ridgeback:phu quoc ridgeback": {
+   "grade": 1,
+   "by": "auto-prelim",
+   "why": "Ảnh web đúng chủ đề, chưa có nhãn.",
+   "name": "Openverse · “Phu Quoc ridgeback”",
+   "url": "https://openverse.org/search/image?q=Phu Quoc ridgeback"
+  },
+  "kaggle:zicodiegorr/cat-and-dog-detection-dataset": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Cat and Dog Detection Dataset",
+   "url": "https://www.kaggle.com/datasets/zicodiegorr/cat-and-dog-detection-dataset"
+  },
+  "kaggle:tarunbisht11/yolo-animal-detection-small": {
+   "grade": 0,
+   "by": "auto-prelim",
+   "why": "Không có nhãn khớp lớp yêu cầu.",
+   "name": "Monkey, Cat and Dog detection",
+   "url": "https://www.kaggle.com/datasets/tarunbisht11/yolo-animal-detection-small"
+  }
+ }
+}

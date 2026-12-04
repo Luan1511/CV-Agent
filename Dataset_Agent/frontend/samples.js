@@ -196,6 +196,7 @@
     return notice()+stopped+groups.map(sourceEvidence).join("");
   }
   function startCollection() {
+    if (window.agentRun) return `<a class="button primary" href="#agent">${window.agentRun.hasRun(dataset.id) ? "Mở lượt chạy của agent" : "Chạy agent thu thập"}</a>`;
     return dataset.plan ? '<a class="button primary" href="#sources">Chọn nguồn và lấy mẫu</a>' :
       '<button class="button primary" data-action="plan">Lập kế hoạch thu thập</button>';
   }
@@ -221,7 +222,7 @@
   function review() {
     const accepted = groups.filter(g => g.status === "accepted" && admittedImages(g).length);
     const status = {pending:"Chờ duyệt",verified:"Đã kiểm tra",needs_edit:"Cần sửa nhãn",irrelevant:"Sai chủ đề"};
-    return `<h1>Kiểm tra ảnh và nhãn</h1>${notice()}${reviewGuide()}${accepted.length ? accepted.map(g =>
+    return `<div class="heading"><h1>Kiểm tra ảnh và nhãn</h1></div>${notice()}${reviewGuide()}${accepted.length ? accepted.map(g =>
       `<section class="panel source-panel"><h2>${esc(g.dataset)}</h2><div class="sample-grid">${admittedImages(g).map(i =>
       `<article data-review-image id="review-${i.id}" tabindex="-1">${preview(i,true)}${annotationEditor(i)}<strong>${status[i.review]}</strong>
       <label>Ghi chú<input data-note="${i.id}" value="${esc(i.note)}" maxlength="500"></label>
@@ -316,7 +317,7 @@
   });
   function experiment() {
     if (dataset.requirement?.requirement.task_type !== "object_detection") {
-      return `<h1>Kiểm định nhãn</h1><section class="panel source-panel"><h2>Báo cáo kiểm tra ảnh</h2>
+      return `<div class="heading"><h1>Kiểm định nhãn</h1></div><section class="panel source-panel"><h2>Báo cáo kiểm tra ảnh</h2>
         <p>${counts().verified} ảnh đã xác nhận nhãn · ${counts().pending} ảnh chờ duyệt.</p>
         ${counts().all?'<button class="button secondary" data-action="inspection-report">Xuất báo cáo kiểm định ảnh</button>':""}
         ${counts().all?'<a class="button primary" href="#review">Mở danh sách ảnh</a>':startCollection()}</section>`;
@@ -324,7 +325,7 @@
     const ready = groups.some(g=>g.status==="accepted" && admittedImages(g).some(i=>i.review==="verified" && i.edited?.boxes?.length));
     const r=auditResult;
     const pct = v=>v==null?"Chưa xác định":new Intl.NumberFormat("vi-VN",{style:"percent",maximumFractionDigits:1}).format(v);
-    return `<h1>Đánh giá nhãn</h1><section class="panel source-panel"><h2>Đối chiếu bbox nguồn với nhãn đã duyệt</h2>
+    return `<div class="heading"><h1>Đánh giá nhãn</h1></div><section class="panel source-panel"><h2>Đối chiếu bbox nguồn với nhãn đã duyệt</h2>
       <p>Mỗi khung nguồn thuộc lớp mục tiêu được ghép một lần với khung đã duyệt cùng lớp có IoU từ 0,5. Kết quả đo trên các ảnh đã duyệt của dataset này.</p>
       ${ready?'<button class="button primary" data-run-audit>Đánh giá bbox đã duyệt</button>':
       '<p>Cần ít nhất một ảnh đã kiểm tra lớp và bbox.</p>'}

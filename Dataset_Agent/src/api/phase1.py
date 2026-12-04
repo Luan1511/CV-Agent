@@ -21,6 +21,9 @@ from src.api.phase2 import plan_routes
 from src.api.samples import sample_routes
 from src.api.phase3 import discovery_routes
 from src.api.lab import lab_routes, recover_lab
+from src.api.runs import run_routes
+from src.agent.runner import RunManager
+from src.agent.store import RunStore
 from src.services.source_search import SourceSearchJobs
 from src.models.requirements import DatasetRequirement, SearchMode, TaskType
 from src.services.llm.nvidia_provider import NVIDIAConfigurationError
@@ -81,18 +84,22 @@ class ConfirmRequest(AnalyzeRequest):
         return self
 
 
-def create_app(db_path: Path | None = None) -> FastAPI:
+def create_app(db_path: Path | None = None, run_manager: RunManager | None = None) -> FastAPI:
     database = db_path or ROOT / "data" / "phase1" / "requirements.sqlite3"
     jobs = SourceSearchJobs(database)
+    data_root = ROOT / "data" if db_path is None else database.parent
+    runs = run_manager or RunManager(RunStore(data_root / "agent" / "runs.sqlite3", data_root / "datasets"), ROOT / "data")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         jobs.recover()
         recover_lab(database)
+        runs.recover()
         try:
             yield
         finally:
             await jobs.close()
+            await runs.close()
 
     app = FastAPI(title="Dataset Agent · Requirements, plans and source search", lifespan=lifespan)
 
@@ -176,7 +183,9 @@ def create_app(db_path: Path | None = None) -> FastAPI:
     app.include_router(sample_routes(database, get_requirement, jobs))
     app.include_router(discovery_routes(database, get_requirement, jobs))
 
-    app.include_router(lab_routes(ROOT / "data", database))
+    app.include_router(lab_routes(ROOT / "data", database, runs.store))
+    app.include_router(run_routes(runs, get_requirement))
+    app.state.runs = runs
 
     ui = ROOT / "frontend"
     if (ui / "index.html").is_file():
