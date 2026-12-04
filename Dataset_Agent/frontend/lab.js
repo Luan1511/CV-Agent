@@ -1,7 +1,12 @@
 (() => {
   const root = document.getElementById("lab-template").content.firstElementChild.cloneNode(true);
   const by = id => root.querySelector("#" + id);
+  const training = window.labTraining;
   const shape = {
+    training: {
+      title: "Huấn luyện Faster R-CNN",
+      desc: "Faster R-CNN · ResNet-50 + FPN · Lớp xe máy"
+    },
     detection: {
       title: "So sánh model sinh bbox", desc: "Ảnh xe máy đã qua lọc · OWLv2 và Grounding DINO",
       models: ["OWLv2", "Grounding DINO"], counts: [47, 51], time: [0.31, 0.43],
@@ -23,7 +28,7 @@
     dataset: kind === "reviewing" ? "proposal" : kind === "filtering" ? "raw" : "unlabeled",
     reference: "none", prompt: "motorcycle", scores: ["0.30", "0.35"], runs: []
   }));
-  let current = experiments[0];
+  let current = experiments.find(exp => exp.id === "detection");
   let view = "setup";
   let currentRun = null;
   let cocoReference = null;
@@ -34,7 +39,7 @@
   const number = new Intl.NumberFormat("vi-VN", {maximumFractionDigits:2});
   const storageKey = "cv-agent-lab-v1";
   function remember() {
-    const state = {version:1, experiments, active:current.id, view, run:currentRun?.number ?? null};
+    const state = {version:1, experiments, active:current.id, view, run:currentRun?.number ?? null, serverRun:currentRun?.serverId || null};
     try {
       localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
@@ -45,10 +50,13 @@
     if (state?.version !== 1 || !Array.isArray(state.experiments) || !state.experiments.length) return;
     if (!state.experiments.every(exp => typeof exp.id === "string" && Object.hasOwn(shape,exp.kind)
       && Array.isArray(exp.runs) && Array.isArray(exp.scores))) return;
-    experiments.splice(0,experiments.length,...state.experiments);
+    const starter = experiments.find(exp => exp.id === "training");
+    const saved = state.experiments.some(exp => exp.id === "training")
+      ? state.experiments : [starter, ...state.experiments];
+    experiments.splice(0,experiments.length,...saved);
     current = experiments.find(exp => exp.id === state.active) || experiments[0];
     view = ["setup","runs","results"].includes(state.view) ? state.view : "setup";
-    currentRun = current.runs.find(run => run.number === state.run) || null;
+    currentRun = current.runs.find(run => state.serverRun ? run.serverId === state.serverRun : run.number === state.run) || null;
     render();
   }
   let starting = false;
@@ -56,7 +64,27 @@
   const percent = value => number.format(value * 100) + "%";
 
   function runLabel(run) {
-    return run.serverId ? "COCO 2017 val" : "Mô phỏng";
+    return run.kind === "training" ? "Faster R-CNN" : run.serverId ? "COCO 2017 val" : "Mô phỏng";
+  }
+
+  async function loadTrainingRuns() {
+    const experiment = experiments.find(exp => exp.id === "training");
+    try {
+      const response = await fetch("/api/lab/training-runs", {cache:"no-store"});
+      if (!response.ok) return;
+      const {runs: jobs} = await response.json();
+      const selectedId = currentRun?.serverId;
+      experiment.runs = [...jobs].reverse().map((job,index) => ({
+        number:index + 1, serverId:job.id, kind:"training", job
+      }));
+      if (current === experiment && view !== "setup") {
+        currentRun = experiment.runs.find(run => run.serverId === selectedId) || experiment.runs.at(-1) || null;
+        render();
+        remember();
+      }
+    } catch {
+      // Keep the last visible history if the server is unreachable.
+    }
   }
 
   function cocoResults(run) {
@@ -97,7 +125,7 @@
         // Keep polling when the connection temporarily drops.
       }
       if (view === "results" && currentRun === run) {
-        by("lab-content").innerHTML = cocoResults(run);
+        renderResults();
         schedulePoll();
       }
     }, 1800);
@@ -111,18 +139,33 @@
       alert.hidden = false;
       return;
     }
+    submitRun("/api/lab/runs", {owlv2:Number(current.scores[0]), grounding_dino:Number(current.scores[1])});
+  }
+
+  function startTraining() {
+    if (starting || !cocoReference) return;
+    const settings = {...training.defaults, ...current.training};
+    const fields = root.querySelectorAll("[data-train]");
+    for (const field of fields) {
+      if (!field.reportValidity()) return;
+      settings[field.dataset.train] = field.type === "number" ? field.valueAsNumber : field.value;
+    }
+    submitRun("/api/lab/training-runs", settings);
+  }
+
+  async function submitRun(endpoint, payload) {
     const experiment = current;
-    const button = root.querySelector("[data-coco-run]");
+    const button = root.querySelector("[data-coco-run], [data-train-run]");
     starting = true;
     button.disabled = true;
     try {
-      const response = await fetch("/api/lab/runs", {
+      const response = await fetch(endpoint, {
         method:"POST", headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({owlv2:Number(experiment.scores[0]), grounding_dino:Number(experiment.scores[1])})
+        body:JSON.stringify(payload)
       });
       const job = await response.json();
       if (!response.ok) throw new Error(typeof job.detail === "string" ? job.detail : "Không thể chạy thí nghiệm.");
-      const run = {number:experiment.runs.length + 1, serverId:job.id, job};
+      const run = {number:experiment.runs.length + 1, serverId:job.id, kind:job.kind, job};
       experiment.runs.push(run);
       if (current === experiment) {
         currentRun = run;
@@ -138,7 +181,7 @@
       }
     } finally {
       starting = false;
-      const activeButton = root.querySelector("[data-coco-run]");
+      const activeButton = root.querySelector("[data-coco-run], [data-train-run]");
       if (activeButton) activeButton.disabled = false;
     }
   }
@@ -152,10 +195,21 @@
     by("lab-state").classList.toggle("demo", Boolean(current.runs.length));
     root.querySelectorAll("[data-view]").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.view === view));
     by("lab-catalog").innerHTML = experiments.map(exp => `<button type="button" class="catalog-item cursor-interaction" data-experiment="${esc(exp.id)}" aria-pressed="${exp===current}"><strong>${esc(exp.title)}</strong><span>${exp.runs.length ? exp.runs.length + " lượt chạy" : "Bản nháp"}</span></button>`).join("");
-    by("lab-content").innerHTML = view === "setup" ? setup(info) : view === "runs" ? runs() : results(info);
+    if (view === "results") renderResults();
+    else by("lab-content").innerHTML = view === "setup" ? setup(info) : runs();
     schedulePoll();
   }
+  function renderResults() {
+    const content = by("lab-content");
+    const wasOpen = content.querySelector("[data-epoch-detail]")?.open;
+    content.innerHTML = results(shape[current.kind]);
+    const detail = content.querySelector("[data-epoch-detail]");
+    if (detail && wasOpen) detail.open = true;
+    requestAnimationFrame(() => training.draw(root, currentRun?.job?.history));
+  }
+
   function setup(info) {
+    if (current.kind === "training") return training.setup(current, cocoReference, starting);
     const usingCoco = current.kind === "detection" && current.reference === cocoId;
     const cocoOption = cocoReference || usingCoco
       ? `<option value="${cocoId}"${selected(cocoId,current.reference)}${cocoReference ? "" : " disabled"}>COCO 2017 val · Xe máy${cocoReference ? "" : " · Chưa tải"}</option>`
@@ -181,11 +235,12 @@
   }
   function runs() {
     if (!current.runs.length) return '<p>Chưa có lượt chạy.</p><div class="actions"><button class="action soft" type="button" data-jump="setup">Mở cấu hình</button></div>';
-    return `<div class="runs">${[...current.runs].reverse().map(run => `<div class="run-row"><div><strong>Lượt ${run.number} · ${runLabel(run)}</strong><span class="note">${samples[run.dataset] || ""}${run.prompt ? " · " + esc(run.prompt) : ""}</span></div><button type="button" class="action soft" data-lab-run="${run.number}">Mở kết quả</button></div>`).join("")}</div>`;
+    return `<div class="runs">${[...current.runs].reverse().map(run => `<div class="run-row"><div><strong>Lượt ${run.number} · ${runLabel(run)}</strong><span class="note">${samples[run.dataset] || ""}${run.prompt ? " · " + esc(run.prompt) : ""}${run.kind === "training" ? esc(training.sources[run.job?.config?.label_source]) + " · " + esc(run.job?.config?.epochs) + " epoch" : ""}</span></div><button type="button" class="action soft" data-lab-run="${run.number}">Mở kết quả</button></div>`).join("")}</div>`;
   }
   function results(info) {
     if (!currentRun) return '<p>Chưa có kết quả để đối chiếu.</p><div class="actions"><button class="action soft" type="button" data-jump="setup">Mở cấu hình</button></div>';
     const run = currentRun;
+    if (run.kind === "training") return training.results(run);
     if (run.serverId) return cocoResults(run);
     const metrics = info.withRef && run.reference === "sample";
     const comparison = [[.82,.74],[.86,.79]];
@@ -207,12 +262,15 @@
     } else if (button.dataset.view || button.dataset.jump) {
       view = button.dataset.view || button.dataset.jump;
       render();
+      if (current.kind === "training" && view !== "setup") loadTrainingRuns();
       remember();
     } else if (button.dataset.labRun) {
       currentRun = current.runs.find(run => run.number === Number(button.dataset.labRun));
       view = "results";
       render();
       remember();
+    } else if (button.hasAttribute("data-train-run")) {
+      startTraining();
     } else if (button.hasAttribute("data-coco-run")) {
       startCoco();
     } else if (button.hasAttribute("data-simulate")) {
@@ -236,6 +294,11 @@
     }
   });
   root.addEventListener("input", event => {
+    const trainField = event.target.dataset.train;
+    if (trainField) {
+      current.training ||= {};
+      current.training[trainField] = event.target.value;
+    }
     const field = event.target.dataset.field;
     if (field) current[field] = event.target.value;
     if (event.target.hasAttribute("data-score")) current.scores[Number(event.target.dataset.score)] = event.target.value;
@@ -246,7 +309,11 @@
       render();
       root.querySelector('[data-field="reference"]').focus();
     }
-    if (event.target.dataset.field || event.target.hasAttribute("data-score")) remember();
+    if (event.target.dataset.train === "label_source") {
+      render();
+      root.querySelector('[data-train="label_source"]')?.focus();
+    }
+    if (event.target.dataset.train || event.target.dataset.field || event.target.hasAttribute("data-score")) remember();
   });
   function createDraft() {
     const field = by("lab-create-name");
@@ -275,11 +342,13 @@
     // Start from the sample experiments if saved state is unavailable.
   }
   window.datasetLab = root;
+  window.addEventListener("resize", () => training.draw(root, currentRun?.job?.history));
+  loadTrainingRuns();
   fetch("/api/lab/references", {cache: "no-store"})
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       cocoReference = data?.references?.find(reference => reference.id === cocoId) || null;
-      if (cocoReference && view === "setup" && current.kind === "detection") render();
+      if (cocoReference && view === "setup" && ["detection","training"].includes(current.kind)) render();
     })
     .catch(() => {});
 })();

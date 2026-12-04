@@ -41,9 +41,30 @@ def score_image(predictions, annotations):
     return tp, fp, len(pending)
 
 
+def load_detector(model_id, cache, device):
+    from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
+
+    processor = AutoProcessor.from_pretrained(model_id, cache_dir=cache)
+    model = AutoModelForZeroShotObjectDetection.from_pretrained(
+        model_id, cache_dir=cache, use_safetensors=True
+    ).to(device).eval()
+    return processor, model
+
+
+def predict_boxes(processor, model, image, threshold, device, *, grounding):
+    import torch
+
+    text = "motorcycle." if grounding else [["motorcycle"]]
+    inputs = processor(images=image, text=text, return_tensors="pt").to(device)
+    options = {"threshold": threshold, "target_sizes": [(image.height, image.width)]}
+    if grounding:
+        options.update(input_ids=inputs.input_ids, text_threshold=0.25)
+    with torch.inference_mode():
+        detection = processor.post_process_grounded_object_detection(model(**inputs), **options)[0]
+    return zip(detection["scores"].tolist(), detection["boxes"].tolist())
+
 def benchmark(data_dir, thresholds, progress):
     import torch
-    from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cpu" and os.getenv("CV_AGENT_LAB_REQUIRE_CUDA") == "1":
@@ -60,24 +81,14 @@ def benchmark(data_dir, thresholds, progress):
     results = []
     for index, ((name, model_id), threshold) in enumerate(zip(MODELS, thresholds)):
         progress(index * len(images), name, "loading")
-        processor = AutoProcessor.from_pretrained(model_id, cache_dir=cache)
-        model = AutoModelForZeroShotObjectDetection.from_pretrained(
-            model_id, cache_dir=cache, use_safetensors=True
-        ).to(device).eval()
+        processor, model = load_detector(model_id, cache, device)
         started = perf_counter()
         tp = fp = fn = 0
         for position, item in enumerate(images, start=1):
             path = label_file.parents[1] / "val2017" / f"{item['id']:012d}.jpg"
             with Image.open(path) as source:
                 image = source.convert("RGB")
-            text = [["motorcycle"]] if index == 0 else "motorcycle."
-            inputs = processor(images=image, text=text, return_tensors="pt").to(device)
-            options = {"threshold": threshold, "target_sizes": [(image.height, image.width)]}
-            if index == 1:
-                options.update(input_ids=inputs.input_ids, text_threshold=0.25)
-            with torch.inference_mode():
-                detection = processor.post_process_grounded_object_detection(model(**inputs), **options)[0]
-            predictions = zip(detection["scores"].tolist(), detection["boxes"].tolist())
+            predictions = predict_boxes(processor, model, image, threshold, device, grounding=index == 1)
             true, false, missing = score_image(predictions, annotations[item["id"]])
             tp += true
             fp += false
