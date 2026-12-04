@@ -20,6 +20,7 @@ from src.agents.requirement_analyzer import analyze_requirements
 from src.api.phase2 import plan_routes
 from src.api.samples import sample_routes
 from src.api.phase3 import discovery_routes
+from src.storage.lab_reference import coco_reference
 from src.services.source_search import SourceSearchJobs
 from src.models.requirements import DatasetRequirement, SearchMode, TaskType
 from src.services.llm.nvidia_provider import NVIDIAConfigurationError
@@ -173,6 +174,11 @@ def create_app(db_path: Path | None = None) -> FastAPI:
     app.include_router(plan_routes(database, get_requirement))
     app.include_router(sample_routes(database, get_requirement, jobs))
     app.include_router(discovery_routes(database, get_requirement, jobs))
+
+    @app.get("/api/lab/references")
+    def lab_references():
+        reference = coco_reference(ROOT / "data")
+        return {"references": [reference] if reference is not None else []}
 
     ui = ROOT / "frontend"
     if (ui / "index.html").is_file():

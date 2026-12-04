@@ -26,6 +26,8 @@
   let current = experiments[0];
   let view = "setup";
   let currentRun = null;
+  let cocoReference = null;
+  const cocoId = "coco2017-motorcycle";
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const samples = {unlabeled:"Xe máy · 48 ảnh thiếu bbox", raw:"Xe máy · 48 ảnh thô", proposal:"Xe máy · 48 ảnh đã có khung"};
   const selected = (a,b) => a === b ? " selected" : "";
@@ -60,18 +62,28 @@
     by("lab-content").innerHTML = view === "setup" ? setup(info) : view === "runs" ? runs() : results(info);
   }
   function setup(info) {
-    const data = `<label>Tập ảnh đầu vào<select data-field="dataset">${Object.entries(samples).map(([key,name])=>`<option value="${key}"${selected(key,current.dataset)}>${name}</option>`).join("")}</select></label>`;
-    const reference = info.withRef ? `<label>Tập tham chiếu<select data-field="reference"><option value="none"${selected("none",current.reference)}>Chưa có nhãn tham chiếu</option><option value="sample"${selected("sample",current.reference)}>Mẫu đã duyệt · 12 ảnh</option></select></label>` : "";
-    const prompt = current.kind === "detection" ? `<label>Prompt lớp mục tiêu<input data-field="prompt" value="${esc(current.prompt)}" maxlength="100"></label>` : "";
+    const usingCoco = current.kind === "detection" && current.reference === cocoId;
+    const cocoOption = cocoReference || usingCoco
+      ? `<option value="${cocoId}"${selected(cocoId,current.reference)}${cocoReference ? "" : " disabled"}>COCO 2017 val · Xe máy${cocoReference ? "" : " · Chưa tải"}</option>`
+      : "";
+    const data = usingCoco
+      ? `<label>Tập ảnh đầu vào<input value="COCO 2017 val · ${cocoReference ? number.format(cocoReference.images) + " ảnh" : "Chưa tải"}" readonly></label>`
+      : `<label>Tập ảnh đầu vào<select data-field="dataset">${Object.entries(samples).map(([key,name])=>`<option value="${key}"${selected(key,current.dataset)}>${name}</option>`).join("")}</select></label>`;
+    const reference = info.withRef ? `<label>Tập tham chiếu<select data-field="reference"><option value="none"${selected("none",current.reference)}>Chưa có nhãn tham chiếu</option><option value="sample"${selected("sample",current.reference)}>Mẫu mô phỏng · 12 ảnh</option>${current.kind === "detection" ? cocoOption : ""}</select></label>` : "";
+    const prompt = current.kind === "detection" ? `<label>Prompt lớp mục tiêu<input data-field="prompt" value="${usingCoco ? "motorcycle" : esc(current.prompt)}" maxlength="100"${usingCoco ? " readonly" : ""}></label>` : "";
     const models = info.models.map((model,i) => `<section><h3>${model}</h3>${current.kind !== "detection" ? `<p class="note">${current.kind === "reviewing" ? "Ngân sách · 12 ảnh" : "Sàng lọc theo lớp xe máy"}</p>` :
       `<label>Ngưỡng phát hiện<input type="number" min="0" max="1" step="0.01" data-score="${i}" value="${esc(current.scores[i])}"></label>`}</section>`).join("");
-    const note = current.kind === "reviewing" ? "Hai phương án dùng cùng danh sách ảnh đầu vào và cùng ngân sách duyệt." :
+    const note = usingCoco
+      ? cocoReference
+        ? `Nhãn gốc COCO · ${number.format(cocoReference.positive_images)} ảnh có xe máy · ${number.format(cocoReference.negative_images)} ảnh không có xe máy · ${number.format(cocoReference.boxes)} box. Lab chưa kết nối model để chạy trên tập này.`
+        : "Chạy script tải COCO trên máy chủ rồi tải lại Lab."
+      : current.kind === "reviewing" ? "Hai phương án dùng cùng danh sách ảnh đầu vào và cùng ngân sách duyệt." :
       current.reference === "none" ? "Có thể tạo dự đoán trên ảnh chưa gán nhãn. Thêm tập tham chiếu để đo Precision và Recall." :
       current.kind === "detection" ? "Hai model chạy trên cùng tập ảnh. Precision và Recall tính trên 12 ảnh tham chiếu, với IoU ≥ 0,5." :
       "Hai bộ lọc chạy trên cùng tập ảnh. Precision và Recall tính trên 12 ảnh đã xác nhận chủ đề.";
     return `<div class="field-grid">${data}${reference}${prompt}</div><div class="models" aria-label="Các phương án so sánh">${models}</div>
       <p class="note">${note}</p><p id="lab-validation" role="alert" hidden></p>
-      <div class="actions"><button class="action primary cursor-interaction" type="button" data-simulate>Tạo lượt mô phỏng</button></div>`;
+      ${usingCoco ? "" : '<div class="actions"><button class="action primary cursor-interaction" type="button" data-simulate>Tạo lượt mô phỏng</button></div>'}`;
   }
   function runs() {
     if (!current.runs.length) return '<p>Chưa có lượt chạy.</p><div class="actions"><button class="action soft" type="button" data-jump="setup">Mở cấu hình</button></div>';
@@ -166,4 +178,11 @@
     // Start from the sample experiments if saved state is unavailable.
   }
   window.datasetLab = root;
+  fetch("/api/lab/references", {cache: "no-store"})
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      cocoReference = data?.references?.find(reference => reference.id === cocoId) || null;
+      if (cocoReference && view === "setup" && current.kind === "detection") render();
+    })
+    .catch(() => {});
 })();
