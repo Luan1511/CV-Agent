@@ -4,7 +4,8 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 ENV HF_HOME=/app/data/lab/hub
 COPY requirements-web.txt .
 RUN pip install --no-cache-dir -r requirements-web.txt
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+ARG TORCH_TARGET=cpu
+RUN pip install --no-cache-dir --index-url "https://download.pytorch.org/whl/${TORCH_TARGET}" torch==2.7.1 torchvision==0.22.1
 RUN pip install --no-cache-dir "transformers>=4.57,<5" "scipy>=1.11,<2"
 COPY config.py .
 COPY src/ src/

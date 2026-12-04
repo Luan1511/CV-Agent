@@ -1,6 +1,7 @@
 """Run and score a fixed-class, two-model COCO benchmark."""
 
 from collections import defaultdict
+import os
 import json
 from time import perf_counter
 
@@ -45,6 +46,8 @@ def benchmark(data_dir, thresholds, progress):
     from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device == "cpu" and os.getenv("CV_AGENT_LAB_REQUIRE_CUDA") == "1":
+        raise RuntimeError("CUDA was requested but PyTorch cannot access an NVIDIA GPU")
     if device == "cpu":
         torch.set_num_threads(min(4, torch.get_num_threads()))
     label_file = data_dir / COCO_REFERENCE_FILE
@@ -88,4 +91,8 @@ def benchmark(data_dir, thresholds, progress):
             "seconds_per_image": (perf_counter() - started) / len(images),
         })
         del model
-    return {"device": device, "images": len(images), "iou": 0.5, "models": results}
+    return {
+        "device": device,
+        "gpu": torch.cuda.get_device_name(0) if device == "cuda" else None,
+        "images": len(images), "iou": 0.5, "models": results,
+    }

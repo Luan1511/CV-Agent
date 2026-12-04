@@ -1,0 +1,11 @@
+services:
+  web:
+    environment:
+      CV_AGENT_LAB_REQUIRE_CUDA: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

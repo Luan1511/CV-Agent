@@ -60,6 +60,28 @@ Nếu cần truy cập từ Internet, đặt reverse proxy HTTPS có xác thực
 web. Cấu hình phụ thuộc vào tên miền và khả năng mở cổng hoặc tạo tunnel
 trên mạng của server.
 
+## Chạy Lab bằng GPU NVIDIA
+
+Chạy từ thư mục chứa `repo/` và `shared/` sau khi bản cập nhật đã được push.
+Máy chủ cần driver NVIDIA và NVIDIA Container Toolkit cho Docker.
+
+```bash
+nvidia-smi
+git -C repo pull --ff-only origin main
+bash repo/deploy/update.sh --gpu
+```
+
+Lệnh chọn bản PyTorch CUDA theo driver và kiểm tra một phép tính trên GPU
+trước khi thay container. Cấu hình được lưu ngoài repo sau khi deploy thành công
+để timer dùng GPU cho những lần rebuild tiếp theo. Chạy
+`bash repo/deploy/update.sh --cpu` nếu cần chuyển lại CPU.
+
+Nếu Docker chưa thấy GPU, cấu hình
+[NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+trên máy chủ trước khi chạy lại. Dữ liệu COCO và trọng số vẫn dùng chung
+thư mục `shared/data/`.
+
+
 ## Tự cập nhật sau push hoặc merge
 
 ```bash

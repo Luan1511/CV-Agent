@@ -77,7 +77,7 @@
       <td>${percent(model.recall)}</td><td>${model.tp}</td><td>${model.fp}</td><td>${model.fn}</td>
       <td>${number.format(model.seconds_per_image)}</td></tr>`).join("");
     return `<h3>Lượt ${run.number} · Kết quả COCO</h3>
-      <p class="note">${result.images} ảnh · IoU ≥ ${number.format(result.iou)} · ${esc(result.device.toUpperCase())}</p>
+      <p class="note">${result.images} ảnh · IoU ≥ ${number.format(result.iou)} · ${esc(result.device.toUpperCase())}${result.gpu ? " · " + esc(result.gpu) : ""}</p>
       <div style="overflow-x:auto"><table aria-label="Kết quả COCO"><thead><tr>
         <th scope="col">Model</th><th scope="col">Ngưỡng</th><th scope="col">Precision</th>
         <th scope="col">Recall</th><th scope="col">TP</th><th scope="col">FP</th>
