@@ -141,23 +141,28 @@ def sample_routes(database, load_requirement, jobs):
     async def sample(rid: UUID, candidate: Candidate):
         req = load_requirement(rid)["requirement"]
         existing = list_samples(rid)
-        for group in existing:
-            if (group["platform"], group["dataset"]) == (candidate.platform, candidate.dataset_id):
-                return existing
+        previous = next((group for group in existing if
+                         (group["platform"], group["dataset"]) == (candidate.platform, candidate.dataset_id)), None)
+        if previous and previous["images"]:
+            return existing
         job = jobs.read(str(rid))
-        if not job or not any(s["source"] == candidate.platform and any(r["dataset_id"] == candidate.dataset_id for r in s["results"]) for s in job["sources"]):
+        if not previous and (not job or not any(s["source"] == candidate.platform and any(r["dataset_id"] == candidate.dataset_id for r in s["results"]) for s in job["sources"])):
             raise HTTPException(404, "Ứng viên không thuộc lượt tìm của dataset này.")
         try:
             images, info = await asyncio.wait_for(get_sample(candidate.platform, candidate.dataset_id), timeout=65)
         except (httpx.HTTPError, ValueError, KeyError, asyncio.TimeoutError) as exc:
             raise HTTPException(502, "Không lấy được mẫu từ nguồn. Kiểm tra quyền truy cập hoặc thử lại.") from exc
         assessments = await checker.check(images, req["classes"])
-        sid = str(uuid4())
         with closing(sqlite3.connect(database)) as conn, conn:
-            inserted = conn.execute("INSERT OR IGNORE INTO sampled_sources(id,rid,platform,dataset,run,info) VALUES (?,?,?,?,?,?)",
-                                    (sid, str(rid), candidate.platform, candidate.dataset_id, job["id"], info))
-            if inserted.rowcount:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("INSERT OR IGNORE INTO sampled_sources(id,rid,platform,dataset,run,info) VALUES (?,?,?,?,?,?)",
+                         (str(uuid4()), str(rid), candidate.platform, candidate.dataset_id,
+                          previous["run"] if previous else job["id"], info))
+            sid = conn.execute("SELECT id FROM sampled_sources WHERE rid=? AND platform=? AND dataset=?",
+                               (str(rid), candidate.platform, candidate.dataset_id)).fetchone()[0]
+            if not conn.execute("SELECT 1 FROM sample_images WHERE sid=? LIMIT 1", (sid,)).fetchone():
                 store_images(conn, sid, images, assessments)
+                conn.execute("UPDATE sampled_sources SET info=? WHERE id=?", (info, sid))
         return list_samples(rid)
 
     @router.post("/audit")

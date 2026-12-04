@@ -9,7 +9,7 @@ CV-Agent là đồ án Computer Vision hỗ trợ chuẩn bị bộ dữ liệu 
 | Xác nhận yêu cầu | Nhập bài toán, lớp, số ảnh mục tiêu và định dạng dự kiến. Xem và chỉnh từ khóa nhiều ngôn ngữ trước khi lưu. |
 | Lập kế hoạch | Dùng NVIDIA NIM để đề xuất nguồn theo thứ tự ưu tiên và truy vấn cho từng nguồn. Xem lại, tạo lại hoặc lưu kế hoạch. |
 | Tìm nguồn | Tìm dataset ứng viên tự động trên Kaggle và Hugging Face khi có trong kế hoạch. Các nguồn khác có liên kết tra cứu. Web lưu tiến độ và lịch sử tìm. |
-| Lấy mẫu và thu thập | Xem ảnh mẫu và nhãn YOLO nếu có. Web dùng nhãn nguồn khớp lớp hoặc NVIDIA NIM để kiểm tra chủ đề. Duyệt tay ảnh chưa rõ và chỉ đưa ảnh đạt vào dataset. Bộ lọc cũng chạy khi thu thập thêm. |
+| Lấy mẫu và thu thập | Xem ảnh mẫu từ tệp rời hoặc ZIP và đọc nhãn YOLO nếu có. Web dùng nhãn nguồn khớp lớp hoặc NVIDIA NIM để kiểm tra chủ đề. Duyệt tay ảnh chưa rõ và chỉ đưa ảnh đạt vào dataset. Bộ lọc cũng chạy khi thu thập thêm. |
 | Duyệt và kiểm định | Sửa hoặc vẽ bounding box trong trình duyệt. Màn Thí nghiệm so sánh nhãn nguồn với khung đã duyệt theo cùng lớp và IoU ≥ 0,5, rồi báo cáo precision và recall. |
 
 Luồng web hiện tập trung vào dữ liệu cho **object detection**. Báo cáo đo chất lượng bounding box của nguồn trên ảnh đã duyệt. Chia tập train/val/test, xuất dataset thật và huấn luyện mô hình là các bước còn lại trong thiết kế.

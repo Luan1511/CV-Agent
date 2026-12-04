@@ -34,7 +34,7 @@ class AdditionalWebTests(unittest.TestCase):
             self.calls += 1
             if self.case == "retry" and self.calls == 1:
                 raise httpx.ConnectError("test failure")
-            if self.case == "archive" and dataset_id == "qa/source":
+            if self.case == "archive" and dataset_id == "qa/source" and self.calls == 1:
                 return [], "Chưa thấy tệp ảnh trực tiếp. Định dạng tìm thấy: .zip"
             if self.case == "alternate":
                 return [photo("unknown", UNKNOWN)], "Ảnh thiếu nhãn"
@@ -178,6 +178,11 @@ class AdditionalWebTests(unittest.TestCase):
         expect(next_source).to_be_focused()
         next_source.click()
         expect(self.page.get_by_role("button", name="Đưa 1 ảnh vào dataset")).to_be_visible()
+        original = self.page.locator(".sample-group").filter(
+            has=self.page.get_by_role("heading", name="qa/source", exact=True))
+        original.get_by_role("button", name="Lấy lại mẫu").click()
+        expect(original.get_by_text("1/1 ảnh đúng lớp", exact=True)).to_be_visible()
+        expect(self.page.locator(".sample-group")).to_have_count(2)
 
     def retry(self):
         self.find()

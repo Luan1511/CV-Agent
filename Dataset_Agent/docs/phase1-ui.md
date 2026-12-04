@@ -34,11 +34,15 @@ chọn **Tìm nguồn dữ liệu** hoặc **Tiếp tục tìm nguồn** trong h
 Ở màn Tìm nguồn, chọn **Bắt đầu tìm nguồn** để tra cứu tự động trên Kaggle và
 Hugging Face khi các nguồn này có trong kế hoạch. Các nguồn khác hiển thị liên kết
 tra cứu riêng. Kết quả là dataset ứng viên từ metadata. Dùng **Lấy ảnh mẫu** để
-kiểm tra ảnh trực tiếp. Web dùng nhãn YOLO có tên lớp khớp làm bằng chứng ban đầu
+kiểm tra ảnh từ tệp rời hoặc ZIP trên Hugging Face/Kaggle. Web dùng nhãn YOLO có tên lớp khớp làm bằng chứng ban đầu
 và hỏi NVIDIA NIM khi nhãn chưa đủ. Ảnh được đánh dấu đúng lớp, sai lớp hoặc cần duyệt.
 Bạn có thể lọc lại hoặc duyệt tay ảnh chưa rõ. Chỉ ảnh đúng lớp được đưa vào dataset
 và tính vào mục tiêu. Ảnh cũ đã xác nhận nhãn vẫn được giữ, còn ảnh chưa duyệt có thể
 lọc lại ở màn Tìm nguồn.
+
+ZIP lớn cần hỗ trợ HTTP Range để web đọc phần chứa ảnh và nhãn. ZIP chỉ chứa
+trọng số mô hình sẽ hiển thị thông báo không có ảnh. Với nguồn từng lưu mẫu rỗng,
+chọn **Lấy lại mẫu** để thử mà vẫn giữ quyết định cũ.
 
 Tiến độ đếm truy vấn đã xử lý. Kết quả và lỗi từng nguồn được lưu trong SQLite.
 Tải lại trang hoặc quay về Tổng quan để xem tiếp. Với kết quả rỗng hay lỗi kết nối,

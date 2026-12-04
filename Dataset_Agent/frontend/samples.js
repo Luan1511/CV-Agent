@@ -78,7 +78,7 @@
       `data-platform="${esc(r.platform)}" data-dataset="${esc(r.dataset_id)}"`);
   }
   function canCollect(group) {
-    return group.status === "accepted" && !group.info.startsWith("Đã lấy hết ảnh trực tiếp");
+    return group.status === "accepted" && !group.info.startsWith("Đã lấy hết ảnh");
   }
   function collectionProgress() {
     return `<p role="status">Đang thu thập · ${counts().all}/${dataset.target} ảnh</p>
@@ -185,6 +185,8 @@
         ${pending ? button("recheck",busy===`recheck-${g.id}`?"Đang lọc lại…":"Lọc lại ảnh cần duyệt",`data-id="${g.id}"`) : ""}
         ${canCollect(g) && remaining ? collectButton(g) : ""}
         ${admittedImages(g).length ? '<a class="button primary" href="#review">Duyệt ảnh đã chọn</a>' : ""}
+        ${!g.images.length ? button("take",busy===g.dataset?"Đang tải và lọc ảnh mẫu…":"Lấy lại mẫu",
+          `data-platform="${esc(g.platform)}" data-dataset="${esc(g.dataset)}"`) : ""}
         ${!matched ? '<button class="button secondary" data-back-guide>Thử nguồn khác</button>' : ""}
         ${g.status !== "rejected" ? button("reject","Loại nguồn",`data-id="${g.id}"`) : ""}</div></section>`;
   }
