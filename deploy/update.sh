@@ -69,9 +69,11 @@ if [[ $(git -C "$repo" branch --show-current) != main ]] ||
 fi
 
 git -C "$repo" fetch origin main
-target=$(git -C "$repo" rev-parse FETCH_HEAD)
-git -C "$repo" merge-base --is-ancestor HEAD "$target"
-git -C "$repo" merge --ff-only "$target"
+remote=$(git -C "$repo" rev-parse FETCH_HEAD)
+if ! git -C "$repo" merge-base --is-ancestor "$remote" HEAD; then
+    git -C "$repo" merge --ff-only "$remote"
+fi
+target=$(git -C "$repo" rev-parse HEAD)
 
 base_compose=(docker compose --project-name cv-agent --project-directory "$root" -f "$repo/deploy/compose.yml")
 if [[ -f "$shared/deploy.env" ]]; then
