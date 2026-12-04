@@ -192,7 +192,11 @@ function render() {
   document.querySelector("#data-mode").textContent = isDemo() ? "Dữ liệu minh họa" : "Yêu cầu đã lưu";
   document.querySelectorAll("[data-nav]").forEach(a=>a.dataset.nav===page?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   document.querySelector("#workspace-mode").textContent = isDemo() ? "Không gian làm việc demo" : "Dataset của bạn";
-  ui.innerHTML = ({overview,review,experiments,sources})[page]();
+  if (page === "lab") {
+    if (ui.firstElementChild !== window.datasetLab) ui.replaceChildren(window.datasetLab);
+  } else {
+    ui.innerHTML = ({overview,review,experiments,sources})[page]();
+  }
   const switcher = document.querySelector("#dataset-switch");
   if (switcher.querySelector(`option[value="${CSS.escape(dataset.id)}"]`)) switcher.value=dataset.id;
   window.samples?.sync(dataset.id);
@@ -201,7 +205,7 @@ function render() {
 
 function navigate() {
   const route = location.hash.slice(1);
-  page = ["overview","review","experiments","sources"].includes(route)?route:"overview";
+  page = ["overview","review","experiments","sources","lab"].includes(route)?route:"overview";
   render();
   window.scrollTo(0,0);
 }

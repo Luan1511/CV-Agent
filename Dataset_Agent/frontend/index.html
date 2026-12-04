@@ -8,6 +8,8 @@
   <title>Dataset Agent</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./phase1.css">
+  <link rel="stylesheet" href="./lab.css">
+  <script src="./lab.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./phase1.js" defer></script>
   <script src="./phase2.js" defer></script>
@@ -37,7 +39,8 @@
         <a href="#overview" data-nav="overview"><svg><use href="#i-home"/></svg>Tổng quan</a>
         <a href="#sources" data-nav="sources"><svg><use href="#i-review"/></svg>Tìm nguồn</a>
         <a href="#review" data-nav="review"><svg><use href="#i-review"/></svg>Duyệt nhãn</a>
-        <a href="#experiments" data-nav="experiments"><svg><use href="#i-lab"/></svg>Thí nghiệm</a>
+        <a href="#lab" data-nav="lab"><svg><use href="#i-lab"/></svg>Lab</a>
+        <a href="#experiments" data-nav="experiments"><svg><use href="#i-lab"/></svg>Thí nghiệm gán nhãn</a>
       </nav>
       <div class="sidebar-foot"><span></span> <span id="workspace-mode">Không gian làm việc demo</span></div>
     </aside>
@@ -51,5 +54,59 @@
   </dialog>
   <dialog id="plan-dialog" aria-labelledby="plan-title"><div id="plan-content"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
+  <template id="lab-template">
+<div id="cv-lab-design">
+  <div class="lab-main">
+    <header class="lab-header">
+      <div>
+        <h1>Lab</h1>
+        <p>Thiết lập và đối chiếu các thí nghiệm trên tập ảnh minh họa.</p>
+      </div>
+      <button class="action soft" id="lab-new" type="button">Thí nghiệm mới</button>
+    </header>
+
+    <div class="lab-layout">
+      <section class="lab-list" aria-label="Danh sách thí nghiệm">
+        <h2>Thí nghiệm</h2>
+        <div id="lab-catalog"></div>
+      </section>
+      <section class="experiment" aria-labelledby="lab-title">
+        <div class="experiment-heading">
+          <div>
+            <h2 id="lab-title"></h2>
+            <p id="lab-description"></p>
+          </div>
+          <span class="status-pill" id="lab-state"></span>
+        </div>
+        <div class="view-switch" aria-label="Màn hình thí nghiệm">
+          <button type="button" data-view="setup" aria-pressed="true" aria-controls="lab-content">Cấu hình</button>
+          <button type="button" data-view="runs" aria-pressed="false" aria-controls="lab-content">Lượt chạy</button>
+          <button type="button" data-view="results" aria-pressed="false" aria-controls="lab-content">Kết quả</button>
+        </div>
+        <div id="lab-content"></div>
+        <p class="sr-lab" id="lab-announcement" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="lab-create" aria-labelledby="lab-create-title">
+    <div id="lab-create-form">
+      <h2 id="lab-create-title">Thí nghiệm mới</h2>
+      <label for="lab-create-name">Tên thí nghiệm</label>
+      <input id="lab-create-name" maxlength="60" placeholder="Ví dụ: OWLv2 trên ảnh xe máy ban đêm" required>
+      <label for="lab-create-kind">Mẫu cấu hình</label>
+      <select id="lab-create-kind">
+        <option value="detection">So sánh model sinh bbox</option>
+        <option value="filtering">So sánh bộ lọc ảnh</option>
+        <option value="reviewing">So sánh cách chọn ảnh để duyệt</option>
+      </select>
+      <div class="actions">
+        <button type="button" class="action soft" id="lab-cancel">Hủy</button>
+        <button type="button" class="action primary" id="lab-save-draft">Tạo bản nháp</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+  </template>
 </body>
 </html>
