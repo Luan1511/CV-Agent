@@ -5,7 +5,7 @@ ENV HF_HOME=/app/data/lab/hub
 COPY requirements-web.txt .
 RUN pip install --no-cache-dir -r requirements-web.txt
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
-RUN pip install --no-cache-dir "transformers>=4.57,<5"
+RUN pip install --no-cache-dir "transformers>=4.57,<5" "scipy>=1.11,<2"
 COPY config.py .
 COPY src/ src/
 COPY frontend/ frontend/
@@ -13,5 +13,6 @@ COPY frontend/ frontend/
 RUN chmod a+r config.py && chmod -R a+rX src frontend
 USER 65534:65534
 RUN python -c "from pathlib import Path; from src.api.phase1 import app; app.openapi(); Path('frontend/index.html').read_bytes()"
+RUN python -c "from PIL import Image; from transformers import Owlv2ImageProcessor; Owlv2ImageProcessor(size=dict(height=32, width=32))(Image.new('RGB', (16, 24)), return_tensors='pt')"
 EXPOSE 8766
 CMD ["python", "-m", "uvicorn", "src.api.phase1:app", "--host", "0.0.0.0", "--port", "8766"]

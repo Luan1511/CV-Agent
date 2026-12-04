@@ -70,7 +70,7 @@ def lab_routes(data_dir: Path, database: Path):
         reference = coco_reference(data_dir)
         if not reference:
             raise HTTPException(409, "Chưa tải đủ ảnh và nhãn COCO trên máy chủ.")
-        if any(find_spec(package) is None for package in ("torch", "transformers", "torchvision")):
+        if any(find_spec(package) is None for package in ("torch", "transformers", "torchvision", "scipy")):
             raise HTTPException(503, "Máy chủ chưa cài thư viện chạy model Lab.")
         thresholds = [request.owlv2, request.grounding_dino]
         run = {"id": str(uuid4()), "status": "running", "stage": "queued", "model": None,
