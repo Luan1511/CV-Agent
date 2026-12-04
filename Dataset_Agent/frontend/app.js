@@ -321,7 +321,9 @@ ui.addEventListener("pointerdown",event=>{
   button.addEventListener("pointercancel",stop);
 });
 
+let projectSelection = 0;
 window.addEventListener("phase1-confirmed", event => {
+  ++projectSelection;
   const record = event.detail;
   const req = record.requirement;
   dataset = {id:record.id, name:record.name, task:window.phase1TaskName(req.task_type),
@@ -364,14 +366,17 @@ async function loadProjectList() {
   } catch { toast("Chưa tải được danh sách dataset."); }
 }
 document.querySelector("#dataset-switch").addEventListener("change", async event => {
+  const selection = ++projectSelection;
   const id=event.target.value;
   if(id==="traffic") {dataset=demo;persist();location.hash="overview";render();return;}
   try {
     const response=await fetch("/api/phase1/requirements/"+encodeURIComponent(id));
     if(!response.ok) throw Error();
     const record=await response.json();
-    window.dispatchEvent(new CustomEvent("phase1-confirmed",{detail:record}));
-  } catch { toast("Không mở được dataset."); render(); }
+    if (selection === projectSelection) window.dispatchEvent(new CustomEvent("phase1-confirmed",{detail:record}));
+  } catch {
+    if (selection === projectSelection) { toast("Không mở được dataset."); render(); }
+  }
 });
 window.addEventListener("phase1-confirmed",loadProjectList);
 loadProjectList();

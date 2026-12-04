@@ -15,12 +15,20 @@ def iou(a, b):
     return inter/union if union > 0 else 0
 
 
-def evaluate(rid, groups):
-    images = [{"image_id":i["id"], "file":i["file"], "platform":g["platform"], "dataset":g["dataset"],
+def audit_inputs(groups):
+    return [{"image_id":i["id"], "file":i["file"], "platform":g["platform"], "dataset":g["dataset"],
                "search_run":g["run"], "source_boxes":i["boxes"],
                "target_source_boxes":i.get("target_boxes", i["boxes"]), "reference_boxes":i["edited"]["boxes"]}
               for g in groups if g["status"] == "accepted" for i in g["images"]
               if i.get("included", True) and i["review"] == "verified" and i["edited"] and i["edited"].get("boxes")]
+
+
+def audit_version(images):
+    return hashlib.sha256(json.dumps(images, sort_keys=True).encode()).hexdigest()
+
+
+def evaluate(rid, groups):
+    images = audit_inputs(groups)
     if not images:
         return None
     pairs = predictions = references = 0
@@ -36,7 +44,7 @@ def evaluate(rid, groups):
                 used_a.add(a)
                 used_b.add(b)
         pairs += len(used_a)
-    version = hashlib.sha256(json.dumps(images,sort_keys=True).encode()).hexdigest()
+    version = audit_version(images)
     return {"requirement_id":rid, "version":version, "created_at":datetime.now(timezone.utc).isoformat(),
             "method":"one_to_one_same_class_iou_0.5", "images":images, "matched":pairs,
             "source_count":predictions,"reference_count":references,

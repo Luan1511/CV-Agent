@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 import httpx
 
 from src.tools.source_sample import get_sample
-from src.api.annotation_audit import evaluate
+from src.api.annotation_audit import audit_inputs, audit_version, evaluate
 from src.services.image_relevance import Relevance, RelevanceChecker, pending_relevance, target_boxes
 
 
@@ -170,7 +170,7 @@ def sample_routes(database, load_requirement, jobs):
             conn.execute("CREATE TABLE IF NOT EXISTS annotation_audits (rid TEXT,version TEXT,payload TEXT,PRIMARY KEY(rid,version))")
             conn.execute("INSERT OR IGNORE INTO annotation_audits VALUES (?,?,?)", (str(rid),result["version"],json.dumps(result)))
             row = conn.execute("SELECT payload FROM annotation_audits WHERE rid=? AND version=?", (str(rid),result["version"])).fetchone()
-        return json.loads(row[0])
+        return {**json.loads(row[0]), "is_current": True}
 
     @router.get("/audit")
     def last_audit(rid: UUID):
@@ -179,7 +179,11 @@ def sample_routes(database, load_requirement, jobs):
             if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='annotation_audits'").fetchone():
                 return None
             row = conn.execute("SELECT payload FROM annotation_audits WHERE rid=? ORDER BY rowid DESC LIMIT 1", (str(rid),)).fetchone()
-        return json.loads(row[0]) if row else None
+        if row is None:
+            return None
+        result = json.loads(row[0])
+        current_version = audit_version(audit_inputs(list_samples(rid)))
+        return {**result, "is_current": result["version"] == current_version}
 
     @router.put("/{sid}")
     def decide(rid: UUID, sid: UUID, decision: Decision):
@@ -310,6 +314,13 @@ def sample_routes(database, load_requirement, jobs):
                 not inspection.boxes or any(b.label not in req["classes"] for b in inspection.boxes)
             ):
                 raise HTTPException(422, "Chọn lớp mục tiêu và kiểm tra ít nhất một bbox.")
+            if req["task_type"] == "object_detection":
+                tolerance = 1e-6
+                if any(not (
+                    b.w / 2 - tolerance <= b.x <= 1 - b.w / 2 + tolerance
+                    and b.h / 2 - tolerance <= b.y <= 1 - b.h / 2 + tolerance
+                ) for b in inspection.boxes):
+                    raise HTTPException(422, "Khung phải nằm trong ảnh. Hãy chỉnh tâm hoặc kích thước.")
             if req["task_type"] == "classification" and inspection.class_label not in req["classes"]:
                 raise HTTPException(422, "Chọn lớp trước khi xác nhận.")
             if req["task_type"] not in {"object_detection", "classification"}:

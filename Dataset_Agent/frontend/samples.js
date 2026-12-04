@@ -23,7 +23,13 @@
       const data = await response.json().catch(() => null);
       if (!response.ok) throw Error(typeof data?.detail === "string" ? data.detail : "Máy chủ chưa xử lý được thao tác.");
       if (!Array.isArray(data)) throw Error("Máy chủ trả dữ liệu ảnh không hợp lệ.");
-      if (version === generation) groups = data;
+      if (version === generation) {
+        groups = data;
+        if (method === "PUT" && auditResult) {
+          auditResult = {...auditResult, is_current:false};
+          await loadAudit(owner);
+        }
+      }
     } catch (exc) {
       if (version === generation) {
         error = exc.message;
@@ -33,13 +39,26 @@
       if (version === generation) {busy = ""; loaded = true; render();}
     }
   }
+  async function loadAudit(id) {
+    try {
+      const response = await fetch(base()+"/audit");
+      if (!response.ok) return;
+      const report = await response.json();
+      if (owner === id) {
+        auditResult = report;
+        if (page === "experiments") render();
+        return report;
+      }
+    } catch {}
+  }
+
   function sync(id) {
     if (owner === id) return;
     ++generation; owner = id; groups = []; busy = ""; error = ""; loaded = false;
     auditResult = null; retryRequest = null; collection = null; collectionNote = "";
     if (id !== "traffic") {
       call("GET","",null,"load");
-      fetch(base()+"/audit").then(r=>r.ok?r.json():null).then(r=>{if(owner===id && r && !auditResult){auditResult=r;if(page==="experiments")render();}}).catch(()=>{});
+      loadAudit(id);
     }
   }
   function preview(i, forReview = false) {
@@ -204,6 +223,7 @@
       `<section class="panel source-panel"><h2>${esc(g.dataset)}</h2><div class="sample-grid">${admittedImages(g).map(i =>
       `<article data-review-image id="review-${i.id}" tabindex="-1">${preview(i,true)}${annotationEditor(i)}<strong>${status[i.review]}</strong>
       <label>Ghi chú<input data-note="${i.id}" value="${esc(i.note)}" maxlength="500"></label>
+      <p class="phase-error" data-annotation-error role="alert" hidden></p>
       <div class="workflow-actions">${Object.entries(status).filter(([key])=>key!=="pending" && (key!=="verified" || ["classification","object_detection"].includes(dataset.requirement.requirement.task_type))).map(([key,name])=>
       button("inspect",name,`data-id="${i.id}" data-status="${key}"`)).join("")}</div></article>`).join("")}</div></section>`).join("") :
       `<section class="panel source-panel"><h2>${loaded?"Chưa có ảnh được chọn":"Đang tải ảnh"}</h2><p>${dataset.plan?"Chọn nguồn, xem mẫu rồi đưa ảnh phù hợp vào hàng duyệt.":"Hãy lập kế hoạch thu thập cho yêu cầu đã lưu trước khi tìm ảnh."}</p>${startCollection()}</section>`}`;
@@ -271,6 +291,21 @@
         const details=b.closest("article").querySelector("details"); if(details) details.open=true;
         toast("Chọn lớp mục tiêu cho từng khung trước khi xác nhận."); return;
       }
+      if (status === "verified" && dataset.requirement.requirement.task_type === "object_detection") {
+        const tolerance = 1e-6;
+        const bad = annotation.boxes.some(({x,y,w,h}) => !(
+          w > 0 && h > 0 && w <= 1 && h <= 1
+          && x >= w/2-tolerance && x <= 1-w/2+tolerance
+          && y >= h/2-tolerance && y <= 1-h/2+tolerance
+        ));
+        const alert = b.closest("article").querySelector("[data-annotation-error]");
+        if (bad) {
+          alert.textContent = "Khung phải nằm trong ảnh. Hãy chỉnh tâm hoặc kích thước.";
+          alert.hidden = false;
+          return;
+        }
+        alert.hidden = true;
+      }
       await call("PUT","/images/"+id,{status,note,...annotation},id);
     } else {
       const reason = action === "reject" ? prompt("Lý do loại nguồn (có thể bỏ trống)", "") : "";
@@ -292,13 +327,24 @@
       ${ready?'<button class="button primary" data-run-audit>Đánh giá bbox đã duyệt</button>':
       '<p>Cần ít nhất một ảnh đã kiểm tra lớp và bbox.</p>'}
       ${counts().all?'<a class="back-link" href="#review">Kiểm tra ảnh và nhãn</a>':startCollection()}
-      ${r?`<div><h3>Lần đánh giá đã lưu · ${esc(new Date(r.created_at).toLocaleString("vi-VN"))}</h3>
+      ${r?.is_current === false ? '<p class="phase-error">Báo cáo cũ. Dữ liệu đã thay đổi, hãy đánh giá lại các ảnh còn được duyệt.</p>' : r?`<div><h3>Lần đánh giá đã lưu · ${esc(new Date(r.created_at).toLocaleString("vi-VN"))}</h3>
       <p>${r.images.length} ảnh · ${r.source_count} bbox nguồn · ${r.reference_count} bbox tham chiếu · ${r.matched} khớp</p>
       <p>Precision ${pct(r.precision)} · Recall ${pct(r.recall)}</p><button class="button secondary" data-audit-export>Xuất kết quả và dữ liệu đối chiếu</button></div>`:""}
       ${counts().all?'<button class="button secondary" data-action="inspection-report">Xuất báo cáo kiểm định ảnh</button>':""}</section>`;
   }
   document.addEventListener("click",async e=>{
-    if(e.target.closest("[data-audit-export]") && auditResult) download("doi-chieu-bbox.json",JSON.stringify(auditResult,null,2),"application/json");
+    const exportButton = e.target.closest("[data-audit-export]");
+    if (exportButton) {
+      const id = owner;
+      exportButton.disabled = true;
+      const report = await loadAudit(id);
+      if (owner === id && page === "experiments") {
+        if (report?.is_current) download("doi-chieu-bbox.json",JSON.stringify(report,null,2),"application/json");
+        else if (!report) toast("Chưa kiểm tra được phiên bản báo cáo. Hãy thử lại.");
+      }
+      exportButton.disabled = false;
+      return;
+    }
     const b=e.target.closest("[data-run-audit]");
     if(!b)return;
     const id=owner; b.disabled=true;
