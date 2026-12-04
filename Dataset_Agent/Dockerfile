@@ -3,6 +3,8 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 COPY requirements-web.txt .
 RUN pip install --no-cache-dir -r requirements-web.txt
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1 torchvision==0.22.1
+RUN pip install --no-cache-dir "transformers>=4.57,<5"
 COPY config.py .
 COPY src/ src/
 COPY frontend/ frontend/

@@ -13,7 +13,7 @@ from zipfile import BadZipFile, ZipFile
 from src.storage.lab_reference import COCO_REFERENCE_FILE
 
 
-COCO_HOST = "https://storage.googleapis.com/images.cocodataset.org"
+COCO_HOST = "https://s3.amazonaws.com/images.cocodataset.org"
 ARCHIVE = "annotations_trainval2017.zip"
 ANNOTATIONS = "annotations/instances_val2017.json"
 NEGATIVE_CLASSES = {"bicycle", "car", "bus", "truck"}

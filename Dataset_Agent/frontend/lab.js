@@ -51,15 +51,109 @@
     currentRun = current.runs.find(run => run.number === state.run) || null;
     render();
   }
+  let starting = false;
+  let pollTimer;
+  const percent = value => number.format(value * 100) + "%";
+
+  function runLabel(run) {
+    return run.serverId ? "COCO 2017 val" : "Mô phỏng";
+  }
+
+  function cocoResults(run) {
+    const job = run.job;
+    if (!job || job.status === "running") {
+      const stage = {queued:"Đang xếp lượt", loading:"Đang tải model", evaluating:"Đang xử lý ảnh"}[job?.stage];
+      return `<h3>Lượt ${run.number} · COCO 2017 val</h3>
+        <p role="status">${stage || "Đang đọc tiến độ"}${job?.model ? " · " + esc(job.model) : ""} · ${job?.completed ?? 0}/${job?.total ?? "?"} lượt xử lý ảnh</p>
+        ${job?.total ? `<progress aria-label="Tiến độ xử lý" value="${job.completed}" max="${job.total}"></progress>` : ""}`;
+    }
+    if (job.status !== "completed") {
+      return `<p role="alert">${esc(job.error || "Máy chủ đã khởi động lại khi thí nghiệm đang chạy.")}</p>
+        <div class="actions"><button type="button" class="action soft" data-jump="setup">Về cấu hình</button></div>`;
+    }
+    const result = job.results;
+    const rows = result.models.map(model => `<tr><th scope="row">${esc(model.model)}</th>
+      <td>${number.format(model.threshold)}</td><td>${percent(model.precision)}</td>
+      <td>${percent(model.recall)}</td><td>${model.tp}</td><td>${model.fp}</td><td>${model.fn}</td>
+      <td>${number.format(model.seconds_per_image)}</td></tr>`).join("");
+    return `<h3>Lượt ${run.number} · Kết quả COCO</h3>
+      <p class="note">${result.images} ảnh · IoU ≥ ${number.format(result.iou)} · ${esc(result.device.toUpperCase())}</p>
+      <div style="overflow-x:auto"><table aria-label="Kết quả COCO"><thead><tr>
+        <th scope="col">Model</th><th scope="col">Ngưỡng</th><th scope="col">Precision</th>
+        <th scope="col">Recall</th><th scope="col">TP</th><th scope="col">FP</th>
+        <th scope="col">FN</th><th scope="col">Giây/ảnh</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    if (view !== "results" || !currentRun?.serverId || (currentRun.job && currentRun.job.status !== "running")) return;
+    const run = currentRun;
+    pollTimer = setTimeout(async () => {
+      try {
+        const response = await fetch("/api/lab/runs/" + encodeURIComponent(run.serverId), {cache:"no-store"});
+        if (response.ok) run.job = await response.json();
+        if (response.status === 404) run.job = {status:"failed", error:"Không tìm thấy lượt chạy trên máy chủ."};
+      } catch {
+        // Keep polling when the connection temporarily drops.
+      }
+      if (view === "results" && currentRun === run) {
+        by("lab-content").innerHTML = cocoResults(run);
+        schedulePoll();
+      }
+    }, 1800);
+  }
+
+  async function startCoco() {
+    if (starting || current.reference !== cocoId || !cocoReference) return;
+    const alert = by("lab-validation");
+    if (current.scores.some(value => value === "" || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 1)) {
+      alert.textContent = "Chọn ngưỡng phát hiện từ 0 đến 1.";
+      alert.hidden = false;
+      return;
+    }
+    const experiment = current;
+    const button = root.querySelector("[data-coco-run]");
+    starting = true;
+    button.disabled = true;
+    try {
+      const response = await fetch("/api/lab/runs", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({owlv2:Number(experiment.scores[0]), grounding_dino:Number(experiment.scores[1])})
+      });
+      const job = await response.json();
+      if (!response.ok) throw new Error(typeof job.detail === "string" ? job.detail : "Không thể chạy thí nghiệm.");
+      const run = {number:experiment.runs.length + 1, serverId:job.id, job};
+      experiment.runs.push(run);
+      if (current === experiment) {
+        currentRun = run;
+        view = "results";
+      }
+      remember();
+      render();
+    } catch (error) {
+      if (current === experiment && view === "setup") {
+        const message = by("lab-validation");
+        message.textContent = error.message;
+        message.hidden = false;
+      }
+    } finally {
+      starting = false;
+      const activeButton = root.querySelector("[data-coco-run]");
+      if (activeButton) activeButton.disabled = false;
+    }
+  }
+
+
   function render() {
     const info = shape[current.kind];
     by("lab-title").textContent = current.title;
-    by("lab-description").textContent = info.desc;
-    by("lab-state").textContent = current.runs.length ? "Có lượt mô phỏng" : "Bản nháp";
+    by("lab-description").textContent = current.reference === cocoId ? "COCO 2017 val · OWLv2 và Grounding DINO" : info.desc;
+    by("lab-state").textContent = current.runs.length ? "Có lượt chạy" : "Bản nháp";
     by("lab-state").classList.toggle("demo", Boolean(current.runs.length));
     root.querySelectorAll("[data-view]").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.view === view));
-    by("lab-catalog").innerHTML = experiments.map(exp => `<button type="button" class="catalog-item cursor-interaction" data-experiment="${esc(exp.id)}" aria-pressed="${exp===current}"><strong>${esc(exp.title)}</strong><span>${exp.runs.length ? exp.runs.length + " lượt mô phỏng" : "Bản nháp"}</span></button>`).join("");
+    by("lab-catalog").innerHTML = experiments.map(exp => `<button type="button" class="catalog-item cursor-interaction" data-experiment="${esc(exp.id)}" aria-pressed="${exp===current}"><strong>${esc(exp.title)}</strong><span>${exp.runs.length ? exp.runs.length + " lượt chạy" : "Bản nháp"}</span></button>`).join("");
     by("lab-content").innerHTML = view === "setup" ? setup(info) : view === "runs" ? runs() : results(info);
+    schedulePoll();
   }
   function setup(info) {
     const usingCoco = current.kind === "detection" && current.reference === cocoId;
@@ -75,7 +169,7 @@
       `<label>Ngưỡng phát hiện<input type="number" min="0" max="1" step="0.01" data-score="${i}" value="${esc(current.scores[i])}"></label>`}</section>`).join("");
     const note = usingCoco
       ? cocoReference
-        ? `Nhãn gốc COCO · ${number.format(cocoReference.positive_images)} ảnh có xe máy · ${number.format(cocoReference.negative_images)} ảnh không có xe máy · ${number.format(cocoReference.boxes)} box. Lab chưa kết nối model để chạy trên tập này.`
+        ? `Nhãn gốc COCO · ${number.format(cocoReference.positive_images)} ảnh có xe máy · ${number.format(cocoReference.negative_images)} ảnh không có xe máy · ${number.format(cocoReference.boxes)} box. Lần đầu có thể cần tải trọng số model.`
         : "Chạy script tải COCO trên máy chủ rồi tải lại Lab."
       : current.kind === "reviewing" ? "Hai phương án dùng cùng danh sách ảnh đầu vào và cùng ngân sách duyệt." :
       current.reference === "none" ? "Có thể tạo dự đoán trên ảnh chưa gán nhãn. Thêm tập tham chiếu để đo Precision và Recall." :
@@ -83,15 +177,16 @@
       "Hai bộ lọc chạy trên cùng tập ảnh. Precision và Recall tính trên 12 ảnh đã xác nhận chủ đề.";
     return `<div class="field-grid">${data}${reference}${prompt}</div><div class="models" aria-label="Các phương án so sánh">${models}</div>
       <p class="note">${note}</p><p id="lab-validation" role="alert" hidden></p>
-      ${usingCoco ? "" : '<div class="actions"><button class="action primary cursor-interaction" type="button" data-simulate>Tạo lượt mô phỏng</button></div>'}`;
+      ${usingCoco ? (cocoReference ? `<div class="actions"><button class="action primary" type="button" data-coco-run${starting ? " disabled" : ""}>Chạy thí nghiệm</button></div>` : "") : '<div class="actions"><button class="action primary cursor-interaction" type="button" data-simulate>Tạo lượt mô phỏng</button></div>'}`;
   }
   function runs() {
     if (!current.runs.length) return '<p>Chưa có lượt chạy.</p><div class="actions"><button class="action soft" type="button" data-jump="setup">Mở cấu hình</button></div>';
-    return `<div class="runs">${[...current.runs].reverse().map(run => `<div class="run-row"><div><strong>Lượt ${run.number} · Mô phỏng</strong><span class="note">${samples[run.dataset]}${run.prompt ? " · " + esc(run.prompt) : ""}</span></div><button type="button" class="action soft" data-lab-run="${run.number}">Mở kết quả</button></div>`).join("")}</div>`;
+    return `<div class="runs">${[...current.runs].reverse().map(run => `<div class="run-row"><div><strong>Lượt ${run.number} · ${runLabel(run)}</strong><span class="note">${samples[run.dataset] || ""}${run.prompt ? " · " + esc(run.prompt) : ""}</span></div><button type="button" class="action soft" data-lab-run="${run.number}">Mở kết quả</button></div>`).join("")}</div>`;
   }
   function results(info) {
     if (!currentRun) return '<p>Chưa có kết quả để đối chiếu.</p><div class="actions"><button class="action soft" type="button" data-jump="setup">Mở cấu hình</button></div>';
     const run = currentRun;
+    if (run.serverId) return cocoResults(run);
     const metrics = info.withRef && run.reference === "sample";
     const comparison = [[.82,.74],[.86,.79]];
     const rows = info.models.map((model,i)=>`<tr><th scope="row">${model}</th><td>${info.counts[i]}</td>${info.time[i] === null ? "" : `<td>${number.format(info.time[i])}</td>`}${metrics ? `<td>${number.format(comparison[i][0]*100)}%</td><td>${number.format(comparison[i][1]*100)}%</td>` : ""}</tr>`).join("");
@@ -118,6 +213,8 @@
       view = "results";
       render();
       remember();
+    } else if (button.hasAttribute("data-coco-run")) {
+      startCoco();
     } else if (button.hasAttribute("data-simulate")) {
       const alert = by("lab-validation");
       if (current.kind === "detection" && (!current.prompt.trim() || current.scores.some(v => v === "" || Number(v)<0 || Number(v)>1))) {
