@@ -50,7 +50,7 @@
       </section>` : "";
     const chart = history.length ? `<section class="train-chart">
       <h3>Loss theo epoch</h3>
-      <p class="train-legend"><span>Train loss</span><span>Validation loss</span></p>
+      <p class="train-legend"><span data-loss-series="train_loss">Train loss</span><span data-loss-series="val_loss">Validation loss</span></p>
       <canvas data-loss-chart role="img" aria-label="Biểu đồ train loss và validation loss theo epoch"></canvas>
       <details data-epoch-detail><summary>Số liệu từng epoch</summary>
       <table aria-label="Chỉ số từng epoch"><thead><tr><th>Epoch</th><th>Train loss</th><th>Val loss</th><th>Val AP50–95</th><th>Val AP50</th></tr></thead>
@@ -72,9 +72,9 @@
     canvas.height = Math.round(height * ratio);
     const ctx = canvas.getContext("2d");
     ctx.scale(ratio, ratio);
-    const style = getComputedStyle(root);
-    const grid = style.getPropertyValue("--lab-line");
-    const ink = style.getPropertyValue("--lab-muted");
+    const chartStyle = getComputedStyle(canvas);
+    const grid = chartStyle.borderTopColor;
+    const ink = chartStyle.color;
     const left = 48;
     const right = width - 16;
     const bottom = height - 28;
@@ -102,8 +102,11 @@
       if (index % frequency === 0) ctx.fillText(String(row.epoch), x(index), bottom + 10);
     });
     ctx.fillText("Epoch", (left + right) / 2, height - 5);
-    const series = [["train_loss", style.getPropertyValue("--lab-rust")], ["val_loss", style.getPropertyValue("--lab-green")]];
-    for (const [key, color] of series) {
+    const series = [["train_loss", []], ["val_loss", [5, 4]]];
+    for (const [key, dash] of series) {
+      const label = root.querySelector(`[data-loss-series="${key}"]`);
+      const color = getComputedStyle(label).color;
+      ctx.setLineDash(dash);
       ctx.strokeStyle = ctx.fillStyle = color;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -112,6 +115,7 @@
         else ctx.moveTo(x(index), y(row[key]));
       });
       ctx.stroke();
+      ctx.setLineDash([]);
       history.forEach((row, index) => {
         ctx.beginPath();
         ctx.arc(x(index), y(row[key]), 2.7, 0, 2 * Math.PI);
