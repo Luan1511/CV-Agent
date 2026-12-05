@@ -6,16 +6,22 @@ Từ một yêu cầu bằng lời ("dataset phát hiện xe máy, 100 ảnh"), 
 thu thập, lọc, gán nhãn và xuất một dataset có phiên bản. Người dùng chỉ phải quyết định khi
 agent không tự quyết được, và chỉ duyệt những ảnh mà hai bộ phát hiện không đồng ý với nhau.
 
-## Câu hỏi nghiên cứu
+## Câu hỏi nghiên cứu (chốt 05/12/2026)
 
-| | Câu hỏi | Cách đo | Script |
-|---|---|---|---|
-| RQ1 | Duyệt ảnh theo độ bất đồng GDINO–OWLv2 có bắt được lỗi nhãn nhanh hơn duyệt ngẫu nhiên không? | Mô phỏng oracle trên COCO: lỗi phát hiện được theo số ảnh đã duyệt (đường cong, AUC) | (GĐ4) |
-| RQ2 | Tìm nguồn có kiểm chứng (đọc schema/nhãn + tải thử ảnh) có trả về nguồn dùng được nhiều hơn tìm kiếm cũ không? | 12 yêu cầu cố định, P@5 strict/lenient, nDCG@5, tỉ lệ không dùng được, success@5; 5 biến thể (ablation) | `evals/source_search/run_eval.py`, `report.py` |
-| RQ3 | Dataset do agent tạo có huấn luyện được detector tốt không, tốn bao nhiêu công duyệt? | Huấn luyện Faster R-CNN trong Lab trên dataset agent, đánh giá trên COCO val2017 (motorcycle); số ảnh phải duyệt | Lab: nguồn nhãn “Dataset do agent tạo” (GĐ4 chạy đủ epoch) |
+Đề tài: *nhãn tự động từ foundation model sai ở đâu, và lỗi đó hại các họ detector khác nhau
+đến mức nào?* Thiết kế, cách chạy và giả thuyết chi tiết: [`research/README.md`](../research/README.md).
 
-COCO **val2017** chỉ dùng để kiểm tra trong Lab. Agent chỉ lấy ảnh từ COCO **train2017**,
-nên không có rò rỉ giữa dữ liệu thu thập và tập kiểm tra.
+| | Câu hỏi | Vì sao chưa đoán được kết quả |
+|---|---|---|
+| **RQ-A** | Lọc nhãn bằng đồng thuận nhiều model (6 labeler, 5 họ) có làm dataset tốt hơn không, và chính sách tối ưu có phụ thuộc vào họ detector được huấn luyện không? Thêm labeler có luôn giúp không? | Đồng thuận giảm lỗi thừa khung nhưng đổi thành lỗi sót khung và lệch về vật dễ; labeler sai tương quan có thể củng cố lỗi chung |
+| **RQ-B** | Mỗi họ detector (two-stage / one-stage / transformer) nhạy với loại lỗi nhãn nào nhất (sót, thừa, lệch khung, sai lớp)? | Ba cơ chế gán nhãn khi học (lấy mẫu IoU, TAL+DFL, Hungarian 1–1) có lý do để phản ứng khác nhau; nếu thứ tự giữ nguyên thì đó là quy tắc chung |
+
+Ba RQ cũ được giữ làm **đánh giá hệ thống**: tìm nguồn có kiểm chứng (P@5, nDCG@5 —
+`evals/source_search/`), duyệt theo độ bất đồng (thành phần ứng dụng của RQ-A/RQ-B), và huấn
+luyện trên dataset agent trong Lab.
+
+COCO **val2017** chỉ dùng để kiểm tra (Lab và `research/`). Agent chỉ lấy ảnh từ COCO
+**train2017**, nên không có rò rỉ giữa dữ liệu thu thập và tập kiểm tra.
 
 ## Luồng của agent
 
