@@ -129,3 +129,43 @@ def test_class_names_and_qwen_answers_are_parsed():
     answer = '```json\n[{"bbox_2d": [1, 2, 30, 40], "label": "dog"}, {"bbox_2d": [5, 6'
     assert labelers.parse_json_list(answer) == [{"bbox_2d": [1, 2, 30, 40], "label": "dog"}]
     assert labelers.parse_json_list("no objects") == []
+
+
+def test_practical_strategies_pay_only_for_their_human_images(tmp_path, monkeypatch):
+    from research import practical
+
+    monkeypatch.setattr("research.common.WORK", tmp_path)
+    sensitivity = tmp_path / "analysis.json"
+    sensitivity.write_text(json.dumps({"sensitivity": {"yolo": {
+        "missing": {"mean": -0.8}, "spurious": {"mean": -0.1}, "localization": {"mean": -0.7}, "class": {"mean": -1.0}}}}))
+    monkeypatch.setenv("RESEARCH_SENSITIVITY", str(sensitivity))
+    gt = synthetic_gt(30)
+    truth = training_boxes(gt)
+    raw_dir = tmp_path / "labels" / "raw"
+    raw_dir.mkdir(parents=True)
+    rng = random.Random(0)
+    for index, name in enumerate(labelers.LABELERS):
+        with (raw_dir / f"{name}.jsonl").open("w") as out:
+            for image_id, rows in truth.items():
+                # Each labeler misses a different third of the objects and adds one false box.
+                boxes = [[c, *box, 0.9] for n, (box, c) in enumerate(rows) if (n + index) % 3]
+                boxes.append([rng.randint(1, 6), 500, 380, 560, 440, 0.9])
+                out.write(json.dumps({"image_id": image_id, "boxes": boxes}) + "\n")
+
+    assert practical.calibration_ids(gt, 5, 1) == practical.calibration_ids(gt, 5, 1)
+    hand = practical.manual(gt, 5, seed=1)
+    assert len(hand["images"]) == 5 and hand["info"]["human_images"] == 5
+
+    calib = practical.calibrated(gt, 5, seed=1, family="yolo")
+    assert len(calib["images"]) == 30
+    assert calib["info"]["chosen"] in practical.CANDIDATES and calib["info"]["human_images"] == 5
+    targeted = practical.calibrated(gt, 5, seed=1, family="yolo", review=4, mode="targeted")
+    random_review = practical.calibrated(gt, 5, seed=1, family="yolo", review=4, mode="random")
+    assert targeted["info"]["human_images"] == random_review["info"]["human_images"] == 9
+    # Human images carry exactly the ground truth.
+    ids = set(practical.calibration_ids(gt, 5, 1))
+    for image_id in ids:
+        got = sorted(a["bbox"] for a in targeted["annotations"] if a["image_id"] == image_id)
+        want = sorted([round(x1, 2), round(y1, 2), round(x2 - x1, 2), round(y2 - y1, 2)] for (x1, y1, x2, y2), _ in truth[image_id])
+        assert got == want
+    assert practical.human_cost("policy:agent", {}, 30) == (0, 0)

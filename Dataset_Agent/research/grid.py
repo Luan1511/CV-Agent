@@ -2,6 +2,7 @@
 
 RQ-B conditions: ``clean`` and every noise type at 20 % / 40 % (seed-dependent noise draw).
 RQ-A conditions: ``policy:<name>`` label sets built from the cached labeler predictions.
+RQ-C conditions: human-cost strategies of research.practical (``manual:k``, ``calib:k[...]``).
 
     python -m research.grid plan --rq B                       # list runs, done or not
     python -m research.grid run  --rq B --seeds 0             # train what is missing, resumable
@@ -26,16 +27,28 @@ from research.noise import NOISE_TYPES
 
 RQB_CONDITIONS = ["clean", *(f"{kind}{rate}" for kind in NOISE_TYPES for rate in (20, 40))]
 RQA_POLICIES = ["agent", "single_gdino_base", "union_all", "vote2_all", "vote3_all"]
+RQC_CONDITIONS = ["clean", "manual:100", "manual:300", *(f"policy:{name}" for name in RQA_POLICIES),
+                  "calib:100", "calib:100:review200:targeted", "calib:100:review200:random"]
+FULL_POOL = 2000    # small hand-labelled sets train for more epochs (up to 10x) to see similar iterations
 
 
-def labels_file(condition: str, seed: int):
+def _family_dependent(condition: str) -> bool:
+    return condition.startswith("calib:")
+
+
+def labels_file(condition: str, seed: int, family: str = ""):
     name = condition.replace(":", "_")
-    suffix = "" if condition == "clean" or condition.startswith("policy:") else f"_s{seed}"
+    if condition == "clean" or condition.startswith("policy:"):
+        suffix = ""
+    elif _family_dependent(condition):
+        suffix = f"_{family}_s{seed}"
+    else:
+        suffix = f"_s{seed}"
     return paths()["labels"] / "train" / f"{name}{suffix}.json"
 
 
-def build_labels(condition: str, seed: int):
-    file = labels_file(condition, seed)
+def build_labels(condition: str, seed: int, family: str = ""):
+    file = labels_file(condition, seed, family)
     if file.is_file():
         return file
     gt = load_json(gt_train_file())
@@ -46,6 +59,10 @@ def build_labels(condition: str, seed: int):
         if len(data["images"]) != len(gt["images"]):
             raise RuntimeError(f"{condition}: only {len(data['images'])}/{len(gt['images'])} images are labelled "
                                "by every labeler of the policy; finish research.labelers first")
+    elif condition.startswith(("manual:", "calib:")):
+        from research.practical import build
+
+        data = build(condition, gt, seed, family)
     else:
         from research.noise import condition_labels
 
@@ -72,6 +89,8 @@ def planned(args) -> list[tuple[str, str, int]]:
         conditions = args.conditions.split(",")
     elif args.rq == "A":
         conditions = [f"policy:{name}" for name in (args.policies.split(",") if args.policies else RQA_POLICIES)]
+    elif args.rq == "C":
+        conditions = list(RQC_CONDITIONS)
     else:
         conditions = list(RQB_CONDITIONS)
     families = args.families.split(",")
@@ -87,18 +106,21 @@ def one(args) -> None:
     from research.detectors import train
 
     out = run_dir(args.family, args.condition, args.seed)
-    labels_path = build_labels(args.condition, args.seed)
+    labels_path = build_labels(args.condition, args.seed, args.family)
     labels = load_json(labels_path)
+    epochs = args.epochs
+    if len(labels["images"]) < FULL_POOL:
+        epochs = args.epochs * min(10, -(-FULL_POOL // max(1, len(labels["images"]))))
     history = []
 
     def log(**row):
         history.append(row)
         print(json.dumps(row), flush=True)
 
-    result = train(args.family, labels, out, args.seed, args.epochs, log)
+    result = train(args.family, labels, out, args.seed, epochs, log)
     save_json(out / "detections.json", result.pop("detections"))
     save_json(out / "metrics.json", {
-        "family": args.family, "condition": args.condition, "seed": args.seed, "epochs": args.epochs,
+        "family": args.family, "condition": args.condition, "seed": args.seed, "epochs": epochs,
         "labels": str(labels_path), "label_info": labels.get("info", {}),
         "train_images": len(labels["images"]), "train_boxes": len(labels["annotations"]),
         "history": history, **result,
@@ -152,7 +174,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("plan", "run"):
         command = sub.add_parser(name)
-        command.add_argument("--rq", choices=("A", "B"), default="B")
+        command.add_argument("--rq", choices=("A", "B", "C"), default="B")
         command.add_argument("--families", default=",".join(FAMILIES))
         command.add_argument("--seeds", default="0,1,2")
         command.add_argument("--conditions", help="Explicit comma-separated conditions (overrides --rq)")

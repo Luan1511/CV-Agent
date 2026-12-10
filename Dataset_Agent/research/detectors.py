@@ -19,7 +19,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from research.common import CATEGORIES, CLASSES, gt_test_file, image_path, load_json, paths, training_boxes
+from research.common import CATEGORIES, CLASSES, gt_test_file, image_path, limit_vram, load_json, paths, training_boxes
 
 FAMILIES = ("frcnn", "yolo", "rtdetr")
 DEFAULT_EPOCHS = {"frcnn": 24, "yolo": 60, "rtdetr": 36}
@@ -307,6 +307,7 @@ def train(family: str, labels: dict, out: Path, seed: int, epochs: int, log=prin
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
     out.mkdir(parents=True, exist_ok=True)
+    limit_vram()
     _seed(seed)
     torch.set_num_threads(4)
     started = time.monotonic()

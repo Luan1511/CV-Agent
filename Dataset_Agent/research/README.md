@@ -94,3 +94,38 @@ research/run.sh research.analyze                                              # 
 - **Chạy tiếp được:** `grid run` có thể chạy lại bất cứ lúc nào; lượt nào đã có `metrics.json` thì bỏ qua.
 - **Số epoch mặc định:** `frcnn` 24, `yolo` 60, `rtdetr` 36. Đổi bằng `--epochs frcnn=..,yolo=..`.
 - **GPU:** máy có 16 GB, prod giữ khoảng 4.5 GB. Hãy tắt container dev (`docker stop cv-agent-dev`) trước khi chạy grid.
+
+## RQ-C (ứng dụng): cần bao nhiêu công gán tay khi agent tự gán nhãn phần còn lại?
+
+**Miền dữ liệu:** VisDrone2019-DET, gồm ảnh drone ở đô thị châu Á.
+- **Vì sao chọn:** nhãn do người gán và **đầy đủ**, có vùng bỏ qua; có xe máy, xe ba bánh/xe lôi, xe tải, xe buýt. Ở miền này labeler chỉ đạt recall khoảng 0.2–0.45, nên khoảng cách giữa các chiến lược đủ lớn để thấy rõ.
+- **Lớp:** motorcycle, bicycle, tricycle (tricycle + awning-tricycle), car (car + van), truck, bus.
+- **Dữ liệu:** kho train 2000 ảnh (lấy từ train); test là toàn bộ 548 ảnh val.
+- **Labeler:** dùng 5 labeler; Qwen2.5-VL bị loại (`RESEARCH_SKIP_LABELERS=qwen25vl`) vì không trả về khung nào ở miền này.
+
+**Các dataset đã loại và lý do:**
+- *danny2507/vn-vehicle-yolo-a100* (camera TP.HCM): GT chỉ có xe trong vùng đếm, không đầy đủ.
+- *UVH-26* (Bengaluru): cả bản MV lẫn ST đều bỏ sót nhiều xe lớn, rõ ràng.
+
+Lý do chung: nếu GT không đầy đủ, mô hình học trên GT sẽ được lợi oan và labeler bị phạt oan.
+
+**Các chiến lược** (`research.practical`; công người tính bằng số ảnh và số khung):
+
+| Điều kiện | Ý nghĩa |
+|---|---|
+| `clean` | Gán tay toàn bộ 2000 ảnh |
+| `manual:100`, `manual:300` | Chỉ gán tay 100 hoặc 300 ảnh, huấn luyện trên chừng đó (tối đa gấp 10 lần số epoch, để số vòng lặp gần tương đương) |
+| `policy:<tên>` | Một chính sách gộp nhãn cố định, không tốn công người |
+| `calib:100` | Gán tay 100 ảnh → đo hồ sơ lỗi của 5 chính sách ứng viên trên 100 ảnh đó → chọn chính sách có mức giảm AP dự đoán (theo độ nhạy RQ-B đo trên COCO) nhỏ nhất cho họ detector đích → huấn luyện trên 100 nhãn người cộng chính sách đó cho phần còn lại |
+| `calib:100:review200:targeted` | Như trên, cộng sửa 200 ảnh có "mức hại dự đoán" cao nhất. Mức hại tính từ: số chỗ labeler bất đồng về lớp, số vật bị chính sách bỏ, và số vật được giữ với ít phiếu; mỗi loại nhân với độ nhạy của họ detector |
+| `calib:100:review200:random` | Đối chứng: sửa 200 ảnh ngẫu nhiên |
+
+```bash
+RESEARCH_DOMAIN=visdrone RESEARCH_SKIP_LABELERS=qwen25vl research/run.sh research.prepare_visdrone --pool 2000
+RESEARCH_DOMAIN=visdrone RESEARCH_SKIP_LABELERS=qwen25vl research/run.sh -d rqc research.chain \
+  "research.labelers --labeler all" "research.label_quality" \
+  "research.grid run --rq C --families yolo --seeds 0,1,2" "research.grid run --rq C --families frcnn --seeds 0,1" \
+  "research.practical report"                    # → shared/research/visdrone/reports/practical.md
+```
+
+- **VRAM:** mỗi tiến trình bị giới hạn ở `RESEARCH_VRAM_GB` (mặc định 10 GB) bằng `torch.cuda.set_per_process_memory_fraction`.

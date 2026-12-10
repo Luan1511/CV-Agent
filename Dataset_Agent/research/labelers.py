@@ -22,7 +22,8 @@ import time
 
 from PIL import Image
 
-from research.common import CATEGORY_ID, CLASSES, clip_xyxy, gt_train_file, image_path, load_json, paths
+from research.common import (CATEGORY_ID, CLASSES, SYNONYMS, clip_xyxy, gt_train_file, image_path, limit_vram, load_json,
+                             paths, prompts)
 
 LABELERS = {
     # name: (family, model id, raw threshold, operating threshold used by fusion)
@@ -34,22 +35,28 @@ LABELERS = {
     "qwen25vl": ("qwen-vl", os.getenv("RESEARCH_QWEN_ID", "Qwen/Qwen2.5-VL-3B-Instruct"), None, None),
 }
 
+# A labeler that finds nothing in a domain would only act as a missing vote: drop it there.
+for _name in filter(None, os.getenv("RESEARCH_SKIP_LABELERS", "").split(",")):
+    LABELERS.pop(_name.strip(), None)
 
-SYNONYMS = {"motorbike": "motorcycle", "motor bike": "motorcycle", "scooter": "motorcycle", "moped": "motorcycle",
-            "bike": "bicycle", "pickup truck": "truck", "lorry": "truck", "kitten": "cat", "puppy": "dog"}
+
+def _phrase_table() -> dict[str, int]:
+    table = {name: CATEGORY_ID[name] for name in CLASSES}
+    table.update({word: CATEGORY_ID[name] for word, name in SYNONYMS.items()})
+    table.update(dict(prompts()))
+    return table
 
 
 def class_of(text: str) -> int | None:
+    """Category of a free-text label (exact phrase or plural first, then the longest contained phrase)."""
     text = text.strip().lower()
-    for word, name in SYNONYMS.items():
-        if text == word or text == word + "s":
-            return CATEGORY_ID[name]
-    for name in CLASSES:
-        if text == name or text.rstrip("s") == name or text == name + "s":
-            return CATEGORY_ID[name]
-    for name in CLASSES:   # partial phrases such as "motor" or "a red truck"
-        if name in text or (len(text) >= 4 and text in name):
-            return CATEGORY_ID[name]
+    table = _phrase_table()
+    for word, category in table.items():
+        if text in (word, word + "s", word + "es") or text.rstrip("s") == word:
+            return category
+    for word in sorted(table, key=len, reverse=True):   # "a red truck", partial "motor"
+        if word in text or (len(text) >= 4 and text in word):
+            return table[word]
     return None
 
 
@@ -70,7 +77,7 @@ class GroundingDino:
         self.processor = AutoProcessor.from_pretrained(model_id, cache_dir=paths()["hf"])
         self.model = AutoModelForZeroShotObjectDetection.from_pretrained(
             model_id, cache_dir=paths()["hf"], use_safetensors=True).to(_device()).eval()
-        self.prompt = " . ".join(CLASSES) + " ."
+        self.prompt = " . ".join(phrase for phrase, _ in prompts()) + " ."
 
     def __call__(self, image):
         inputs = self.processor(images=image, text=self.prompt, return_tensors="pt").to("cuda")
@@ -93,7 +100,8 @@ class Owl:
         self.processor = Owlv2Processor.from_pretrained(model_id, cache_dir=paths()["hf"])
         self.model = Owlv2ForObjectDetection.from_pretrained(
             model_id, cache_dir=paths()["hf"], use_safetensors=True).to(_device()).eval()
-        self.texts = [[f"a photo of a {name}" for name in CLASSES]]
+        self.phrases = prompts()
+        self.texts = [[f"a photo of a {phrase}" for phrase, _ in self.phrases]]
 
     def __call__(self, image):
         inputs = self.processor(text=self.texts, images=image, return_tensors="pt").to("cuda")
@@ -102,7 +110,7 @@ class Owl:
         side = max(image.width, image.height)   # OWLv2 pads to a square
         result = self.processor.post_process_grounded_object_detection(
             outputs, threshold=self.threshold, target_sizes=[(side, side)])[0]
-        rows = [(CATEGORY_ID[CLASSES[int(label)]], box, score)
+        rows = [(self.phrases[int(label)][1], box, score)
                 for score, box, label in zip(result["scores"].tolist(), result["boxes"].tolist(), result["labels"].tolist())]
         return sorted(rows, key=lambda row: -row[2])[:300]
 
@@ -115,11 +123,12 @@ class YoloWorld:
         target = paths()["weights"] / weights
         target.parent.mkdir(parents=True, exist_ok=True)
         self.model = YOLOWorld(str(target))
-        self.model.set_classes(CLASSES)
+        self.phrases = prompts()
+        self.model.set_classes([phrase for phrase, _ in self.phrases])
 
     def __call__(self, image):
         result = self.model.predict(image, conf=self.threshold, iou=0.6, max_det=300, verbose=False)[0]
-        return [(CATEGORY_ID[CLASSES[int(c)]], box, score)
+        return [(self.phrases[int(c)][1], box, score)
                 for box, c, score in zip(result.boxes.xyxy.tolist(), result.boxes.cls.tolist(), result.boxes.conf.tolist())]
 
 
@@ -161,7 +170,7 @@ class QwenVL:
                                                        min_pixels=256 * 28 * 28, max_pixels=1024 * 28 * 28)
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
             model_id, cache_dir=paths()["hf"], dtype=torch.bfloat16, attn_implementation="sdpa").to(_device()).eval()
-        self.prompt = self.PROMPT.format(names=", ".join(CLASSES))
+        self.prompt = self.PROMPT.format(names=", ".join(phrase for phrase, _ in prompts()))
 
     def __call__(self, image):
         messages = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": self.prompt}]}]
@@ -227,6 +236,7 @@ def run(name: str, limit: int | None = None) -> None:
     print(f"{name}: {len(done)} cached, {len(todo)} to label", flush=True)
     if not todo:
         return
+    limit_vram()
     labeler = BUILDERS[family](model_id, raw_threshold)
     file = raw_file(name)
     file.parent.mkdir(parents=True, exist_ok=True)
