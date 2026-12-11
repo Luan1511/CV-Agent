@@ -25,7 +25,7 @@ import os
 import random
 from pathlib import Path
 
-from research.common import SHARED, iou_xyxy, label_set, load_json, paths, save_json, training_boxes
+from research.common import DOMAIN, SHARED, iou_xyxy, label_set, load_json, paths, save_json, training_boxes
 from research.noise import NOISE_TYPES
 
 CANDIDATES = ["agent", "single_gdino_base", "union_all", "vote2_all", "vote3_all"]
@@ -173,7 +173,7 @@ def report() -> str:
             rows[key][metric].append(data["test"][metric])
         if data.get("label_info", {}).get("chosen"):
             rows[key]["chosen"].append(data["label_info"]["chosen"])
-    lines = ["# RQ-C: AP theo công gán nhãn của người (UVH-26)", "",
+    lines = [f"# RQ-C: AP theo công gán nhãn của người ({DOMAIN})", "",
              f"Kho train {pool} ảnh; công người tính bằng số ảnh (và số khung) người phải gán hoặc sửa.", ""]
     summary = {}
     for family in sorted({f for f, _ in rows}):
